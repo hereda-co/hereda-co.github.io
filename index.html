@@ -1,454 +1,1146 @@
 <!DOCTYPE html>
 <html>
+
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<script src="./support.js"></script>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <script src="./support.js"></script>
 </head>
+
 <body>
-<x-dc>
-<helmet>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
-<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&amp;family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,700&amp;family=DM+Mono:wght@400&amp;display=swap" rel="stylesheet">
-<style>
-  * { box-sizing: border-box; }
-  body { margin: 0; background: #FAF5F0; -webkit-font-smoothing: antialiased; }
-  a { color: #C1440E; text-decoration: none; }
-  a:hover { color: #E8834A; }
-  html { scroll-behavior: smooth; }
-  @keyframes heredaFloatA { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-9px); } }
-  @keyframes heredaFloatB { 0%,100% { transform: translateY(0); } 50% { transform: translateY(7px); } }
-  @keyframes heredaPulse { 0% { box-shadow: 0 0 0 0 rgba(43,191,176,0.45); } 70% { box-shadow: 0 0 0 16px rgba(43,191,176,0); } 100% { box-shadow: 0 0 0 0 rgba(43,191,176,0); } }
-  section[id] { scroll-margin-top: 96px; }
-  @media (max-width: 1000px) {
-    [data-desktop-nav] { display: none !important; }
-    [data-menu-btn] { display: flex !important; }
-  }
-  @media (max-width: 760px) {
-    [data-header-cta] { display: none !important; }
-  }
-  @media (max-width: 900px) {
-    [data-stack] { grid-template-columns: 1fr !important; gap: 44px !important; }
-    [data-footer-grid] { grid-template-columns: 1fr 1fr !important; gap: 36px !important; }
-    [data-pad] { padding-left: 24px !important; padding-right: 24px !important; }
-    [data-h2] { font-size: 38px !important; }
-    [data-h2-lg] { font-size: 44px !important; }
-    [data-step-line] { display: none !important; }
-    [data-cta-row] > a { flex: 1 1 100%; text-align: center; }
-  }
-</style>
-<script src="./image-slot.js"></script>
-</helmet>
-<div style="font-family: 'DM Sans', system-ui, sans-serif; color: #2C1810; background: #FAF5F0; overflow-x: hidden;">
+    <x-dc>
+        <helmet>
+            <link rel="preconnect" href="https://fonts.googleapis.com">
+            <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+            <link
+                href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&amp;family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,700&amp;family=DM+Mono:wght@400&amp;display=swap"
+                rel="stylesheet">
+            <style>
+                * {
+                    box-sizing: border-box;
+                }
 
-  <sc-if value="{{ isEn }}" hint-placeholder-val="{{ true }}">
-  <header style="position: sticky; top: 0; z-index: 50; background: rgba(250,245,240,0.94); backdrop-filter: blur(10px); border-bottom: 1px solid rgba(44,24,16,0.09);">
-    <div data-pad="1" style="max-width: 1240px; margin: 0 auto; padding: 20px 48px; display: flex; align-items: center; justify-content: space-between; gap: 24px;">
-      <a href="#top" style="display: flex; align-items: center;"><img src="assets/hereda-lockup-light.png" alt="Hereda" style="height: 38px; width: auto; display: block;"></a>
-      <div style="display: flex; align-items: center; gap: 20px;">
-        <nav data-desktop-nav="1" style="display: flex; align-items: center; gap: 38px;">
-          <a href="#what-we-do" style="color: #2C1810; font-size: 15px; font-weight: 500; letter-spacing: 0.01em; white-space: nowrap;" style-hover="color: #C1440E;">What We Do</a>
-          <a href="#how-it-works" style="color: #2C1810; font-size: 15px; font-weight: 500; letter-spacing: 0.01em; white-space: nowrap;" style-hover="color: #C1440E;">How It Works</a>
-          <a href="#why-hereda" style="color: #2C1810; font-size: 15px; font-weight: 500; letter-spacing: 0.01em; white-space: nowrap;" style-hover="color: #C1440E;">Why Hereda</a>
-        </nav>
-        <a data-header-cta="1" href="https://calendly.com/paola-hereda/30min" target="_blank" rel="noopener" style="background: #C1440E; color: #FAF5F0; font-size: 15px; font-weight: 500; padding: 13px 22px; border-radius: 4px; white-space: nowrap;" style-hover="background: #E8834A; color: #FFFFFF;">Book a Compliance Assessment</a>
-        <button onClick="{{ toggleLang }}" aria-label="View in Spanish" style="font-family: 'DM Mono', ui-monospace, monospace; font-size: 12px; letter-spacing: 0.08em; padding: 11px 13px; border: 1px solid rgba(44,24,16,0.2); border-radius: 4px; background: transparent; color: #2C1810; cursor: pointer;" style-hover="border-color: #2C1810; background: rgba(44,24,16,0.04);">ES</button>
-        <button data-menu-btn="1" onClick="{{ toggleMenu }}" aria-label="Menu" style="display: none; flex-direction: column; justify-content: center; gap: 5px; width: 42px; height: 42px; padding: 0 10px; background: transparent; border: 1px solid rgba(44,24,16,0.2); border-radius: 4px; cursor: pointer;">
-          <span style="height: 1.5px; background: #2C1810; display: block;"></span>
-          <span style="height: 1.5px; background: #2BBFB0; display: block;"></span>
-          <span style="height: 1.5px; background: #E8834A; display: block;"></span>
-        </button>
-      </div>
-    </div>
-    <sc-if value="{{ menuOpen }}" hint-placeholder-val="{{ false }}">
-      <div data-pad="1" style="border-top: 1px solid rgba(44,24,16,0.09); padding: 18px 48px 24px; display: flex; flex-direction: column; gap: 16px;">
-        <a href="#what-we-do" onClick="{{ closeMenu }}" style="color: #2C1810; font-size: 17px; font-weight: 500;">What We Do</a>
-        <a href="#how-it-works" onClick="{{ closeMenu }}" style="color: #2C1810; font-size: 17px; font-weight: 500;">How It Works</a>
-        <a href="#why-hereda" onClick="{{ closeMenu }}" style="color: #2C1810; font-size: 17px; font-weight: 500;">Why Hereda</a>
-        <a href="https://calendly.com/paola-hereda/30min" target="_blank" rel="noopener" onClick="{{ closeMenu }}" style="background: #C1440E; color: #FAF5F0; font-size: 16px; font-weight: 500; padding: 15px 20px; border-radius: 4px; text-align: center; margin-top: 4px;" style-hover="background: #E8834A; color: #FFFFFF;">Book a Compliance Assessment</a>
-      </div>
-    </sc-if>
-  </header>
+                body {
+                    margin: 0;
+                    background: #FAF5F0;
+                    -webkit-font-smoothing: antialiased;
+                }
 
-  <section id="top" data-stack="1" data-pad="1" style="max-width: 1240px; margin: 0 auto; padding: 96px 48px 104px; display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 72px; align-items: center;">
-    <div>
-      <h1 data-h1="1" style="font-family: 'DM Serif Display', Georgia, serif; font-weight: 400; font-size: clamp(38px, 4.4vw, 62px); line-height: 1.04; letter-spacing: -0.02em; margin: 0 0 28px;">
-        Hereda.<br>
-        The <span style="display: inline-block; min-width: 7em; color: #E8834A; transition: opacity 200ms ease; opacity: {{ wordOpacity }};">{{ word }}</span><br>
-        EUDR compliance solution.
-      </h1>
-      <p style="font-size: 19px; line-height: 1.62; max-width: 560px; color: rgba(44,24,16,0.78); margin: 0 0 36px;">The EU requires every shipment of cacao and coffee to be traceable to a GPS-verified, deforestation-free farm by December 2026. We don't just give you software, we go into the field, register your farmers, and manage the entire process.</p>
-      <div data-cta-row="1" style="display: flex; gap: 14px; flex-wrap: wrap;">
-        <a href="https://calendly.com/paola-hereda/30min" target="_blank" rel="noopener" style="background: #C1440E; color: #FAF5F0; font-size: 16px; font-weight: 500; padding: 17px 30px; border-radius: 4px;" style-hover="background: #E8834A; color: #FFFFFF;">Book a Compliance Assessment</a>
-        <a href="#how-it-works" style="border: 1px solid rgba(44,24,16,0.28); color: #2C1810; font-size: 16px; font-weight: 500; padding: 17px 30px; border-radius: 4px;" style-hover="border-color: #2C1810; background: rgba(44,24,16,0.04); color: #2C1810;">See How It Works</a>
-      </div>
-    </div>
-    <div style="display: flex; justify-content: center;">
-      <img src="assets/hero-app-mockup.png" alt="Hereda App — mapped plot with GPS signal and crop details" style="width: 100%; max-width: 440px; height: auto; display: block;">    </div>
-  </section>
+                a {
+                    color: #C1440E;
+                    text-decoration: none;
+                }
 
-  <section id="what-we-do" style="background: #2C1810; color: #FAF5F0;">
-    <div data-pad="1" style="max-width: 1240px; margin: 0 auto; padding: 104px 48px;">
-      <h2 data-h2="1" style="font-family: 'DM Serif Display', Georgia, serif; font-weight: 400; font-size: 56px; line-height: 1.06; letter-spacing: -0.015em; margin: 0 0 26px; max-width: 16em;">Robust compliance. Done together.</h2>
-      <p style="font-size: 19px; line-height: 1.62; max-width: 760px; color: rgba(250,245,240,0.8); margin: 0 0 72px;">EUDR compliance isn't a checkbox, it's field verification, risk assessment, and documentation that has to hold up under audit. We don't hand you a tool and walk away. We're in the field with your farmers, and in your corner through every step of the process.</p>
-      <div data-stack="1" style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 56px; border-top: 1px solid rgba(250,245,240,0.18); padding-top: 44px;">
-        <div>
-          <div style="width: 34px; height: 34px; border: 1.5px solid #2BBFB0; border-radius: 3px; display: flex; align-items: center; justify-content: center; margin-bottom: 22px;"><div style="width: 13px; height: 7px; border-left: 1.5px solid #2BBFB0; border-bottom: 1.5px solid #2BBFB0; transform: rotate(-45deg) translateY(-2px);"></div></div>
-          <h3 style="font-family: 'DM Serif Display', Georgia, serif; font-weight: 400; font-size: 27px; margin: 0 0 12px;">Field-verified</h3>
-          <p style="font-size: 16px; line-height: 1.6; color: rgba(250,245,240,0.74); margin: 0;">Our team registers and GPS-verifies every farm in person, not from self-reported data.</p>
-        </div>
-        <div>
-          <div style="width: 34px; height: 34px; border: 1.5px solid #2BBFB0; border-radius: 50% 50% 50% 4px; transform: rotate(-45deg); margin-bottom: 22px;"></div>
-          <h3 style="font-family: 'DM Serif Display', Georgia, serif; font-weight: 400; font-size: 27px; margin: 0 0 12px;">Audit-ready</h3>
-          <p style="font-size: 16px; line-height: 1.6; color: rgba(250,245,240,0.74); margin: 0;">Satellite cross-checks and deforestation risk assessments built to hold up under EU scrutiny.</p>
-        </div>
-        <div>
-          <div style="width: 34px; height: 34px; margin-bottom: 22px; display: grid; grid-template-rows: repeat(3, 1fr); gap: 4px;"><div style="background: #2BBFB0; height: 2px;"></div><div style="background: #2BBFB0; height: 2px;"></div><div style="background: #E8834A; height: 2px;"></div></div>
-          <h3 style="font-family: 'DM Serif Display', Georgia, serif; font-weight: 400; font-size: 27px; margin: 0 0 12px;">End-to-end</h3>
-          <p style="font-size: 16px; line-height: 1.6; color: rgba(250,245,240,0.74); margin: 0;">From farmer registration to your Due Diligence Statement, we manage the process with you, not just the software.</p>
-        </div>
-      </div>
-      <p style="font-size: 13px; letter-spacing: 0.02em; color: rgba(250,245,240,0.42); margin: 56px 0 0;">Deadline for medium and large operators: 30 December 2026.</p>
-    </div>
-  </section>
+                a:hover {
+                    color: #E8834A;
+                }
 
-  <section id="how-it-works" data-pad="1" style="max-width: 1240px; margin: 0 auto; padding: 112px 48px;">
-    <p style="font-family: 'DM Mono', ui-monospace, monospace; font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: #C1440E; margin: 0 0 18px;">How It Works</p>
-    <h2 data-h2="1" style="font-family: 'DM Serif Display', Georgia, serif; font-weight: 400; font-size: 56px; line-height: 1.06; letter-spacing: -0.015em; margin: 0 0 76px; max-width: 20em;">From the field to your Due Diligence Statement</h2>
-    <div style="position: relative;">
-      <div data-step-line="1" style="position: absolute; top: 21px; left: 3%; right: 3%; height: 1px; background: linear-gradient(90deg, rgba(44,24,16,0.18), rgba(44,24,16,0.18)); z-index: 0;"></div>
-      <div data-stack="1" style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 44px; position: relative; z-index: 1;">
-        <div>
-          <div style="width: 42px; height: 42px; border-radius: 50%; background: #FAF5F0; border: 1px solid rgba(44,24,16,0.2); display: flex; align-items: center; justify-content: center; font-family: 'DM Serif Display', Georgia, serif; font-size: 21px; margin-bottom: 26px;">1</div>
-          <h3 style="font-family: 'DM Serif Display', Georgia, serif; font-weight: 400; font-size: 25px; margin: 0 0 12px;">Field Registration</h3>
-          <p style="font-size: 16px; line-height: 1.6; color: rgba(44,24,16,0.72); margin: 0;">Our team goes farm by farm: GPS boundaries, land tenure documents, photos, and production data, captured in person through the Hereda App.</p>
-        </div>
-        <div>
-          <div style="width: 42px; height: 42px; border-radius: 50%; background: #FAF5F0; border: 1px solid rgba(44,24,16,0.2); display: flex; align-items: center; justify-content: center; font-family: 'DM Serif Display', Georgia, serif; font-size: 21px; margin-bottom: 26px;">2</div>
-          <h3 style="font-family: 'DM Serif Display', Georgia, serif; font-weight: 400; font-size: 25px; margin: 0 0 12px;">Deforestation &amp; Risk Audit</h3>
-          <p style="font-size: 16px; line-height: 1.6; color: rgba(44,24,16,0.72); margin: 0;">Every plot is cross-checked against satellite data to confirm it's deforestation-free, and assessed against EUDR risk criteria.</p>
-        </div>
-        <div>
-          <div style="width: 42px; height: 42px; border-radius: 50%; background: #2BBFB0; border: 1px solid #2BBFB0; color: #2C1810; display: flex; align-items: center; justify-content: center; font-family: 'DM Serif Display', Georgia, serif; font-size: 21px; margin-bottom: 26px;">3</div>
-          <h3 style="font-family: 'DM Serif Display', Georgia, serif; font-weight: 400; font-size: 25px; margin: 0 0 12px;">Farmer Digital Identity</h3>
-          <p style="font-size: 16px; line-height: 1.6; color: rgba(44,24,16,0.72); margin: 0;">Each farmer gets a verified, ongoing digital record, not a one-time data entry, but an identity they hold and build on.</p>
-        </div>
-        <div>
-          <div style="width: 42px; height: 42px; border-radius: 50%; background: #FAF5F0; border: 1px solid rgba(44,24,16,0.2); display: flex; align-items: center; justify-content: center; font-family: 'DM Serif Display', Georgia, serif; font-size: 21px; margin-bottom: 26px;">4</div>
-          <h3 style="font-family: 'DM Serif Display', Georgia, serif; font-weight: 400; font-size: 25px; margin: 0 0 12px;">Exporter Dashboard &amp; DDS</h3>
-          <p style="font-size: 16px; line-height: 1.6; color: rgba(44,24,16,0.72); margin: 0;">You get full visibility into your verified supply chain, plus the documentation to generate and submit your Due Diligence Statement.</p>
-        </div>
-      </div>
-    </div>
-  </section>
+                html {
+                    scroll-behavior: smooth;
+                }
 
-  <section style="background: #F3E9E0;">
-    <div data-pad="1" style="max-width: 1240px; margin: 0 auto; padding: 112px 48px;">
-      <p style="font-family: 'DM Mono', ui-monospace, monospace; font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: #C1440E; margin: 0 0 18px;">What We Built</p>
-      <h2 data-h2="1" style="font-family: 'DM Serif Display', Georgia, serif; font-weight: 400; font-size: 56px; line-height: 1.06; letter-spacing: -0.015em; margin: 0 0 72px; max-width: 20em;">One system, built for both ends of the chain</h2>
-      <div data-stack="1" style="display: grid; grid-template-columns: 1fr 1fr; gap: 40px;">
+                @keyframes heredaFloatA {
 
-        <div style="background: #FAF5F0; border-top: 3px solid #2BBFB0; border-radius: 4px; padding: 44px 40px 0; display: flex; flex-direction: column;">
-          <p style="font-family: 'DM Mono', ui-monospace, monospace; font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; color: #2BBFB0; margin: 0 0 16px;">Hereda App</p>
-          <h3 style="font-family: 'DM Serif Display', Georgia, serif; font-weight: 400; font-size: 34px; line-height: 1.15; margin: 0 0 18px;">Their land. Their record. Theirs to keep.</h3>
-          <p style="font-size: 17px; line-height: 1.62; color: rgba(44,24,16,0.76); margin: 0 0 14px;">The Hereda App gives every registered farmer a verified digital identity — GPS-mapped land, production history, and compliance documentation, all in one place, owned by them. It's not just data collected for someone else's compliance file. It's the start of a record that's theirs, and that they can build on.</p>
-          <p style="font-size: 15px; font-style: italic; color: #2BBFB0; margin: 0 0 36px;">Compliance is where it starts.</p>
-          <div style="margin-top: auto; display: flex; justify-content: center;">
-            <div style="width: 246px; border: 9px solid #2C1810; border-bottom: none; border-radius: 30px 30px 0 0; padding: 12px 10px 0; background: #2C1810;">
-              <div style="border-radius: 20px 20px 0 0; overflow: hidden; background: #2C1810;">
-                <img src="assets/app-sale-code.png" alt="Hereda App — verified farmer profile with EUDR status" style="width: 100%; display: block;">
-              </div>
-            </div>
-          </div>
+                    0%,
+                    100% {
+                        transform: translateY(0);
+                    }
+
+                    50% {
+                        transform: translateY(-9px);
+                    }
+                }
+
+                @keyframes heredaFloatB {
+
+                    0%,
+                    100% {
+                        transform: translateY(0);
+                    }
+
+                    50% {
+                        transform: translateY(7px);
+                    }
+                }
+
+                @keyframes heredaPulse {
+                    0% {
+                        box-shadow: 0 0 0 0 rgba(43, 191, 176, 0.45);
+                    }
+
+                    70% {
+                        box-shadow: 0 0 0 16px rgba(43, 191, 176, 0);
+                    }
+
+                    100% {
+                        box-shadow: 0 0 0 0 rgba(43, 191, 176, 0);
+                    }
+                }
+
+                section[id] {
+                    scroll-margin-top: 96px;
+                }
+
+                @media (prefers-reduced-motion: reduce) {
+                    [data-float] {
+                        animation: none !important;
+                    }
+                }
+
+                @media (max-width: 1240px) {
+                    [data-desktop-nav] {
+                        display: none !important;
+                    }
+
+                    [data-menu-btn] {
+                        display: flex !important;
+                    }
+                }
+
+                @media (max-width: 760px) {
+                    [data-header-cta] {
+                        display: none !important;
+                    }
+                }
+
+                @media (max-width: 900px) {
+                    [data-stack] {
+                        grid-template-columns: 1fr !important;
+                        gap: 44px !important;
+                    }
+
+                    [data-footer-grid] {
+                        grid-template-columns: 1fr 1fr !important;
+                        gap: 36px !important;
+                    }
+
+                    [data-pad] {
+                        padding-left: 24px !important;
+                        padding-right: 24px !important;
+                    }
+
+                    [data-h2] {
+                        font-size: 38px !important;
+                    }
+
+                    [data-h2-lg] {
+                        font-size: 44px !important;
+                    }
+
+                    [data-step-line] {
+                        display: none !important;
+                    }
+
+                    [data-cta-row]>a {
+                        flex: 1 1 100%;
+                        text-align: center;
+                    }
+                }
+            </style>
+            <script src="./image-slot.js"></script>
+        </helmet>
+        <div
+            style="font-family: 'DM Sans', system-ui, sans-serif; color: #2C1810; background: #FAF5F0; overflow-x: hidden;">
+
+            <sc-if value="{{ isEn }}" hint-placeholder-val="{{ true }}">
+                <header
+                    style="position: sticky; top: 0; z-index: 50; background: rgba(250,245,240,0.94); backdrop-filter: blur(10px); border-bottom: 1px solid rgba(44,24,16,0.09);">
+                    <div data-pad="1"
+                        style="max-width: 1240px; margin: 0 auto; padding: 20px 48px; display: flex; align-items: center; justify-content: space-between; gap: 24px;">
+                        <a href="#top" style="display: flex; align-items: center;"><img
+                                src="assets/hereda-lockup-light.png" alt="Hereda"
+                                style="height: 38px; width: auto; display: block;"></a>
+                        <div style="display: flex; align-items: center; gap: 20px;">
+                            <nav data-desktop-nav="1" style="display: flex; align-items: center; gap: 38px;">
+                                <a href="#what-we-do"
+                                    style="color: #2C1810; font-size: 15px; font-weight: 500; letter-spacing: 0.01em; white-space: nowrap;"
+                                    style-hover="color: #C1440E;">What We Do</a>
+                                <a href="#how-it-works"
+                                    style="color: #2C1810; font-size: 15px; font-weight: 500; letter-spacing: 0.01em; white-space: nowrap;"
+                                    style-hover="color: #C1440E;">How It Works</a>
+                                <a href="#how-to-use"
+                                    style="color: #2C1810; font-size: 15px; font-weight: 500; letter-spacing: 0.01em; white-space: nowrap;"
+                                    style-hover="color: #C1440E;">How to Use the App</a>
+                                <a href="#why-hereda"
+                                    style="color: #2C1810; font-size: 15px; font-weight: 500; letter-spacing: 0.01em; white-space: nowrap;"
+                                    style-hover="color: #C1440E;">Why Hereda</a>
+                            </nav>
+                            <a data-header-cta="1" href="https://calendly.com/paola-hereda/30min" target="_blank"
+                                rel="noopener"
+                                style="background: #C1440E; color: #FAF5F0; font-size: 15px; font-weight: 500; padding: 13px 22px; border-radius: 4px; white-space: nowrap;"
+                                style-hover="background: #E8834A; color: #FFFFFF;">Book a Compliance Assessment</a>
+                            <button onClick="{{ toggleLang }}" aria-label="View in Spanish"
+                                style="font-family: 'DM Mono', ui-monospace, monospace; font-size: 12px; letter-spacing: 0.08em; padding: 11px 13px; border: 1px solid rgba(44,24,16,0.2); border-radius: 4px; background: transparent; color: #2C1810; cursor: pointer;"
+                                style-hover="border-color: #2C1810; background: rgba(44,24,16,0.04);">ES</button>
+                            <button data-menu-btn="1" onClick="{{ toggleMenu }}" aria-label="Menu"
+                                style="display: none; flex-direction: column; justify-content: center; gap: 5px; width: 42px; height: 42px; padding: 0 10px; background: transparent; border: 1px solid rgba(44,24,16,0.2); border-radius: 4px; cursor: pointer;">
+                                <span style="height: 1.5px; background: #2C1810; display: block;"></span>
+                                <span style="height: 1.5px; background: #2BBFB0; display: block;"></span>
+                                <span style="height: 1.5px; background: #E8834A; display: block;"></span>
+                            </button>
+                        </div>
+                    </div>
+                    <sc-if value="{{ menuOpen }}" hint-placeholder-val="{{ false }}">
+                        <div data-pad="1"
+                            style="border-top: 1px solid rgba(44,24,16,0.09); padding: 18px 48px 24px; display: flex; flex-direction: column; gap: 16px;">
+                            <a href="#what-we-do" onClick="{{ closeMenu }}"
+                                style="color: #2C1810; font-size: 17px; font-weight: 500;">What We Do</a>
+                            <a href="#how-it-works" onClick="{{ closeMenu }}"
+                                style="color: #2C1810; font-size: 17px; font-weight: 500;">How It Works</a>
+                            <a href="#how-to-use" onClick="{{ closeMenu }}"
+                                style="color: #2C1810; font-size: 17px; font-weight: 500;">How to Use the App</a>
+                            <a href="#why-hereda" onClick="{{ closeMenu }}"
+                                style="color: #2C1810; font-size: 17px; font-weight: 500;">Why Hereda</a>
+                            <a href="https://calendly.com/paola-hereda/30min" target="_blank" rel="noopener"
+                                onClick="{{ closeMenu }}"
+                                style="background: #C1440E; color: #FAF5F0; font-size: 16px; font-weight: 500; padding: 15px 20px; border-radius: 4px; text-align: center; margin-top: 4px;"
+                                style-hover="background: #E8834A; color: #FFFFFF;">Book a Compliance Assessment</a>
+                        </div>
+                    </sc-if>
+                </header>
+
+                <section id="top" data-stack="1" data-pad="1"
+                    style="max-width: 1240px; margin: 0 auto; padding: 96px 48px 104px; display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 72px; align-items: center;">
+                    <div>
+                        <h1 data-h1="1"
+                            style="font-family: 'DM Serif Display', Georgia, serif; font-weight: 400; font-size: clamp(38px, 4.4vw, 62px); line-height: 1.04; letter-spacing: -0.02em; margin: 0 0 28px;">
+                            Hereda.<br>
+                            The <span
+                                style="display: inline-block; min-width: 7em; color: #E8834A; transition: opacity 200ms ease; opacity: {{ wordOpacity }};">{{
+                                word }}</span><br>
+                            EUDR compliance solution.
+                        </h1>
+                        <p
+                            style="font-size: 19px; line-height: 1.62; max-width: 560px; color: rgba(44,24,16,0.78); margin: 0 0 36px;">
+                            The EU requires every shipment of cacao and coffee to be traceable to a GPS-verified,
+                            deforestation-free farm by December 2026. We don't just give you software, we go into the
+                            field, register your farmers, and manage the entire process.</p>
+                        <div data-cta-row="1" style="display: flex; gap: 14px; flex-wrap: wrap;">
+                            <a href="https://calendly.com/paola-hereda/30min" target="_blank" rel="noopener"
+                                style="background: #C1440E; color: #FAF5F0; font-size: 16px; font-weight: 500; padding: 17px 30px; border-radius: 4px;"
+                                style-hover="background: #E8834A; color: #FFFFFF;">Book a Compliance Assessment</a>
+                            <a href="#how-it-works"
+                                style="border: 1px solid rgba(44,24,16,0.28); color: #2C1810; font-size: 16px; font-weight: 500; padding: 17px 30px; border-radius: 4px;"
+                                style-hover="border-color: #2C1810; background: rgba(44,24,16,0.04); color: #2C1810;">See
+                                How It Works</a>
+                        </div>
+                    </div>
+                    <div style="display: flex; justify-content: center;">
+                        <div role="img" aria-label="Hereda App — mapped plot with GPS signal and crop details"
+                            style="position: relative; width: 100%; max-width: 440px; aspect-ratio: 491 / 544;"><img
+                                src="assets/hero/phone.png" alt=""
+                                style="position: absolute; inset: 0; width: 100%; height: 100%; display: block;"><img
+                                data-float="1" src="assets/hero/card-parcela.png" alt=""
+                                style="position: absolute; width: 31.36%; height: auto; display: block; filter: drop-shadow(0 12px 18px rgba(44,24,16,0.16)); left: 11.81%; top: 9.01%; animation: heredaFloatA 5.5s ease-in-out infinite;"><img
+                                data-float="1" src="assets/hero/card-cafe.png" alt=""
+                                style="position: absolute; width: 31.36%; height: auto; display: block; filter: drop-shadow(0 12px 18px rgba(44,24,16,0.16)); left: 7.74%; top: 34.74%; animation: heredaFloatB 6.5s ease-in-out -2s infinite;"><img
+                                data-float="1" src="assets/hero/card-gps.png" alt=""
+                                style="position: absolute; width: 31.36%; height: auto; display: block; filter: drop-shadow(0 12px 18px rgba(44,24,16,0.16)); left: 60.69%; top: 67.10%; animation: heredaFloatA 6s ease-in-out -3.5s infinite;">
+                        </div>
+                    </div>
+                </section>
+
+                <section id="what-we-do" style="background: #2C1810; color: #FAF5F0;">
+                    <div data-pad="1" style="max-width: 1240px; margin: 0 auto; padding: 104px 48px;">
+                        <h2 data-h2="1"
+                            style="font-family: 'DM Serif Display', Georgia, serif; font-weight: 400; font-size: 56px; line-height: 1.06; letter-spacing: -0.015em; margin: 0 0 26px; max-width: 16em;">
+                            Robust compliance. Done together.</h2>
+                        <p
+                            style="font-size: 19px; line-height: 1.62; max-width: 760px; color: rgba(250,245,240,0.8); margin: 0 0 72px;">
+                            EUDR compliance isn't a checkbox, it's field verification, risk assessment, and
+                            documentation that has to hold up under audit. We don't hand you a tool and walk away. We're
+                            in the field with your farmers, and in your corner through every step of the process.</p>
+                        <div data-stack="1"
+                            style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 56px; border-top: 1px solid rgba(250,245,240,0.18); padding-top: 44px;">
+                            <div>
+                                <div
+                                    style="width: 34px; height: 34px; border: 1.5px solid #2BBFB0; border-radius: 3px; display: flex; align-items: center; justify-content: center; margin-bottom: 22px;">
+                                    <div
+                                        style="width: 13px; height: 7px; border-left: 1.5px solid #2BBFB0; border-bottom: 1.5px solid #2BBFB0; transform: rotate(-45deg) translateY(-2px);">
+                                    </div>
+                                </div>
+                                <h3
+                                    style="font-family: 'DM Serif Display', Georgia, serif; font-weight: 400; font-size: 27px; margin: 0 0 12px;">
+                                    Field-verified</h3>
+                                <p style="font-size: 16px; line-height: 1.6; color: rgba(250,245,240,0.74); margin: 0;">
+                                    Our team registers and GPS-verifies every farm in person, not from self-reported
+                                    data.</p>
+                            </div>
+                            <div>
+                                <div
+                                    style="width: 34px; height: 34px; border: 1.5px solid #2BBFB0; border-radius: 50% 50% 50% 4px; transform: rotate(-45deg); margin-bottom: 22px;">
+                                </div>
+                                <h3
+                                    style="font-family: 'DM Serif Display', Georgia, serif; font-weight: 400; font-size: 27px; margin: 0 0 12px;">
+                                    Audit-ready</h3>
+                                <p style="font-size: 16px; line-height: 1.6; color: rgba(250,245,240,0.74); margin: 0;">
+                                    Satellite cross-checks and deforestation risk assessments built to hold up under EU
+                                    scrutiny.</p>
+                            </div>
+                            <div>
+                                <div
+                                    style="width: 34px; height: 34px; margin-bottom: 22px; display: grid; grid-template-rows: repeat(3, 1fr); gap: 4px;">
+                                    <div style="background: #2BBFB0; height: 2px;"></div>
+                                    <div style="background: #2BBFB0; height: 2px;"></div>
+                                    <div style="background: #E8834A; height: 2px;"></div>
+                                </div>
+                                <h3
+                                    style="font-family: 'DM Serif Display', Georgia, serif; font-weight: 400; font-size: 27px; margin: 0 0 12px;">
+                                    End-to-end</h3>
+                                <p style="font-size: 16px; line-height: 1.6; color: rgba(250,245,240,0.74); margin: 0;">
+                                    From farmer registration to your Due Diligence Statement, we manage the process with
+                                    you, not just the software.</p>
+                            </div>
+                        </div>
+                        <p
+                            style="font-size: 13px; letter-spacing: 0.02em; color: rgba(250,245,240,0.42); margin: 56px 0 0;">
+                            Deadline for medium and large operators: 30 December 2026.</p>
+                    </div>
+                </section>
+
+                <section id="how-it-works" data-pad="1" style="max-width: 1240px; margin: 0 auto; padding: 112px 48px;">
+                    <p
+                        style="font-family: 'DM Mono', ui-monospace, monospace; font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: #C1440E; margin: 0 0 18px;">
+                        How It Works</p>
+                    <h2 data-h2="1"
+                        style="font-family: 'DM Serif Display', Georgia, serif; font-weight: 400; font-size: 56px; line-height: 1.06; letter-spacing: -0.015em; margin: 0 0 76px; max-width: 20em;">
+                        From the field to your Due Diligence Statement</h2>
+                    <div style="position: relative;">
+                        <div data-step-line="1"
+                            style="position: absolute; top: 21px; left: 3%; right: 3%; height: 1px; background: linear-gradient(90deg, rgba(44,24,16,0.18), rgba(44,24,16,0.18)); z-index: 0;">
+                        </div>
+                        <div data-stack="1"
+                            style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 44px; position: relative; z-index: 1;">
+                            <div>
+                                <div
+                                    style="width: 42px; height: 42px; border-radius: 50%; background: #FAF5F0; border: 1px solid rgba(44,24,16,0.2); display: flex; align-items: center; justify-content: center; font-family: 'DM Serif Display', Georgia, serif; font-size: 21px; margin-bottom: 26px;">
+                                    1</div>
+                                <h3
+                                    style="font-family: 'DM Serif Display', Georgia, serif; font-weight: 400; font-size: 25px; margin: 0 0 12px;">
+                                    Field Registration</h3>
+                                <p style="font-size: 16px; line-height: 1.6; color: rgba(44,24,16,0.72); margin: 0;">Our
+                                    team goes farm by farm: GPS boundaries, land tenure documents, photos, and
+                                    production data, captured in person through the Hereda App.</p>
+                            </div>
+                            <div>
+                                <div
+                                    style="width: 42px; height: 42px; border-radius: 50%; background: #FAF5F0; border: 1px solid rgba(44,24,16,0.2); display: flex; align-items: center; justify-content: center; font-family: 'DM Serif Display', Georgia, serif; font-size: 21px; margin-bottom: 26px;">
+                                    2</div>
+                                <h3
+                                    style="font-family: 'DM Serif Display', Georgia, serif; font-weight: 400; font-size: 25px; margin: 0 0 12px;">
+                                    Deforestation &amp; Risk Audit</h3>
+                                <p style="font-size: 16px; line-height: 1.6; color: rgba(44,24,16,0.72); margin: 0;">
+                                    Every plot is cross-checked against satellite data to confirm it's
+                                    deforestation-free, and assessed against EUDR risk criteria.</p>
+                            </div>
+                            <div>
+                                <div
+                                    style="width: 42px; height: 42px; border-radius: 50%; background: #2BBFB0; border: 1px solid #2BBFB0; color: #2C1810; display: flex; align-items: center; justify-content: center; font-family: 'DM Serif Display', Georgia, serif; font-size: 21px; margin-bottom: 26px;">
+                                    3</div>
+                                <h3
+                                    style="font-family: 'DM Serif Display', Georgia, serif; font-weight: 400; font-size: 25px; margin: 0 0 12px;">
+                                    Farmer Digital Identity</h3>
+                                <p style="font-size: 16px; line-height: 1.6; color: rgba(44,24,16,0.72); margin: 0;">
+                                    Each farmer gets a verified, ongoing digital record, not a one-time data entry, but
+                                    an identity they hold and build on.</p>
+                            </div>
+                            <div>
+                                <div
+                                    style="width: 42px; height: 42px; border-radius: 50%; background: #FAF5F0; border: 1px solid rgba(44,24,16,0.2); display: flex; align-items: center; justify-content: center; font-family: 'DM Serif Display', Georgia, serif; font-size: 21px; margin-bottom: 26px;">
+                                    4</div>
+                                <h3
+                                    style="font-family: 'DM Serif Display', Georgia, serif; font-weight: 400; font-size: 25px; margin: 0 0 12px;">
+                                    Exporter Dashboard &amp; DDS</h3>
+                                <p style="font-size: 16px; line-height: 1.6; color: rgba(44,24,16,0.72); margin: 0;">You
+                                    get full visibility into your verified supply chain, plus the documentation to
+                                    generate and submit your Due Diligence Statement.</p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <section style="background: #F3E9E0;">
+                    <div data-pad="1" style="max-width: 1240px; margin: 0 auto; padding: 112px 48px;">
+                        <p
+                            style="font-family: 'DM Mono', ui-monospace, monospace; font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: #C1440E; margin: 0 0 18px;">
+                            What We Built</p>
+                        <h2 data-h2="1"
+                            style="font-family: 'DM Serif Display', Georgia, serif; font-weight: 400; font-size: 56px; line-height: 1.06; letter-spacing: -0.015em; margin: 0 0 72px; max-width: 20em;">
+                            One system, built for both ends of the chain</h2>
+                        <div data-stack="1" style="display: grid; grid-template-columns: 1fr 1fr; gap: 40px;">
+
+                            <div id="app"
+                                style="background: #FAF5F0; border-top: 3px solid #2BBFB0; border-radius: 4px; padding: 44px 40px 0; display: flex; flex-direction: column;">
+                                <p
+                                    style="font-family: 'DM Mono', ui-monospace, monospace; font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; color: #2BBFB0; margin: 0 0 16px;">
+                                    Hereda App</p>
+                                <h3
+                                    style="font-family: 'DM Serif Display', Georgia, serif; font-weight: 400; font-size: 34px; line-height: 1.15; margin: 0 0 18px;">
+                                    Their land. Their record. Theirs to keep.</h3>
+                                <p
+                                    style="font-size: 17px; line-height: 1.62; color: rgba(44,24,16,0.76); margin: 0 0 14px;">
+                                    The Hereda App gives every registered farmer a verified digital identity —
+                                    GPS-mapped land, production history, and compliance documentation, all in one place,
+                                    owned by them. It's not just data collected for someone else's compliance file. It's
+                                    the start of a record that's theirs, and that they can build on.</p>
+                                <p style="font-size: 15px; font-style: italic; color: #2BBFB0; margin: 0 0 30px;">
+                                    Compliance is where it starts.</p>
+                                <p
+                                    style="font-family: 'DM Mono', ui-monospace, monospace; font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: rgba(44,24,16,0.55); margin: 0 0 12px;">
+                                    Download the app here</p>
+                                <div style="display: flex; gap: 10px; flex-wrap: wrap; margin: 0 0 40px;">
+                                    <a href="https://play.google.com/store/apps/details?id=com.hereda.app"
+                                        target="_blank" rel="noopener"
+                                        style="display: inline-block; line-height: 0;"><img
+                                            src="assets/badge-google-play-en.png" alt="Get it on Google Play"
+                                            style="height: 46px; width: auto; display: block;"></a>
+                                    <a href="https://apps.apple.com/gb/app/hereda/id6805068970" target="_blank"
+                                        rel="noopener" style="display: inline-block; line-height: 0;"><img
+                                            src="assets/badge-app-store-en.svg" alt="Download on the App Store"
+                                            style="height: 46px; width: auto; display: block;"></a>
+                                </div>
+                                <div style="margin-top: auto; display: flex; justify-content: center;">
+                                    <div
+                                        style="width: 246px; border: 9px solid #2C1810; border-bottom: none; border-radius: 30px 30px 0 0; padding: 12px 10px 0; background: #2C1810;">
+                                        <div
+                                            style="border-radius: 20px 20px 0 0; overflow: hidden; background: #2C1810;">
+                                            <img src="assets/app-sale-code.png"
+                                                alt="Hereda App — verified farmer profile with EUDR status"
+                                                style="width: 100%; display: block;">
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div
+                                style="background: #2C1810; border-top: 3px solid #E8834A; border-radius: 4px; padding: 44px 40px 0; display: flex; flex-direction: column; color: #FAF5F0;">
+                                <p
+                                    style="font-family: 'DM Mono', ui-monospace, monospace; font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; color: #E8834A; margin: 0 0 16px;">
+                                    Exporter Dashboard</p>
+                                <h3
+                                    style="font-family: 'DM Serif Display', Georgia, serif; font-weight: 400; font-size: 34px; line-height: 1.15; margin: 0 0 18px;">
+                                    Full visibility, zero guesswork.</h3>
+                                <p
+                                    style="font-size: 17px; line-height: 1.62; color: rgba(250,245,240,0.78); margin: 0 0 36px;">
+                                    Real-time visibility into your verified supply chain; every farm, every risk
+                                    assessment, every document, plus everything you need to generate and submit your Due
+                                    Diligence Statement.</p>
+                                <div style="margin-top: auto;">
+                                    <div style="background: #FAF5F0; border-radius: 6px 6px 0 0; overflow: hidden;">
+                                        <div
+                                            style="display: flex; align-items: center; gap: 6px; padding: 11px 14px; background: #EFE4DA; border-bottom: 1px solid rgba(44,24,16,0.1);">
+                                            <div
+                                                style="width: 9px; height: 9px; border-radius: 50%; background: rgba(44,24,16,0.22);">
+                                            </div>
+                                            <div
+                                                style="width: 9px; height: 9px; border-radius: 50%; background: rgba(44,24,16,0.22);">
+                                            </div>
+                                            <div
+                                                style="width: 9px; height: 9px; border-radius: 50%; background: rgba(44,24,16,0.22);">
+                                            </div>
+                                        </div>
+                                        <div style="overflow: hidden; background: #FAF5F0;">
+                                            <img src="assets/dashboard-overview.png"
+                                                alt="Exporter Dashboard — registered farmers, EUDR verification and DDS reports"
+                                                style="width: 100%; display: block;">
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+                </section>
+
+                <section id="how-to-use" style="background: #4A2419; color: #FAF5F0;">
+                    <div data-pad="1" data-stack="1"
+                        style="max-width: 1240px; margin: 0 auto; padding: 112px 48px; display: grid; grid-template-columns: 1fr 1fr; gap: 72px; align-items: start;">
+                        <div>
+                            <p
+                                style="font-family: 'DM Mono', ui-monospace, monospace; font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: #2BBFB0; margin: 0 0 18px;">
+                                How to Use the App</p>
+                            <h2 data-h2="1"
+                                style="font-family: 'DM Serif Display', Georgia, serif; font-weight: 400; font-size: 56px; line-height: 1.06; letter-spacing: -0.015em; margin: 0 0 26px;">
+                                Learn the app, one short video at a time.</h2>
+                            <p
+                                style="font-size: 19px; line-height: 1.62; color: rgba(250,245,240,0.8); margin: 0 0 40px; max-width: 30em;">
+                                We post step-by-step video guides on our Instagram, so farmers and field teams can learn
+                                the Hereda App at their own pace, right from their phone.</p>
+                            <div data-cta-row="1" style="display: flex; gap: 14px; flex-wrap: wrap;">
+                                <a href="https://www.instagram.com/hereda.app/" target="_blank" rel="noopener"
+                                    style="display: inline-flex; align-items: center; justify-content: center; gap: 12px; background: #FAF5F0; color: #2C1810; font-size: 16px; font-weight: 500; padding: 15px 28px 15px 22px; border-radius: 4px;"
+                                    style-hover="background: #FFFFFF; color: #2C1810;"><img
+                                        src="assets/instagram-logo.png" alt=""
+                                        style="width: 24px; height: 24px; display: block; flex: none;">Watch the guides
+                                    on Instagram</a>
+                                <a href="#app"
+                                    style="border: 1px solid rgba(250,245,240,0.35); color: #FAF5F0; font-size: 16px; font-weight: 500; padding: 17px 30px; border-radius: 4px;"
+                                    style-hover="border-color: #FAF5F0; background: rgba(250,245,240,0.06); color: #FAF5F0;">Download
+                                    the app</a>
+                            </div>
+                        </div>
+                        <div style="border-bottom: 1px solid rgba(250,245,240,0.16);">
+                            <a href="https://www.instagram.com/hereda.app/" target="_blank" rel="noopener"
+                                style="display: grid; grid-template-columns: 44px 1fr; gap: 18px; align-items: start; padding: 26px 0; border-top: 1px solid rgba(250,245,240,0.16); color: #FAF5F0;"
+                                style-hover="color: #FAF5F0; background: rgba(250,245,240,0.03);">
+                                <span
+                                    style="font-family: 'DM Mono', ui-monospace, monospace; font-size: 13px; letter-spacing: 0.08em; color: #2BBFB0; padding-top: 6px;">01</span>
+                                <span>
+                                    <span
+                                        style="display: block; font-family: 'DM Serif Display', Georgia, serif; font-size: 25px; margin: 0 0 6px;">Getting
+                                        started</span>
+                                    <span
+                                        style="display: block; font-size: 16px; line-height: 1.55; color: rgba(250,245,240,0.72); margin: 0 0 10px;">Download
+                                        the app and open your profile for the first time.</span>
+                                    <span
+                                        style="display: block; font-size: 14px; font-weight: 500; color: #2BBFB0;">Watch
+                                        on Instagram &rarr;</span>
+                                </span>
+                            </a>
+                            <a href="https://www.instagram.com/hereda.app/" target="_blank" rel="noopener"
+                                style="display: grid; grid-template-columns: 44px 1fr; gap: 18px; align-items: start; padding: 26px 0; border-top: 1px solid rgba(250,245,240,0.16); color: #FAF5F0;"
+                                style-hover="color: #FAF5F0; background: rgba(250,245,240,0.03);">
+                                <span
+                                    style="font-family: 'DM Mono', ui-monospace, monospace; font-size: 13px; letter-spacing: 0.08em; color: #2BBFB0; padding-top: 6px;">02</span>
+                                <span>
+                                    <span
+                                        style="display: block; font-family: 'DM Serif Display', Georgia, serif; font-size: 25px; margin: 0 0 6px;">Your
+                                        farm map</span>
+                                    <span
+                                        style="display: block; font-size: 16px; line-height: 1.55; color: rgba(250,245,240,0.72); margin: 0 0 10px;">See
+                                        your GPS-mapped plot and what each detail means.</span>
+                                    <span
+                                        style="display: block; font-size: 14px; font-weight: 500; color: #2BBFB0;">Watch
+                                        on Instagram &rarr;</span>
+                                </span>
+                            </a>
+                            <a href="https://www.instagram.com/hereda.app/" target="_blank" rel="noopener"
+                                style="display: grid; grid-template-columns: 44px 1fr; gap: 18px; align-items: start; padding: 26px 0; border-top: 1px solid rgba(250,245,240,0.16); color: #FAF5F0;"
+                                style-hover="color: #FAF5F0; background: rgba(250,245,240,0.03);">
+                                <span
+                                    style="font-family: 'DM Mono', ui-monospace, monospace; font-size: 13px; letter-spacing: 0.08em; color: #2BBFB0; padding-top: 6px;">03</span>
+                                <span>
+                                    <span
+                                        style="display: block; font-family: 'DM Serif Display', Georgia, serif; font-size: 25px; margin: 0 0 6px;">Your
+                                        digital identity</span>
+                                    <span
+                                        style="display: block; font-size: 16px; line-height: 1.55; color: rgba(250,245,240,0.72); margin: 0 0 10px;">Check
+                                        your verified record and EUDR status.</span>
+                                    <span
+                                        style="display: block; font-size: 14px; font-weight: 500; color: #2BBFB0;">Watch
+                                        on Instagram &rarr;</span>
+                                </span>
+                            </a>
+                        </div>
+                    </div>
+                </section>
+
+                <section id="why-hereda" data-pad="1" style="max-width: 1240px; margin: 0 auto; padding: 128px 48px;">
+                    <div>
+                        <div>
+                            <p
+                                style="font-family: 'DM Mono', ui-monospace, monospace; font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: #C1440E; margin: 0 0 22px;">
+                                Why Hereda</p>
+                            <h2 data-h2-lg="1"
+                                style="font-family: 'DM Serif Display', Georgia, serif; font-weight: 400; font-size: 68px; line-height: 1.0; letter-spacing: -0.02em; margin: 0 0 24px;">
+                                Compliance, built from the ground up.</h2>
+                            <p
+                                style="font-family: 'DM Serif Display', Georgia, serif; font-size: 26px; line-height: 1.35; color: rgba(44,24,16,0.7); margin: 0 0 44px; max-width: 22em;">
+                                Not a box to check — a chance to build something better, with everyone who grows it.</p>
+                            <p
+                                style="font-size: 18px; line-height: 1.68; color: rgba(44,24,16,0.8); margin: 0 0 22px; max-width: 34em;">
+                                Most compliance tools stop at the dashboard. They hand you a login and leave the hardest
+                                part - the fieldwork - to you. Hereda goes into the field. We register your farmers,
+                                verify their land, and manage the process end to end.</p>
+                            <p
+                                style="font-size: 18px; line-height: 1.68; color: rgba(44,24,16,0.8); margin: 0; max-width: 34em;">
+                                EUDR is where we start, not where we stop. And we build this with farmers, not around
+                                them. Every person we register isn't a data point in someone else's compliance file,
+                                they're a participant in a system built with them.</p>
+                        </div>
+                    </div>
+                </section>
+
+                <section style="background: #C1440E; color: #FAF5F0;">
+                    <div data-pad="1"
+                        style="max-width: 1240px; margin: 0 auto; padding: 112px 48px; text-align: center;">
+                        <h2 data-h2-lg="1"
+                            style="font-family: 'DM Serif Display', Georgia, serif; font-weight: 400; font-size: 64px; line-height: 1.04; letter-spacing: -0.02em; margin: 0 0 20px;">
+                            Let's get this done - together.</h2>
+                        <p
+                            style="font-size: 19px; line-height: 1.6; color: rgba(250,245,240,0.9); max-width: 640px; margin: 0 auto 40px;">
+                            Book a compliance assessment and we'll map out exactly what your supply chain needs before
+                            December 2026.</p>
+                        <a href="https://calendly.com/paola-hereda/30min" target="_blank" rel="noopener"
+                            style="display: inline-block; background: #FAF5F0; color: #C1440E; font-size: 17px; font-weight: 500; padding: 19px 34px; border-radius: 4px;"
+                            style-hover="background: #2C1810; color: #FAF5F0;">Book a Compliance Assessment</a>
+                    </div>
+                </section>
+
+                <footer style="background: #2C1810; color: rgba(250,245,240,0.7);">
+                    <div data-pad="1" data-footer-grid="1"
+                        style="max-width: 1240px; margin: 0 auto; padding: 76px 48px 34px; display: grid; grid-template-columns: 1.3fr 0.6fr 0.6fr 0.7fr; gap: 56px;">
+                        <div>
+                            <img src="assets/hereda-lockup-dark.png" alt="Hereda"
+                                style="height: 44px; width: auto; display: block; margin-bottom: 22px;">
+                            <p style="font-size: 15px; line-height: 1.6; max-width: 30em; margin: 0;">Hereda is a
+                                compliance partner building verified digital identity infrastructure for smallholder
+                                cacao and coffee farmers.</p>
+                        </div>
+                        <div>
+                            <p
+                                style="font-family: 'DM Mono', ui-monospace, monospace; font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: rgba(250,245,240,0.45); margin: 0 0 18px;">
+                                Company</p>
+                            <div style="display: flex; flex-direction: column; gap: 11px; font-size: 15px;">
+                                <a href="#what-we-do" style="color: rgba(250,245,240,0.78);"
+                                    style-hover="color: #E8834A;">What We Do</a>
+                                <a href="#how-it-works" style="color: rgba(250,245,240,0.78);"
+                                    style-hover="color: #E8834A;">How It Works</a>
+                                <a href="#how-to-use" style="color: rgba(250,245,240,0.78);"
+                                    style-hover="color: #E8834A;">How to Use the App</a>
+                                <a href="#why-hereda" style="color: rgba(250,245,240,0.78);"
+                                    style-hover="color: #E8834A;">Why Hereda</a>
+                            </div>
+                        </div>
+                        <div>
+                            <p
+                                style="font-family: 'DM Mono', ui-monospace, monospace; font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: rgba(250,245,240,0.45); margin: 0 0 18px;">
+                                Legal</p>
+                            <div style="display: flex; flex-direction: column; gap: 11px; font-size: 15px;">
+                                <a href="/privacy" style="color: rgba(250,245,240,0.78);"
+                                    style-hover="color: #E8834A;">Privacy Policy</a>
+
+                            </div>
+                        </div>
+                        <div>
+                            <p
+                                style="font-family: 'DM Mono', ui-monospace, monospace; font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: rgba(250,245,240,0.45); margin: 0 0 18px;">
+                                Contact</p>
+                            <div style="display: flex; flex-direction: column; gap: 11px; font-size: 15px;">
+                                <a href="mailto:Info@hereda.co" style="color: rgba(250,245,240,0.78);"
+                                    style-hover="color: #E8834A;">Info@hereda.co</a>
+                                <a href="https://www.instagram.com/hereda.app/" target="_blank" rel="noopener"
+                                    style="color: rgba(250,245,240,0.78); display: inline-flex; align-items: center; gap: 9px;"
+                                    style-hover="color: #E8834A;"><img src="assets/instagram-logo.png" alt=""
+                                        style="width: 18px; height: 18px; display: block; flex: none;">Instagram</a>
+                                <span style="line-height: 1.5;">124 City Road<br>London, EC1V 2NX</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div data-pad="1" style="max-width: 1240px; margin: 0 auto; padding: 0 48px 40px;">
+                        <div
+                            style="border-top: 1px solid rgba(250,245,240,0.14); padding-top: 26px; display: flex; flex-wrap: wrap; gap: 8px 28px; font-size: 13px; line-height: 1.6; color: rgba(250,245,240,0.45);">
+                            <span>© 2026 Hereda Limited. All rights reserved.</span>
+                            <span>Hereda Limited, registered in England and Wales, company number 17363929.</span>
+                            <span>Registered office: 124 City Road, London, EC1V 2NX, United Kingdom.</span>
+                        </div>
+                    </div>
+                </footer>
+            </sc-if>
+
+            <sc-if value="{{ isEs }}" hint-placeholder-val="{{ false }}">
+                <header
+                    style="position: sticky; top: 0; z-index: 50; background: rgba(250,245,240,0.94); backdrop-filter: blur(10px); border-bottom: 1px solid rgba(44,24,16,0.09);">
+                    <div data-pad="1"
+                        style="max-width: 1240px; margin: 0 auto; padding: 20px 48px; display: flex; align-items: center; justify-content: space-between; gap: 24px;">
+                        <a href="#top-es" style="display: flex; align-items: center;"><img
+                                src="assets/hereda-lockup-light.png" alt="Hereda"
+                                style="height: 38px; width: auto; display: block;"></a>
+                        <div style="display: flex; align-items: center; gap: 20px;">
+                            <nav data-desktop-nav="1" style="display: flex; align-items: center; gap: 38px;">
+                                <a href="#what-we-do-es"
+                                    style="color: #2C1810; font-size: 15px; font-weight: 500; letter-spacing: 0.01em; white-space: nowrap;"
+                                    style-hover="color: #C1440E;">Qué Hacemos</a>
+                                <a href="#how-it-works-es"
+                                    style="color: #2C1810; font-size: 15px; font-weight: 500; letter-spacing: 0.01em; white-space: nowrap;"
+                                    style-hover="color: #C1440E;">Cómo Funciona</a>
+                                <a href="#how-to-use-es"
+                                    style="color: #2C1810; font-size: 15px; font-weight: 500; letter-spacing: 0.01em; white-space: nowrap;"
+                                    style-hover="color: #C1440E;">Cómo Usar la App</a>
+                                <a href="#why-hereda-es"
+                                    style="color: #2C1810; font-size: 15px; font-weight: 500; letter-spacing: 0.01em; white-space: nowrap;"
+                                    style-hover="color: #C1440E;">Por Qué Hereda</a>
+                            </nav>
+                            <a data-header-cta="1" href="https://calendly.com/paola-hereda/30min" target="_blank"
+                                rel="noopener"
+                                style="background: #C1440E; color: #FAF5F0; font-size: 15px; font-weight: 500; padding: 13px 22px; border-radius: 4px; white-space: nowrap;"
+                                style-hover="background: #E8834A; color: #FFFFFF;">Agenda tu Evaluación</a>
+                            <button onClick="{{ toggleLang }}" aria-label="Ver en inglés"
+                                style="font-family: 'DM Mono', ui-monospace, monospace; font-size: 12px; letter-spacing: 0.08em; padding: 11px 13px; border: 1px solid rgba(44,24,16,0.2); border-radius: 4px; background: transparent; color: #2C1810; cursor: pointer;"
+                                style-hover="border-color: #2C1810; background: rgba(44,24,16,0.04);">EN</button>
+                            <button data-menu-btn="1" onClick="{{ toggleMenu }}" aria-label="Menu"
+                                style="display: none; flex-direction: column; justify-content: center; gap: 5px; width: 42px; height: 42px; padding: 0 10px; background: transparent; border: 1px solid rgba(44,24,16,0.2); border-radius: 4px; cursor: pointer;">
+                                <span style="height: 1.5px; background: #2C1810; display: block;"></span>
+                                <span style="height: 1.5px; background: #2BBFB0; display: block;"></span>
+                                <span style="height: 1.5px; background: #E8834A; display: block;"></span>
+                            </button>
+                        </div>
+                    </div>
+                    <sc-if value="{{ menuOpen }}" hint-placeholder-val="{{ false }}">
+                        <div data-pad="1"
+                            style="border-top: 1px solid rgba(44,24,16,0.09); padding: 18px 48px 24px; display: flex; flex-direction: column; gap: 16px;">
+                            <a href="#what-we-do-es" onClick="{{ closeMenu }}"
+                                style="color: #2C1810; font-size: 17px; font-weight: 500;">Qué Hacemos</a>
+                            <a href="#how-it-works-es" onClick="{{ closeMenu }}"
+                                style="color: #2C1810; font-size: 17px; font-weight: 500;">Cómo Funciona</a>
+                            <a href="#how-to-use-es" onClick="{{ closeMenu }}"
+                                style="color: #2C1810; font-size: 17px; font-weight: 500;">Cómo Usar la App</a>
+                            <a href="#why-hereda-es" onClick="{{ closeMenu }}"
+                                style="color: #2C1810; font-size: 17px; font-weight: 500;">Por Qué Hereda</a>
+                            <a href="https://calendly.com/paola-hereda/30min" target="_blank" rel="noopener"
+                                onClick="{{ closeMenu }}"
+                                style="background: #C1440E; color: #FAF5F0; font-size: 16px; font-weight: 500; padding: 15px 20px; border-radius: 4px; text-align: center; margin-top: 4px;"
+                                style-hover="background: #E8834A; color: #FFFFFF;">Agenda tu Evaluación</a>
+                        </div>
+                    </sc-if>
+                </header>
+
+                <section id="top-es" data-stack="1" data-pad="1"
+                    style="max-width: 1240px; margin: 0 auto; padding: 96px 48px 104px; display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 72px; align-items: center;">
+                    <div>
+                        <h1 data-h1="1"
+                            style="font-family: 'DM Serif Display', Georgia, serif; font-weight: 400; font-size: clamp(38px, 4.4vw, 62px); line-height: 1.04; letter-spacing: -0.02em; margin: 0 0 28px;">
+                            Hereda.<br>
+                            La solución <span
+                                style="display: inline-block; min-width: 7em; color: #E8834A; transition: opacity 200ms ease; opacity: {{ wordOpacity }};">{{
+                                word }}</span><br>
+                            de cumplimiento EUDR.
+                        </h1>
+                        <p
+                            style="font-size: 19px; line-height: 1.62; max-width: 560px; color: rgba(44,24,16,0.78); margin: 0 0 36px;">
+                            La UE exige que cada embarque de cacao y café sea trazable hasta una finca verificada por
+                            GPS y libre de deforestación antes de diciembre de 2026. No solo te entregamos un software:
+                            vamos al campo, registramos a tus agricultores y gestionamos todo el proceso.</p>
+                        <div data-cta-row="1" style="display: flex; gap: 14px; flex-wrap: wrap;">
+                            <a href="https://calendly.com/paola-hereda/30min" target="_blank" rel="noopener"
+                                style="background: #C1440E; color: #FAF5F0; font-size: 16px; font-weight: 500; padding: 17px 30px; border-radius: 4px;"
+                                style-hover="background: #E8834A; color: #FFFFFF;">Agenda tu Evaluación</a>
+                            <a href="#how-it-works-es"
+                                style="border: 1px solid rgba(44,24,16,0.28); color: #2C1810; font-size: 16px; font-weight: 500; padding: 17px 30px; border-radius: 4px;"
+                                style-hover="border-color: #2C1810; background: rgba(44,24,16,0.04); color: #2C1810;">Ver
+                                Cómo Funciona</a>
+                        </div>
+                    </div>
+                    <div style="display: flex; justify-content: center;">
+                        <div role="img" aria-label="Hereda App — mapped plot with GPS signal and crop details"
+                            style="position: relative; width: 100%; max-width: 440px; aspect-ratio: 491 / 544;"><img
+                                src="assets/hero/phone.png" alt=""
+                                style="position: absolute; inset: 0; width: 100%; height: 100%; display: block;"><img
+                                data-float="1" src="assets/hero/card-parcela.png" alt=""
+                                style="position: absolute; width: 31.36%; height: auto; display: block; filter: drop-shadow(0 12px 18px rgba(44,24,16,0.16)); left: 11.81%; top: 9.01%; animation: heredaFloatA 5.5s ease-in-out infinite;"><img
+                                data-float="1" src="assets/hero/card-cafe.png" alt=""
+                                style="position: absolute; width: 31.36%; height: auto; display: block; filter: drop-shadow(0 12px 18px rgba(44,24,16,0.16)); left: 7.74%; top: 34.74%; animation: heredaFloatB 6.5s ease-in-out -2s infinite;"><img
+                                data-float="1" src="assets/hero/card-gps.png" alt=""
+                                style="position: absolute; width: 31.36%; height: auto; display: block; filter: drop-shadow(0 12px 18px rgba(44,24,16,0.16)); left: 60.69%; top: 67.10%; animation: heredaFloatA 6s ease-in-out -3.5s infinite;">
+                        </div>
+                    </div>
+                </section>
+
+                <section id="what-we-do-es" style="background: #2C1810; color: #FAF5F0;">
+                    <div data-pad="1" style="max-width: 1240px; margin: 0 auto; padding: 104px 48px;">
+                        <h2 data-h2="1"
+                            style="font-family: 'DM Serif Display', Georgia, serif; font-weight: 400; font-size: 56px; line-height: 1.06; letter-spacing: -0.015em; margin: 0 0 26px; max-width: 16em;">
+                            Cumplimiento robusto. Hecho en Equipo</h2>
+                        <p
+                            style="font-size: 19px; line-height: 1.62; max-width: 760px; color: rgba(250,245,240,0.8); margin: 0 0 72px;">
+                            El cumplimiento del EUDR no es una casilla que se marca: es verificación en campo,
+                            evaluación de riesgo y documentación que debe sostenerse ante una auditoría. No te
+                            entregamos una herramienta y desaparecemos. Estamos en el campo con tus agricultores y a tu
+                            lado en cada paso del proceso.</p>
+                        <div data-stack="1"
+                            style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 56px; border-top: 1px solid rgba(250,245,240,0.18); padding-top: 44px;">
+                            <div>
+                                <div
+                                    style="width: 34px; height: 34px; border: 1.5px solid #2BBFB0; border-radius: 3px; display: flex; align-items: center; justify-content: center; margin-bottom: 22px;">
+                                    <div
+                                        style="width: 13px; height: 7px; border-left: 1.5px solid #2BBFB0; border-bottom: 1.5px solid #2BBFB0; transform: rotate(-45deg) translateY(-2px);">
+                                    </div>
+                                </div>
+                                <h3
+                                    style="font-family: 'DM Serif Display', Georgia, serif; font-weight: 400; font-size: 27px; margin: 0 0 12px;">
+                                    Verificado en campo</h3>
+                                <p style="font-size: 16px; line-height: 1.6; color: rgba(250,245,240,0.74); margin: 0;">
+                                    Nuestro equipo registra y verifica por GPS cada finca en persona, no con datos
+                                    autoreportados.</p>
+                            </div>
+                            <div>
+                                <div
+                                    style="width: 34px; height: 34px; border: 1.5px solid #2BBFB0; border-radius: 50% 50% 50% 4px; transform: rotate(-45deg); margin-bottom: 22px;">
+                                </div>
+                                <h3
+                                    style="font-family: 'DM Serif Display', Georgia, serif; font-weight: 400; font-size: 27px; margin: 0 0 12px;">
+                                    Listo para auditoría</h3>
+                                <p style="font-size: 16px; line-height: 1.6; color: rgba(250,245,240,0.74); margin: 0;">
+                                    Cruces con datos satelitales y evaluaciones de riesgo de deforestación hechas para
+                                    resistir el escrutinio europeo.</p>
+                            </div>
+                            <div>
+                                <div
+                                    style="width: 34px; height: 34px; margin-bottom: 22px; display: grid; grid-template-rows: repeat(3, 1fr); gap: 4px;">
+                                    <div style="background: #2BBFB0; height: 2px;"></div>
+                                    <div style="background: #2BBFB0; height: 2px;"></div>
+                                    <div style="background: #E8834A; height: 2px;"></div>
+                                </div>
+                                <h3
+                                    style="font-family: 'DM Serif Display', Georgia, serif; font-weight: 400; font-size: 27px; margin: 0 0 12px;">
+                                    De punta a punta</h3>
+                                <p style="font-size: 16px; line-height: 1.6; color: rgba(250,245,240,0.74); margin: 0;">
+                                    Desde el registro del agricultor hasta tu Declaración de Diligencia Debida,
+                                    gestionamos el proceso contigo, no solo el software.</p>
+                            </div>
+                        </div>
+                        <p
+                            style="font-size: 13px; letter-spacing: 0.02em; color: rgba(250,245,240,0.42); margin: 56px 0 0;">
+                            Fecha límite para operadores medianos y grandes: 30 de diciembre de 2026.</p>
+                    </div>
+                </section>
+
+                <section id="how-it-works-es" data-pad="1"
+                    style="max-width: 1240px; margin: 0 auto; padding: 112px 48px;">
+                    <p
+                        style="font-family: 'DM Mono', ui-monospace, monospace; font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: #C1440E; margin: 0 0 18px;">
+                        Cómo Funciona</p>
+                    <h2 data-h2="1"
+                        style="font-family: 'DM Serif Display', Georgia, serif; font-weight: 400; font-size: 56px; line-height: 1.06; letter-spacing: -0.015em; margin: 0 0 76px; max-width: 20em;">
+                        Del campo a tu Declaración de Debida Diligencia</h2>
+                    <div style="position: relative;">
+                        <div data-step-line="1"
+                            style="position: absolute; top: 21px; left: 3%; right: 3%; height: 1px; background: linear-gradient(90deg, rgba(44,24,16,0.18), rgba(44,24,16,0.18)); z-index: 0;">
+                        </div>
+                        <div data-stack="1"
+                            style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 44px; position: relative; z-index: 1;">
+                            <div>
+                                <div
+                                    style="width: 42px; height: 42px; border-radius: 50%; background: #FAF5F0; border: 1px solid rgba(44,24,16,0.2); display: flex; align-items: center; justify-content: center; font-family: 'DM Serif Display', Georgia, serif; font-size: 21px; margin-bottom: 26px;">
+                                    1</div>
+                                <h3
+                                    style="font-family: 'DM Serif Display', Georgia, serif; font-weight: 400; font-size: 25px; margin: 0 0 12px;">
+                                    Registro en campo</h3>
+                                <p style="font-size: 16px; line-height: 1.6; color: rgba(44,24,16,0.72); margin: 0;">
+                                    Nuestro equipo va finca por finca: linderos GPS, documentos de tenencia de la
+                                    tierra, fotos y datos de producción, capturados en persona con la app de Hereda.</p>
+                            </div>
+                            <div>
+                                <div
+                                    style="width: 42px; height: 42px; border-radius: 50%; background: #FAF5F0; border: 1px solid rgba(44,24,16,0.2); display: flex; align-items: center; justify-content: center; font-family: 'DM Serif Display', Georgia, serif; font-size: 21px; margin-bottom: 26px;">
+                                    2</div>
+                                <h3
+                                    style="font-family: 'DM Serif Display', Georgia, serif; font-weight: 400; font-size: 25px; margin: 0 0 12px;">
+                                    Auditoría de deforestación y riesgo</h3>
+                                <p style="font-size: 16px; line-height: 1.6; color: rgba(44,24,16,0.72); margin: 0;">
+                                    Cada parcela se cruza con datos satelitales para confirmar que está libre de
+                                    deforestación y se evalúa según los criterios de riesgo del EUDR.</p>
+                            </div>
+                            <div>
+                                <div
+                                    style="width: 42px; height: 42px; border-radius: 50%; background: #2BBFB0; border: 1px solid #2BBFB0; color: #2C1810; display: flex; align-items: center; justify-content: center; font-family: 'DM Serif Display', Georgia, serif; font-size: 21px; margin-bottom: 26px;">
+                                    3</div>
+                                <h3
+                                    style="font-family: 'DM Serif Display', Georgia, serif; font-weight: 400; font-size: 25px; margin: 0 0 12px;">
+                                    Identidad digital del agricultor</h3>
+                                <p style="font-size: 16px; line-height: 1.6; color: rgba(44,24,16,0.72); margin: 0;">
+                                    Cada agricultor obtiene un registro digital verificado y permanente: no un dato
+                                    capturado una sola vez, sino una identidad que le pertenece y sobre la que puede
+                                    construir.</p>
+                            </div>
+                            <div>
+                                <div
+                                    style="width: 42px; height: 42px; border-radius: 50%; background: #FAF5F0; border: 1px solid rgba(44,24,16,0.2); display: flex; align-items: center; justify-content: center; font-family: 'DM Serif Display', Georgia, serif; font-size: 21px; margin-bottom: 26px;">
+                                    4</div>
+                                <h3
+                                    style="font-family: 'DM Serif Display', Georgia, serif; font-weight: 400; font-size: 25px; margin: 0 0 12px;">
+                                    Panel del exportador y DDS</h3>
+                                <p style="font-size: 16px; line-height: 1.6; color: rgba(44,24,16,0.72); margin: 0;">
+                                    Obtienes visibilidad total de tu cadena de suministro verificada, más la
+                                    documentación para generar y presentar tu Declaración de Diligencia Debida.</p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <section style="background: #F3E9E0;">
+                    <div data-pad="1" style="max-width: 1240px; margin: 0 auto; padding: 112px 48px;">
+                        <p
+                            style="font-family: 'DM Mono', ui-monospace, monospace; font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: #C1440E; margin: 0 0 18px;">
+                            Lo Que Construimos</p>
+                        <h2 data-h2="1"
+                            style="font-family: 'DM Serif Display', Georgia, serif; font-weight: 400; font-size: 56px; line-height: 1.06; letter-spacing: -0.015em; margin: 0 0 72px; max-width: 20em;">
+                            Un solo sistema, construido para los dos extremos de la cadena</h2>
+                        <div data-stack="1" style="display: grid; grid-template-columns: 1fr 1fr; gap: 40px;">
+
+                            <div id="app-es"
+                                style="background: #FAF5F0; border-top: 3px solid #2BBFB0; border-radius: 4px; padding: 44px 40px 0; display: flex; flex-direction: column;">
+                                <p
+                                    style="font-family: 'DM Mono', ui-monospace, monospace; font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; color: #2BBFB0; margin: 0 0 16px;">
+                                    Hereda App</p>
+                                <h3
+                                    style="font-family: 'DM Serif Display', Georgia, serif; font-weight: 400; font-size: 34px; line-height: 1.15; margin: 0 0 18px;">
+                                    Para el Productor: Su registro, su polígono, su Identidad Digital.</h3>
+                                <p
+                                    style="font-size: 17px; line-height: 1.62; color: rgba(44,24,16,0.76); margin: 0 0 14px;">
+                                    La app de Hereda le da a cada agricultor registrado una identidad digital
+                                    verificada: tierra mapeada por GPS, historial de producción y documentación de
+                                    cumplimiento, todo en un solo lugar y en sus manos. No son datos recogidos para el
+                                    expediente de otro. Es el inicio de un registro que es suyo y sobre el que puede
+                                    construir.</p>
+                                <p style="font-size: 15px; font-style: italic; color: #2BBFB0; margin: 0 0 30px;">El
+                                    cumplimiento es solo el comienzo.</p>
+                                <p
+                                    style="font-family: 'DM Mono', ui-monospace, monospace; font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: rgba(44,24,16,0.55); margin: 0 0 12px;">
+                                    Descarga la app aquí</p>
+                                <div style="display: flex; gap: 10px; flex-wrap: wrap; margin: 0 0 40px;">
+                                    <a href="https://play.google.com/store/apps/details?id=com.hereda.app"
+                                        target="_blank" rel="noopener"
+                                        style="display: inline-block; line-height: 0;"><img
+                                            src="assets/badge-google-play-es.png" alt="Disponible en Google Play"
+                                            style="height: 46px; width: auto; display: block;"></a>
+                                    <a href="https://apps.apple.com/gb/app/hereda/id6805068970" target="_blank"
+                                        rel="noopener" style="display: inline-block; line-height: 0;"><img
+                                            src="assets/badge-app-store-es.png" alt="Descárgalo en el App Store"
+                                            style="height: 46px; width: auto; display: block;"></a>
+                                </div>
+                                <div style="margin-top: auto; display: flex; justify-content: center;">
+                                    <div
+                                        style="width: 246px; border: 9px solid #2C1810; border-bottom: none; border-radius: 30px 30px 0 0; padding: 12px 10px 0; background: #2C1810;">
+                                        <div
+                                            style="border-radius: 20px 20px 0 0; overflow: hidden; background: #2C1810;">
+                                            <img src="assets/app-sale-code.png"
+                                                alt="App de Hereda — perfil verificado del agricultor con estado EUDR"
+                                                style="width: 100%; display: block;">
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div
+                                style="background: #2C1810; border-top: 3px solid #E8834A; border-radius: 4px; padding: 44px 40px 0; display: flex; flex-direction: column; color: #FAF5F0;">
+                                <p
+                                    style="font-family: 'DM Mono', ui-monospace, monospace; font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; color: #E8834A; margin: 0 0 16px;">
+                                    Panel del Exportador</p>
+                                <h3
+                                    style="font-family: 'DM Serif Display', Georgia, serif; font-weight: 400; font-size: 34px; line-height: 1.15; margin: 0 0 18px;">
+                                    Visibilidad total, cero suposiciones.</h3>
+                                <p
+                                    style="font-size: 17px; line-height: 1.62; color: rgba(250,245,240,0.78); margin: 0 0 36px;">
+                                    Visibilidad en tiempo real de tu cadena de suministro verificada: cada finca, cada
+                                    evaluación de riesgo, cada documento, y todo lo necesario para generar y presentar
+                                    tu Declaración de Diligencia Debida.</p>
+                                <div style="margin-top: auto;">
+                                    <div style="background: #FAF5F0; border-radius: 6px 6px 0 0; overflow: hidden;">
+                                        <div
+                                            style="display: flex; align-items: center; gap: 6px; padding: 11px 14px; background: #EFE4DA; border-bottom: 1px solid rgba(44,24,16,0.1);">
+                                            <div
+                                                style="width: 9px; height: 9px; border-radius: 50%; background: rgba(44,24,16,0.22);">
+                                            </div>
+                                            <div
+                                                style="width: 9px; height: 9px; border-radius: 50%; background: rgba(44,24,16,0.22);">
+                                            </div>
+                                            <div
+                                                style="width: 9px; height: 9px; border-radius: 50%; background: rgba(44,24,16,0.22);">
+                                            </div>
+                                        </div>
+                                        <div style="overflow: hidden; background: #FAF5F0;">
+                                            <img src="assets/dashboard-overview.png"
+                                                alt="Panel del Exportador — agricultores registrados, verificación EUDR y reportes DDS"
+                                                style="width: 100%; display: block;">
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+                </section>
+
+                <section id="how-to-use-es" style="background: #4A2419; color: #FAF5F0;">
+                    <div data-pad="1" data-stack="1"
+                        style="max-width: 1240px; margin: 0 auto; padding: 112px 48px; display: grid; grid-template-columns: 1fr 1fr; gap: 72px; align-items: start;">
+                        <div>
+                            <p
+                                style="font-family: 'DM Mono', ui-monospace, monospace; font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: #2BBFB0; margin: 0 0 18px;">
+                                Cómo Usar la App</p>
+                            <h2 data-h2="1"
+                                style="font-family: 'DM Serif Display', Georgia, serif; font-weight: 400; font-size: 56px; line-height: 1.06; letter-spacing: -0.015em; margin: 0 0 26px;">
+                                Aprende a usar la app, un video corto a la vez.</h2>
+                            <p
+                                style="font-size: 19px; line-height: 1.62; color: rgba(250,245,240,0.8); margin: 0 0 40px; max-width: 30em;">
+                                Publicamos guías paso a paso en video en nuestro Instagram, para que productores y
+                                equipos de campo aprendan a usar la app de Hereda a su ritmo, desde su celular.</p>
+                            <div data-cta-row="1" style="display: flex; gap: 14px; flex-wrap: wrap;">
+                                <a href="https://www.instagram.com/hereda.app/" target="_blank" rel="noopener"
+                                    style="display: inline-flex; align-items: center; justify-content: center; gap: 12px; background: #FAF5F0; color: #2C1810; font-size: 16px; font-weight: 500; padding: 15px 28px 15px 22px; border-radius: 4px;"
+                                    style-hover="background: #FFFFFF; color: #2C1810;"><img
+                                        src="assets/instagram-logo.png" alt=""
+                                        style="width: 24px; height: 24px; display: block; flex: none;">Ver las guías en
+                                    Instagram</a>
+                                <a href="#app-es"
+                                    style="border: 1px solid rgba(250,245,240,0.35); color: #FAF5F0; font-size: 16px; font-weight: 500; padding: 17px 30px; border-radius: 4px;"
+                                    style-hover="border-color: #FAF5F0; background: rgba(250,245,240,0.06); color: #FAF5F0;">Descargar
+                                    la app</a>
+                            </div>
+                        </div>
+                        <div style="border-bottom: 1px solid rgba(250,245,240,0.16);">
+                            <a href="https://www.instagram.com/hereda.app/" target="_blank" rel="noopener"
+                                style="display: grid; grid-template-columns: 44px 1fr; gap: 18px; align-items: start; padding: 26px 0; border-top: 1px solid rgba(250,245,240,0.16); color: #FAF5F0;"
+                                style-hover="color: #FAF5F0; background: rgba(250,245,240,0.03);">
+                                <span
+                                    style="font-family: 'DM Mono', ui-monospace, monospace; font-size: 13px; letter-spacing: 0.08em; color: #2BBFB0; padding-top: 6px;">01</span>
+                                <span>
+                                    <span
+                                        style="display: block; font-family: 'DM Serif Display', Georgia, serif; font-size: 25px; margin: 0 0 6px;">Primeros
+                                        pasos</span>
+                                    <span
+                                        style="display: block; font-size: 16px; line-height: 1.55; color: rgba(250,245,240,0.72); margin: 0 0 10px;">Descarga
+                                        la app y abre tu perfil por primera vez.</span>
+                                    <span style="display: block; font-size: 14px; font-weight: 500; color: #2BBFB0;">Ver
+                                        en Instagram &rarr;</span>
+                                </span>
+                            </a>
+                            <a href="https://www.instagram.com/hereda.app/" target="_blank" rel="noopener"
+                                style="display: grid; grid-template-columns: 44px 1fr; gap: 18px; align-items: start; padding: 26px 0; border-top: 1px solid rgba(250,245,240,0.16); color: #FAF5F0;"
+                                style-hover="color: #FAF5F0; background: rgba(250,245,240,0.03);">
+                                <span
+                                    style="font-family: 'DM Mono', ui-monospace, monospace; font-size: 13px; letter-spacing: 0.08em; color: #2BBFB0; padding-top: 6px;">02</span>
+                                <span>
+                                    <span
+                                        style="display: block; font-family: 'DM Serif Display', Georgia, serif; font-size: 25px; margin: 0 0 6px;">El
+                                        mapa de tu finca</span>
+                                    <span
+                                        style="display: block; font-size: 16px; line-height: 1.55; color: rgba(250,245,240,0.72); margin: 0 0 10px;">Mira
+                                        tu parcela mapeada por GPS y qué significa cada dato.</span>
+                                    <span style="display: block; font-size: 14px; font-weight: 500; color: #2BBFB0;">Ver
+                                        en Instagram &rarr;</span>
+                                </span>
+                            </a>
+                            <a href="https://www.instagram.com/hereda.app/" target="_blank" rel="noopener"
+                                style="display: grid; grid-template-columns: 44px 1fr; gap: 18px; align-items: start; padding: 26px 0; border-top: 1px solid rgba(250,245,240,0.16); color: #FAF5F0;"
+                                style-hover="color: #FAF5F0; background: rgba(250,245,240,0.03);">
+                                <span
+                                    style="font-family: 'DM Mono', ui-monospace, monospace; font-size: 13px; letter-spacing: 0.08em; color: #2BBFB0; padding-top: 6px;">03</span>
+                                <span>
+                                    <span
+                                        style="display: block; font-family: 'DM Serif Display', Georgia, serif; font-size: 25px; margin: 0 0 6px;">Tu
+                                        identidad digital</span>
+                                    <span
+                                        style="display: block; font-size: 16px; line-height: 1.55; color: rgba(250,245,240,0.72); margin: 0 0 10px;">Consulta
+                                        tu registro verificado y tu estado EUDR.</span>
+                                    <span style="display: block; font-size: 14px; font-weight: 500; color: #2BBFB0;">Ver
+                                        en Instagram &rarr;</span>
+                                </span>
+                            </a>
+                        </div>
+                    </div>
+                </section>
+
+                <section id="why-hereda-es" data-pad="1"
+                    style="max-width: 1240px; margin: 0 auto; padding: 128px 48px;">
+                    <div>
+                        <div>
+                            <p
+                                style="font-family: 'DM Mono', ui-monospace, monospace; font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: #C1440E; margin: 0 0 22px;">
+                                Por Qué Hereda</p>
+                            <h2 data-h2-lg="1"
+                                style="font-family: 'DM Serif Display', Georgia, serif; font-weight: 400; font-size: 68px; line-height: 1.0; letter-spacing: -0.02em; margin: 0 0 24px;">
+                                Cumplimiento, construido desde la raíz.</h2>
+                            <p
+                                style="font-family: 'DM Serif Display', Georgia, serif; font-size: 26px; line-height: 1.35; color: rgba(44,24,16,0.7); margin: 0 0 44px; max-width: 22em;">
+                                No una casilla que marcar, sino la oportunidad de construir algo mejor, con quienes lo
+                                cultivan.</p>
+                            <p
+                                style="font-size: 18px; line-height: 1.68; color: rgba(44,24,16,0.8); margin: 0 0 22px; max-width: 34em;">
+                                La mayoría de las herramientas de cumplimiento se detienen en el panel. Te entregan un
+                                usuario y te dejan la parte más difícil, el trabajo de campo. Hereda llega al campo: tus
+                                productores se registran, verificamos su tierra y gestionamos el proceso de principio a
+                                fin.</p>
+                            <p
+                                style="font-size: 18px; line-height: 1.68; color: rgba(44,24,16,0.8); margin: 0; max-width: 34em;">
+                                El EUDR es donde empezamos, no donde terminamos. Y construimos esto con los
+                                agricultores, no a su alrededor. Cada persona que registramos no es un dato en el
+                                expediente de alguien más: es participante de un sistema construido con ella.</p>
+                        </div>
+                    </div>
+                </section>
+
+                <section style="background: #C1440E; color: #FAF5F0;">
+                    <div data-pad="1"
+                        style="max-width: 1240px; margin: 0 auto; padding: 112px 48px; text-align: center;">
+                        <h2 data-h2-lg="1"
+                            style="font-family: 'DM Serif Display', Georgia, serif; font-weight: 400; font-size: 64px; line-height: 1.04; letter-spacing: -0.02em; margin: 0 0 20px;">
+                            Hagámoslo juntos.</h2>
+                        <p
+                            style="font-size: 19px; line-height: 1.6; color: rgba(250,245,240,0.9); max-width: 640px; margin: 0 auto 40px;">
+                            Agenda una evaluación de cumplimiento y trazamos exactamente lo que tu cadena de suministro
+                            necesita antes de diciembre de 2026.</p>
+                        <a href="https://calendly.com/paola-hereda/30min" target="_blank" rel="noopener"
+                            style="display: inline-block; background: #FAF5F0; color: #C1440E; font-size: 17px; font-weight: 500; padding: 19px 34px; border-radius: 4px;"
+                            style-hover="background: #2C1810; color: #FAF5F0;">Agenda tu Evaluación</a>
+                    </div>
+                </section>
+
+                <footer style="background: #2C1810; color: rgba(250,245,240,0.7);">
+                    <div data-pad="1" data-footer-grid="1"
+                        style="max-width: 1240px; margin: 0 auto; padding: 76px 48px 34px; display: grid; grid-template-columns: 1.3fr 0.6fr 0.6fr 0.7fr; gap: 56px;">
+                        <div>
+                            <img src="assets/hereda-lockup-dark.png" alt="Hereda"
+                                style="height: 44px; width: auto; display: block; margin-bottom: 22px;">
+                            <p style="font-size: 15px; line-height: 1.6; max-width: 30em; margin: 0;">Hereda es un socio
+                                de cumplimiento que construye infraestructura de identidad digital verificada para
+                                pequeños productores de cacao y café.</p>
+                        </div>
+                        <div>
+                            <p
+                                style="font-family: 'DM Mono', ui-monospace, monospace; font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: rgba(250,245,240,0.45); margin: 0 0 18px;">
+                                Compañía</p>
+                            <div style="display: flex; flex-direction: column; gap: 11px; font-size: 15px;">
+                                <a href="#what-we-do-es" style="color: rgba(250,245,240,0.78);"
+                                    style-hover="color: #E8834A;">Qué Hacemos</a>
+                                <a href="#how-it-works-es" style="color: rgba(250,245,240,0.78);"
+                                    style-hover="color: #E8834A;">Cómo Funciona</a>
+                                <a href="#how-to-use-es" style="color: rgba(250,245,240,0.78);"
+                                    style-hover="color: #E8834A;">Cómo Usar la App</a>
+                                <a href="#why-hereda-es" style="color: rgba(250,245,240,0.78);"
+                                    style-hover="color: #E8834A;">Por Qué Hereda</a>
+                            </div>
+                        </div>
+                        <div>
+                            <p
+                                style="font-family: 'DM Mono', ui-monospace, monospace; font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: rgba(250,245,240,0.45); margin: 0 0 18px;">
+                                Legal</p>
+                            <div style="display: flex; flex-direction: column; gap: 11px; font-size: 15px;">
+                                <a href="/privacy" style="color: rgba(250,245,240,0.78);"
+                                    style-hover="color: #E8834A;">Política de Privacidad</a>
+
+                            </div>
+                        </div>
+                        <div>
+                            <p
+                                style="font-family: 'DM Mono', ui-monospace, monospace; font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: rgba(250,245,240,0.45); margin: 0 0 18px;">
+                                Contacto</p>
+                            <div style="display: flex; flex-direction: column; gap: 11px; font-size: 15px;">
+                                <a href="mailto:Info@hereda.co" style="color: rgba(250,245,240,0.78);"
+                                    style-hover="color: #E8834A;">Info@hereda.co</a>
+                                <a href="https://www.instagram.com/hereda.app/" target="_blank" rel="noopener"
+                                    style="color: rgba(250,245,240,0.78); display: inline-flex; align-items: center; gap: 9px;"
+                                    style-hover="color: #E8834A;"><img src="assets/instagram-logo.png" alt=""
+                                        style="width: 18px; height: 18px; display: block; flex: none;">Instagram</a>
+                                <span style="line-height: 1.5;">124 City Road<br>London, EC1V 2NX</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div data-pad="1" style="max-width: 1240px; margin: 0 auto; padding: 0 48px 40px;">
+                        <div
+                            style="border-top: 1px solid rgba(250,245,240,0.14); padding-top: 26px; display: flex; flex-wrap: wrap; gap: 8px 28px; font-size: 13px; line-height: 1.6; color: rgba(250,245,240,0.45);">
+                            <span>© 2026 Hereda Limited. Todos los derechos reservados.</span>
+                            <span>Hereda Limited, registrada en Inglaterra y Gales, número de compañía 17363929.</span>
+                            <span>Domicilio social: 124 City Road, Londres, EC1V 2NX, Reino Unido.</span>
+                        </div>
+                    </div>
+                </footer>
+            </sc-if>
+
         </div>
-
-        <div style="background: #2C1810; border-top: 3px solid #E8834A; border-radius: 4px; padding: 44px 40px 0; display: flex; flex-direction: column; color: #FAF5F0;">
-          <p style="font-family: 'DM Mono', ui-monospace, monospace; font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; color: #E8834A; margin: 0 0 16px;">Exporter Dashboard</p>
-          <h3 style="font-family: 'DM Serif Display', Georgia, serif; font-weight: 400; font-size: 34px; line-height: 1.15; margin: 0 0 18px;">Full visibility, zero guesswork.</h3>
-          <p style="font-size: 17px; line-height: 1.62; color: rgba(250,245,240,0.78); margin: 0 0 36px;">Real-time visibility into your verified supply chain; every farm, every risk assessment, every document, plus everything you need to generate and submit your Due Diligence Statement.</p>
-          <div style="margin-top: auto;">
-            <div style="background: #FAF5F0; border-radius: 6px 6px 0 0; overflow: hidden;">
-              <div style="display: flex; align-items: center; gap: 6px; padding: 11px 14px; background: #EFE4DA; border-bottom: 1px solid rgba(44,24,16,0.1);">
-                <div style="width: 9px; height: 9px; border-radius: 50%; background: rgba(44,24,16,0.22);"></div>
-                <div style="width: 9px; height: 9px; border-radius: 50%; background: rgba(44,24,16,0.22);"></div>
-                <div style="width: 9px; height: 9px; border-radius: 50%; background: rgba(44,24,16,0.22);"></div>
-              </div>
-              <div style="overflow: hidden; background: #FAF5F0;">
-                <img src="assets/dashboard-overview.png" alt="Exporter Dashboard — registered farmers, EUDR verification and DDS reports" style="width: 100%; display: block;">
-              </div>
-            </div>
-          </div>
-        </div>
-
-      </div>
-    </div>
-  </section>
-
-  <section id="why-hereda" data-pad="1" style="max-width: 1240px; margin: 0 auto; padding: 128px 48px;">
-    <div>
-      <div>
-        <p style="font-family: 'DM Mono', ui-monospace, monospace; font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: #C1440E; margin: 0 0 22px;">Why Hereda</p>
-        <h2 data-h2-lg="1" style="font-family: 'DM Serif Display', Georgia, serif; font-weight: 400; font-size: 68px; line-height: 1.0; letter-spacing: -0.02em; margin: 0 0 24px;">Compliance, built from the ground up.</h2>
-        <p style="font-family: 'DM Serif Display', Georgia, serif; font-size: 26px; line-height: 1.35; color: rgba(44,24,16,0.7); margin: 0 0 44px; max-width: 22em;">Not a box to check — a chance to build something better, with everyone who grows it.</p>
-        <p style="font-size: 18px; line-height: 1.68; color: rgba(44,24,16,0.8); margin: 0 0 22px; max-width: 34em;">Most compliance tools stop at the dashboard. They hand you a login and leave the hardest part - the fieldwork - to you. Hereda goes into the field. We register your farmers, verify their land, and manage the process end to end.</p>
-        <p style="font-size: 18px; line-height: 1.68; color: rgba(44,24,16,0.8); margin: 0; max-width: 34em;">EUDR is where we start, not where we stop. And we build this with farmers, not around them. Every person we register isn't a data point in someone else's compliance file, they're a participant in a system built with them.</p>
-      </div>
-    </div>
-  </section>
-
-  <section style="background: #C1440E; color: #FAF5F0;">
-    <div data-pad="1" style="max-width: 1240px; margin: 0 auto; padding: 112px 48px; text-align: center;">
-      <h2 data-h2-lg="1" style="font-family: 'DM Serif Display', Georgia, serif; font-weight: 400; font-size: 64px; line-height: 1.04; letter-spacing: -0.02em; margin: 0 0 20px;">Let's get this done - together.</h2>
-      <p style="font-size: 19px; line-height: 1.6; color: rgba(250,245,240,0.9); max-width: 640px; margin: 0 auto 40px;">Book a compliance assessment and we'll map out exactly what your supply chain needs before December 2026.</p>
-      <a href="https://calendly.com/paola-hereda/30min" target="_blank" rel="noopener" style="display: inline-block; background: #FAF5F0; color: #C1440E; font-size: 17px; font-weight: 500; padding: 19px 34px; border-radius: 4px;" style-hover="background: #2C1810; color: #FAF5F0;">Book a Compliance Assessment</a>
-    </div>
-  </section>
-
-  <footer style="background: #2C1810; color: rgba(250,245,240,0.7);">
-    <div data-pad="1" data-footer-grid="1" style="max-width: 1240px; margin: 0 auto; padding: 76px 48px 34px; display: grid; grid-template-columns: 1.3fr 0.6fr 0.6fr 0.7fr; gap: 56px;">
-      <div>
-        <img src="assets/hereda-lockup-dark.png" alt="Hereda" style="height: 44px; width: auto; display: block; margin-bottom: 22px;">
-        <p style="font-size: 15px; line-height: 1.6; max-width: 30em; margin: 0;">Hereda is a compliance partner building verified digital identity infrastructure for smallholder cacao and coffee farmers.</p>
-      </div>
-      <div>
-        <p style="font-family: 'DM Mono', ui-monospace, monospace; font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: rgba(250,245,240,0.45); margin: 0 0 18px;">Company</p>
-        <div style="display: flex; flex-direction: column; gap: 11px; font-size: 15px;">
-          <a href="#what-we-do" style="color: rgba(250,245,240,0.78);" style-hover="color: #E8834A;">What We Do</a>
-          <a href="#how-it-works" style="color: rgba(250,245,240,0.78);" style-hover="color: #E8834A;">How It Works</a>
-          <a href="#why-hereda" style="color: rgba(250,245,240,0.78);" style-hover="color: #E8834A;">Why Hereda</a>
-        </div>
-      </div>
-      <div>
-        <p style="font-family: 'DM Mono', ui-monospace, monospace; font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: rgba(250,245,240,0.45); margin: 0 0 18px;">Legal</p>
-        <div style="display: flex; flex-direction: column; gap: 11px; font-size: 15px;">
-          <a href="/privacy" style="color: rgba(250,245,240,0.78);" style-hover="color: #E8834A;">Privacy Policy</a>
-          
-        </div>
-      </div>
-      <div>
-        <p style="font-family: 'DM Mono', ui-monospace, monospace; font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: rgba(250,245,240,0.45); margin: 0 0 18px;">Contact</p>
-        <div style="display: flex; flex-direction: column; gap: 11px; font-size: 15px;">
-          <a href="mailto:Info@hereda.co" style="color: rgba(250,245,240,0.78);" style-hover="color: #E8834A;">Info@hereda.co</a>
-          <span style="line-height: 1.5;">124 City Road<br>London, EC1V 2NX</span>
-        </div>
-      </div>
-    </div>
-    <div data-pad="1" style="max-width: 1240px; margin: 0 auto; padding: 0 48px 40px;">
-      <div style="border-top: 1px solid rgba(250,245,240,0.14); padding-top: 26px; display: flex; flex-wrap: wrap; gap: 8px 28px; font-size: 13px; line-height: 1.6; color: rgba(250,245,240,0.45);">
-        <span>© 2026 Hereda Limited. All rights reserved.</span>
-        <span>Hereda Limited, registered in England and Wales, company number 17363929.</span>
-        <span>Registered office: 124 City Road, London, EC1V 2NX, United Kingdom.</span>
-      </div>
-    </div>
-  </footer>
-  </sc-if>
-
-  <sc-if value="{{ isEs }}" hint-placeholder-val="{{ false }}">
-  <header style="position: sticky; top: 0; z-index: 50; background: rgba(250,245,240,0.94); backdrop-filter: blur(10px); border-bottom: 1px solid rgba(44,24,16,0.09);">
-    <div data-pad="1" style="max-width: 1240px; margin: 0 auto; padding: 20px 48px; display: flex; align-items: center; justify-content: space-between; gap: 24px;">
-      <a href="#top-es" style="display: flex; align-items: center;"><img src="assets/hereda-lockup-light.png" alt="Hereda" style="height: 38px; width: auto; display: block;"></a>
-      <div style="display: flex; align-items: center; gap: 20px;">
-        <nav data-desktop-nav="1" style="display: flex; align-items: center; gap: 38px;">
-          <a href="#what-we-do-es" style="color: #2C1810; font-size: 15px; font-weight: 500; letter-spacing: 0.01em; white-space: nowrap;" style-hover="color: #C1440E;">Qué Hacemos</a>
-          <a href="#how-it-works-es" style="color: #2C1810; font-size: 15px; font-weight: 500; letter-spacing: 0.01em; white-space: nowrap;" style-hover="color: #C1440E;">Cómo Funciona</a>
-          <a href="#why-hereda-es" style="color: #2C1810; font-size: 15px; font-weight: 500; letter-spacing: 0.01em; white-space: nowrap;" style-hover="color: #C1440E;">Por Qué Hereda</a>
-        </nav>
-        <a data-header-cta="1" href="https://calendly.com/paola-hereda/30min" target="_blank" rel="noopener" style="background: #C1440E; color: #FAF5F0; font-size: 15px; font-weight: 500; padding: 13px 22px; border-radius: 4px; white-space: nowrap;" style-hover="background: #E8834A; color: #FFFFFF;">Agenda tu Evaluación</a>
-        <button onClick="{{ toggleLang }}" aria-label="Ver en inglés" style="font-family: 'DM Mono', ui-monospace, monospace; font-size: 12px; letter-spacing: 0.08em; padding: 11px 13px; border: 1px solid rgba(44,24,16,0.2); border-radius: 4px; background: transparent; color: #2C1810; cursor: pointer;" style-hover="border-color: #2C1810; background: rgba(44,24,16,0.04);">EN</button>
-        <button data-menu-btn="1" onClick="{{ toggleMenu }}" aria-label="Menu" style="display: none; flex-direction: column; justify-content: center; gap: 5px; width: 42px; height: 42px; padding: 0 10px; background: transparent; border: 1px solid rgba(44,24,16,0.2); border-radius: 4px; cursor: pointer;">
-          <span style="height: 1.5px; background: #2C1810; display: block;"></span>
-          <span style="height: 1.5px; background: #2BBFB0; display: block;"></span>
-          <span style="height: 1.5px; background: #E8834A; display: block;"></span>
-        </button>
-      </div>
-    </div>
-    <sc-if value="{{ menuOpen }}" hint-placeholder-val="{{ false }}">
-      <div data-pad="1" style="border-top: 1px solid rgba(44,24,16,0.09); padding: 18px 48px 24px; display: flex; flex-direction: column; gap: 16px;">
-        <a href="#what-we-do-es" onClick="{{ closeMenu }}" style="color: #2C1810; font-size: 17px; font-weight: 500;">Qué Hacemos</a>
-        <a href="#how-it-works-es" onClick="{{ closeMenu }}" style="color: #2C1810; font-size: 17px; font-weight: 500;">Cómo Funciona</a>
-        <a href="#why-hereda-es" onClick="{{ closeMenu }}" style="color: #2C1810; font-size: 17px; font-weight: 500;">Por Qué Hereda</a>
-        <a href="https://calendly.com/paola-hereda/30min" target="_blank" rel="noopener" onClick="{{ closeMenu }}" style="background: #C1440E; color: #FAF5F0; font-size: 16px; font-weight: 500; padding: 15px 20px; border-radius: 4px; text-align: center; margin-top: 4px;" style-hover="background: #E8834A; color: #FFFFFF;">Agenda tu Evaluación</a>
-      </div>
-    </sc-if>
-  </header>
-
-  <section id="top-es" data-stack="1" data-pad="1" style="max-width: 1240px; margin: 0 auto; padding: 96px 48px 104px; display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 72px; align-items: center;">
-    <div>
-      <h1 data-h1="1" style="font-family: 'DM Serif Display', Georgia, serif; font-weight: 400; font-size: clamp(38px, 4.4vw, 62px); line-height: 1.04; letter-spacing: -0.02em; margin: 0 0 28px;">
-        Hereda.<br>
-        La solución <span style="display: inline-block; min-width: 7em; color: #E8834A; transition: opacity 200ms ease; opacity: {{ wordOpacity }};">{{ word }}</span><br>
-        de cumplimiento EUDR.
-      </h1>
-      <p style="font-size: 19px; line-height: 1.62; max-width: 560px; color: rgba(44,24,16,0.78); margin: 0 0 36px;">La UE exige que cada embarque de cacao y café sea trazable hasta una finca verificada por GPS y libre de deforestación antes de diciembre de 2026. No solo te entregamos un software: vamos al campo, registramos a tus agricultores y gestionamos todo el proceso.</p>
-      <div data-cta-row="1" style="display: flex; gap: 14px; flex-wrap: wrap;">
-        <a href="https://calendly.com/paola-hereda/30min" target="_blank" rel="noopener" style="background: #C1440E; color: #FAF5F0; font-size: 16px; font-weight: 500; padding: 17px 30px; border-radius: 4px;" style-hover="background: #E8834A; color: #FFFFFF;">Agenda tu Evaluación</a>
-        <a href="#how-it-works-es" style="border: 1px solid rgba(44,24,16,0.28); color: #2C1810; font-size: 16px; font-weight: 500; padding: 17px 30px; border-radius: 4px;" style-hover="border-color: #2C1810; background: rgba(44,24,16,0.04); color: #2C1810;">Ver Cómo Funciona</a>
-      </div>
-    </div>
-    <div style="display: flex; justify-content: center;">
-      <img src="assets/hero-app-mockup.png" alt="Hereda App — mapped plot with GPS signal and crop details" style="width: 100%; max-width: 440px; height: auto; display: block;">    </div>
-  </section>
-
-  <section id="what-we-do-es" style="background: #2C1810; color: #FAF5F0;">
-    <div data-pad="1" style="max-width: 1240px; margin: 0 auto; padding: 104px 48px;">
-      <h2 data-h2="1" style="font-family: 'DM Serif Display', Georgia, serif; font-weight: 400; font-size: 56px; line-height: 1.06; letter-spacing: -0.015em; margin: 0 0 26px; max-width: 16em;">Cumplimiento robusto. Hecho en Equipo</h2>
-      <p style="font-size: 19px; line-height: 1.62; max-width: 760px; color: rgba(250,245,240,0.8); margin: 0 0 72px;">El cumplimiento del EUDR no es una casilla que se marca: es verificación en campo, evaluación de riesgo y documentación que debe sostenerse ante una auditoría. No te entregamos una herramienta y desaparecemos. Estamos en el campo con tus agricultores y a tu lado en cada paso del proceso.</p>
-      <div data-stack="1" style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 56px; border-top: 1px solid rgba(250,245,240,0.18); padding-top: 44px;">
-        <div>
-          <div style="width: 34px; height: 34px; border: 1.5px solid #2BBFB0; border-radius: 3px; display: flex; align-items: center; justify-content: center; margin-bottom: 22px;"><div style="width: 13px; height: 7px; border-left: 1.5px solid #2BBFB0; border-bottom: 1.5px solid #2BBFB0; transform: rotate(-45deg) translateY(-2px);"></div></div>
-          <h3 style="font-family: 'DM Serif Display', Georgia, serif; font-weight: 400; font-size: 27px; margin: 0 0 12px;">Verificado en campo</h3>
-          <p style="font-size: 16px; line-height: 1.6; color: rgba(250,245,240,0.74); margin: 0;">Nuestro equipo registra y verifica por GPS cada finca en persona, no con datos autoreportados.</p>
-        </div>
-        <div>
-          <div style="width: 34px; height: 34px; border: 1.5px solid #2BBFB0; border-radius: 50% 50% 50% 4px; transform: rotate(-45deg); margin-bottom: 22px;"></div>
-          <h3 style="font-family: 'DM Serif Display', Georgia, serif; font-weight: 400; font-size: 27px; margin: 0 0 12px;">Listo para auditoría</h3>
-          <p style="font-size: 16px; line-height: 1.6; color: rgba(250,245,240,0.74); margin: 0;">Cruces con datos satelitales y evaluaciones de riesgo de deforestación hechas para resistir el escrutinio europeo.</p>
-        </div>
-        <div>
-          <div style="width: 34px; height: 34px; margin-bottom: 22px; display: grid; grid-template-rows: repeat(3, 1fr); gap: 4px;"><div style="background: #2BBFB0; height: 2px;"></div><div style="background: #2BBFB0; height: 2px;"></div><div style="background: #E8834A; height: 2px;"></div></div>
-          <h3 style="font-family: 'DM Serif Display', Georgia, serif; font-weight: 400; font-size: 27px; margin: 0 0 12px;">De punta a punta</h3>
-          <p style="font-size: 16px; line-height: 1.6; color: rgba(250,245,240,0.74); margin: 0;">Desde el registro del agricultor hasta tu Declaración de Diligencia Debida, gestionamos el proceso contigo, no solo el software.</p>
-        </div>
-      </div>
-      <p style="font-size: 13px; letter-spacing: 0.02em; color: rgba(250,245,240,0.42); margin: 56px 0 0;">Fecha límite para operadores medianos y grandes: 30 de diciembre de 2026.</p>
-    </div>
-  </section>
-
-  <section id="how-it-works-es" data-pad="1" style="max-width: 1240px; margin: 0 auto; padding: 112px 48px;">
-    <p style="font-family: 'DM Mono', ui-monospace, monospace; font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: #C1440E; margin: 0 0 18px;">Cómo Funciona</p>
-    <h2 data-h2="1" style="font-family: 'DM Serif Display', Georgia, serif; font-weight: 400; font-size: 56px; line-height: 1.06; letter-spacing: -0.015em; margin: 0 0 76px; max-width: 20em;">Del campo a tu Declaración de Debida Diligencia</h2>
-    <div style="position: relative;">
-      <div data-step-line="1" style="position: absolute; top: 21px; left: 3%; right: 3%; height: 1px; background: linear-gradient(90deg, rgba(44,24,16,0.18), rgba(44,24,16,0.18)); z-index: 0;"></div>
-      <div data-stack="1" style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 44px; position: relative; z-index: 1;">
-        <div>
-          <div style="width: 42px; height: 42px; border-radius: 50%; background: #FAF5F0; border: 1px solid rgba(44,24,16,0.2); display: flex; align-items: center; justify-content: center; font-family: 'DM Serif Display', Georgia, serif; font-size: 21px; margin-bottom: 26px;">1</div>
-          <h3 style="font-family: 'DM Serif Display', Georgia, serif; font-weight: 400; font-size: 25px; margin: 0 0 12px;">Registro en campo</h3>
-          <p style="font-size: 16px; line-height: 1.6; color: rgba(44,24,16,0.72); margin: 0;">Nuestro equipo va finca por finca: linderos GPS, documentos de tenencia de la tierra, fotos y datos de producción, capturados en persona con la app de Hereda.</p>
-        </div>
-        <div>
-          <div style="width: 42px; height: 42px; border-radius: 50%; background: #FAF5F0; border: 1px solid rgba(44,24,16,0.2); display: flex; align-items: center; justify-content: center; font-family: 'DM Serif Display', Georgia, serif; font-size: 21px; margin-bottom: 26px;">2</div>
-          <h3 style="font-family: 'DM Serif Display', Georgia, serif; font-weight: 400; font-size: 25px; margin: 0 0 12px;">Auditoría de deforestación y riesgo</h3>
-          <p style="font-size: 16px; line-height: 1.6; color: rgba(44,24,16,0.72); margin: 0;">Cada parcela se cruza con datos satelitales para confirmar que está libre de deforestación y se evalúa según los criterios de riesgo del EUDR.</p>
-        </div>
-        <div>
-          <div style="width: 42px; height: 42px; border-radius: 50%; background: #2BBFB0; border: 1px solid #2BBFB0; color: #2C1810; display: flex; align-items: center; justify-content: center; font-family: 'DM Serif Display', Georgia, serif; font-size: 21px; margin-bottom: 26px;">3</div>
-          <h3 style="font-family: 'DM Serif Display', Georgia, serif; font-weight: 400; font-size: 25px; margin: 0 0 12px;">Identidad digital del agricultor</h3>
-          <p style="font-size: 16px; line-height: 1.6; color: rgba(44,24,16,0.72); margin: 0;">Cada agricultor obtiene un registro digital verificado y permanente: no un dato capturado una sola vez, sino una identidad que le pertenece y sobre la que puede construir.</p>
-        </div>
-        <div>
-          <div style="width: 42px; height: 42px; border-radius: 50%; background: #FAF5F0; border: 1px solid rgba(44,24,16,0.2); display: flex; align-items: center; justify-content: center; font-family: 'DM Serif Display', Georgia, serif; font-size: 21px; margin-bottom: 26px;">4</div>
-          <h3 style="font-family: 'DM Serif Display', Georgia, serif; font-weight: 400; font-size: 25px; margin: 0 0 12px;">Panel del exportador y DDS</h3>
-          <p style="font-size: 16px; line-height: 1.6; color: rgba(44,24,16,0.72); margin: 0;">Obtienes visibilidad total de tu cadena de suministro verificada, más la documentación para generar y presentar tu Declaración de Diligencia Debida.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section style="background: #F3E9E0;">
-    <div data-pad="1" style="max-width: 1240px; margin: 0 auto; padding: 112px 48px;">
-      <p style="font-family: 'DM Mono', ui-monospace, monospace; font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: #C1440E; margin: 0 0 18px;">Lo Que Construimos</p>
-      <h2 data-h2="1" style="font-family: 'DM Serif Display', Georgia, serif; font-weight: 400; font-size: 56px; line-height: 1.06; letter-spacing: -0.015em; margin: 0 0 72px; max-width: 20em;">Un solo sistema, construido para los dos extremos de la cadena</h2>
-      <div data-stack="1" style="display: grid; grid-template-columns: 1fr 1fr; gap: 40px;">
-
-        <div style="background: #FAF5F0; border-top: 3px solid #2BBFB0; border-radius: 4px; padding: 44px 40px 0; display: flex; flex-direction: column;">
-          <p style="font-family: 'DM Mono', ui-monospace, monospace; font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; color: #2BBFB0; margin: 0 0 16px;">Hereda App</p>
-          <h3 style="font-family: 'DM Serif Display', Georgia, serif; font-weight: 400; font-size: 34px; line-height: 1.15; margin: 0 0 18px;">Para el Productor: Su registro, su polígono, su Identidad Digital.</h3>
-          <p style="font-size: 17px; line-height: 1.62; color: rgba(44,24,16,0.76); margin: 0 0 14px;">La app de Hereda le da a cada agricultor registrado una identidad digital verificada: tierra mapeada por GPS, historial de producción y documentación de cumplimiento, todo en un solo lugar y en sus manos. No son datos recogidos para el expediente de otro. Es el inicio de un registro que es suyo y sobre el que puede construir.</p>
-          <p style="font-size: 15px; font-style: italic; color: #2BBFB0; margin: 0 0 36px;">El cumplimiento es solo el comienzo.</p>
-          <div style="margin-top: auto; display: flex; justify-content: center;">
-            <div style="width: 246px; border: 9px solid #2C1810; border-bottom: none; border-radius: 30px 30px 0 0; padding: 12px 10px 0; background: #2C1810;">
-              <div style="border-radius: 20px 20px 0 0; overflow: hidden; background: #2C1810;">
-                <img src="assets/app-sale-code.png" alt="App de Hereda — perfil verificado del agricultor con estado EUDR" style="width: 100%; display: block;">
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <div style="background: #2C1810; border-top: 3px solid #E8834A; border-radius: 4px; padding: 44px 40px 0; display: flex; flex-direction: column; color: #FAF5F0;">
-          <p style="font-family: 'DM Mono', ui-monospace, monospace; font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; color: #E8834A; margin: 0 0 16px;">Panel del Exportador</p>
-          <h3 style="font-family: 'DM Serif Display', Georgia, serif; font-weight: 400; font-size: 34px; line-height: 1.15; margin: 0 0 18px;">Visibilidad total, cero suposiciones.</h3>
-          <p style="font-size: 17px; line-height: 1.62; color: rgba(250,245,240,0.78); margin: 0 0 36px;">Visibilidad en tiempo real de tu cadena de suministro verificada: cada finca, cada evaluación de riesgo, cada documento, y todo lo necesario para generar y presentar tu Declaración de Diligencia Debida.</p>
-          <div style="margin-top: auto;">
-            <div style="background: #FAF5F0; border-radius: 6px 6px 0 0; overflow: hidden;">
-              <div style="display: flex; align-items: center; gap: 6px; padding: 11px 14px; background: #EFE4DA; border-bottom: 1px solid rgba(44,24,16,0.1);">
-                <div style="width: 9px; height: 9px; border-radius: 50%; background: rgba(44,24,16,0.22);"></div>
-                <div style="width: 9px; height: 9px; border-radius: 50%; background: rgba(44,24,16,0.22);"></div>
-                <div style="width: 9px; height: 9px; border-radius: 50%; background: rgba(44,24,16,0.22);"></div>
-              </div>
-              <div style="overflow: hidden; background: #FAF5F0;">
-                <img src="assets/dashboard-overview.png" alt="Panel del Exportador — agricultores registrados, verificación EUDR y reportes DDS" style="width: 100%; display: block;">
-              </div>
-            </div>
-          </div>
-        </div>
-
-      </div>
-    </div>
-  </section>
-
-  <section id="why-hereda-es" data-pad="1" style="max-width: 1240px; margin: 0 auto; padding: 128px 48px;">
-    <div>
-      <div>
-        <p style="font-family: 'DM Mono', ui-monospace, monospace; font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: #C1440E; margin: 0 0 22px;">Por Qué Hereda</p>
-        <h2 data-h2-lg="1" style="font-family: 'DM Serif Display', Georgia, serif; font-weight: 400; font-size: 68px; line-height: 1.0; letter-spacing: -0.02em; margin: 0 0 24px;">Cumplimiento, construido desde la raíz.</h2>
-        <p style="font-family: 'DM Serif Display', Georgia, serif; font-size: 26px; line-height: 1.35; color: rgba(44,24,16,0.7); margin: 0 0 44px; max-width: 22em;">No una casilla que marcar, sino la oportunidad de construir algo mejor, con quienes lo cultivan.</p>
-        <p style="font-size: 18px; line-height: 1.68; color: rgba(44,24,16,0.8); margin: 0 0 22px; max-width: 34em;">La mayoría de las herramientas de cumplimiento se detienen en el panel. Te entregan un usuario y te dejan la parte más difícil, el trabajo de campo. Hereda llega al campo: tus productores se registran, verificamos su tierra y gestionamos el proceso de principio a fin.</p>
-        <p style="font-size: 18px; line-height: 1.68; color: rgba(44,24,16,0.8); margin: 0; max-width: 34em;">El EUDR es donde empezamos, no donde terminamos. Y construimos esto con los agricultores, no a su alrededor. Cada persona que registramos no es un dato en el expediente de alguien más: es participante de un sistema construido con ella.</p>
-      </div>
-    </div>
-  </section>
-
-  <section style="background: #C1440E; color: #FAF5F0;">
-    <div data-pad="1" style="max-width: 1240px; margin: 0 auto; padding: 112px 48px; text-align: center;">
-      <h2 data-h2-lg="1" style="font-family: 'DM Serif Display', Georgia, serif; font-weight: 400; font-size: 64px; line-height: 1.04; letter-spacing: -0.02em; margin: 0 0 20px;">Hagámoslo juntos.</h2>
-      <p style="font-size: 19px; line-height: 1.6; color: rgba(250,245,240,0.9); max-width: 640px; margin: 0 auto 40px;">Agenda una evaluación de cumplimiento y trazamos exactamente lo que tu cadena de suministro necesita antes de diciembre de 2026.</p>
-      <a href="https://calendly.com/paola-hereda/30min" target="_blank" rel="noopener" style="display: inline-block; background: #FAF5F0; color: #C1440E; font-size: 17px; font-weight: 500; padding: 19px 34px; border-radius: 4px;" style-hover="background: #2C1810; color: #FAF5F0;">Agenda tu Evaluación</a>
-    </div>
-  </section>
-
-  <footer style="background: #2C1810; color: rgba(250,245,240,0.7);">
-    <div data-pad="1" data-footer-grid="1" style="max-width: 1240px; margin: 0 auto; padding: 76px 48px 34px; display: grid; grid-template-columns: 1.3fr 0.6fr 0.6fr 0.7fr; gap: 56px;">
-      <div>
-        <img src="assets/hereda-lockup-dark.png" alt="Hereda" style="height: 44px; width: auto; display: block; margin-bottom: 22px;">
-        <p style="font-size: 15px; line-height: 1.6; max-width: 30em; margin: 0;">Hereda es un socio de cumplimiento que construye infraestructura de identidad digital verificada para pequeños productores de cacao y café.</p>
-      </div>
-      <div>
-        <p style="font-family: 'DM Mono', ui-monospace, monospace; font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: rgba(250,245,240,0.45); margin: 0 0 18px;">Compañía</p>
-        <div style="display: flex; flex-direction: column; gap: 11px; font-size: 15px;">
-          <a href="#what-we-do-es" style="color: rgba(250,245,240,0.78);" style-hover="color: #E8834A;">Qué Hacemos</a>
-          <a href="#how-it-works-es" style="color: rgba(250,245,240,0.78);" style-hover="color: #E8834A;">Cómo Funciona</a>
-          <a href="#why-hereda-es" style="color: rgba(250,245,240,0.78);" style-hover="color: #E8834A;">Por Qué Hereda</a>
-        </div>
-      </div>
-      <div>
-        <p style="font-family: 'DM Mono', ui-monospace, monospace; font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: rgba(250,245,240,0.45); margin: 0 0 18px;">Legal</p>
-        <div style="display: flex; flex-direction: column; gap: 11px; font-size: 15px;">
-          <a href="/privacy" style="color: rgba(250,245,240,0.78);" style-hover="color: #E8834A;">Política de Privacidad</a>
-          
-        </div>
-      </div>
-      <div>
-        <p style="font-family: 'DM Mono', ui-monospace, monospace; font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: rgba(250,245,240,0.45); margin: 0 0 18px;">Contacto</p>
-        <div style="display: flex; flex-direction: column; gap: 11px; font-size: 15px;">
-          <a href="mailto:Info@hereda.co" style="color: rgba(250,245,240,0.78);" style-hover="color: #E8834A;">Info@hereda.co</a>
-          <span style="line-height: 1.5;">124 City Road<br>London, EC1V 2NX</span>
-        </div>
-      </div>
-    </div>
-    <div data-pad="1" style="max-width: 1240px; margin: 0 auto; padding: 0 48px 40px;">
-      <div style="border-top: 1px solid rgba(250,245,240,0.14); padding-top: 26px; display: flex; flex-wrap: wrap; gap: 8px 28px; font-size: 13px; line-height: 1.6; color: rgba(250,245,240,0.45);">
-        <span>© 2026 Hereda Limited. Todos los derechos reservados.</span>
-        <span>Hereda Limited, registrada en Inglaterra y Gales, número de compañía 17363929.</span>
-        <span>Domicilio social: 124 City Road, Londres, EC1V 2NX, Reino Unido.</span>
-      </div>
-    </div>
-  </footer>
-  </sc-if>
-
-</div>
-</x-dc>
-<script type="text/x-dc" data-dc-script data-props="{}">
+    </x-dc>
+    <script type="text/x-dc" data-dc-script data-props="{}">
 class Component extends DCLogic {
   state = { i: 0, visible: true, menuOpen: false, lang: "en" };
   words = {
@@ -494,4 +1186,5 @@ class Component extends DCLogic {
 }
 </script>
 </body>
+
 </html>
