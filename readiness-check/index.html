@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EUDR Readiness Check | Hereda</title>
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="description" content="Find out whether you need to register in TRACES, what your role is under the EUDR and what you still need before a DDS can be filed.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,700&family=DM+Mono:wght@400&display=swap" rel="stylesheet">
+<style>
+  :root { --brown:#2C1810; --terra:#4A2419; --teal:#2BBFB0; --orange:#E8834A; --red:#C1440E; --cream:#FAF5F0; --sand:#F3E9E0;
+          --serif:'DM Serif Display', Georgia, serif; --sans:'DM Sans', system-ui, sans-serif; --mono:'DM Mono', ui-monospace, monospace; }
+  * { box-sizing: border-box; }
+  html { -webkit-font-smoothing: antialiased; }
+  body { margin: 0; background: var(--cream); color: var(--brown); font-family: var(--sans); }
+  a { color: var(--red); text-decoration: none; }
+  a:hover { color: var(--orange); }
+  html[lang="en"] [data-l="es"], html[lang="es"] [data-l="en"] { display: none !important; }
+
+  .wrap { max-width: 1240px; margin: 0 auto; padding: 0 48px; }
+  header.top { position: sticky; top: 0; z-index: 50; background: rgba(250,245,240,0.94); backdrop-filter: blur(10px); border-bottom: 1px solid rgba(44,24,16,0.09); }
+  header.top .wrap { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding-top: 20px; padding-bottom: 20px; }
+  .logo img { height: 38px; display: block; }
+  .hright { display: flex; align-items: center; gap: 14px; }
+  .hlink { color: var(--brown); font-size: 15px; font-weight: 500; white-space: nowrap; }
+  .langbtn { font-family: var(--mono); font-size: 12px; letter-spacing: .08em; padding: 10px 12px; border: 1px solid rgba(44,24,16,.2); border-radius: 4px; background: transparent; color: var(--brown); cursor: pointer; }
+  .langbtn:hover { border-color: var(--brown); background: rgba(44,24,16,.04); }
+
+  main { padding: 64px 0 110px; }
+  .stage { display: grid; grid-template-columns: 0.42fr 0.58fr; gap: 64px; align-items: start; }
+  .kicker { font-family: var(--mono); font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: var(--red); margin: 0 0 16px; }
+  h1 { font-family: var(--serif); font-weight: 400; font-size: 54px; line-height: 1.04; letter-spacing: -0.02em; margin: 0 0 20px; }
+  .lead { font-size: 18px; line-height: 1.65; color: rgba(44,24,16,.78); margin: 0 0 28px; }
+  .side-points { list-style: none; padding: 0; margin: 0 0 30px; display: flex; flex-direction: column; gap: 14px; }
+  .side-points li { display: grid; grid-template-columns: 28px 1fr; gap: 12px; font-size: 16px; line-height: 1.55; color: rgba(44,24,16,.82); }
+  .side-points .n { font-family: var(--mono); font-size: 12px; width: 26px; height: 26px; border-radius: 50%; border: 1.5px solid var(--teal); display: flex; align-items: center; justify-content: center; }
+  .side-note { font-size: 14px; line-height: 1.6; color: rgba(44,24,16,.6); border-top: 1px solid rgba(44,24,16,.14); padding-top: 18px; margin: 0; }
+
+  .card { background: #FFFFFF; border: 1px solid rgba(44,24,16,.1); border-radius: 8px; padding: 40px 42px; box-shadow: 0 30px 60px -40px rgba(44,24,16,.35); }
+  .card h2 { font-family: var(--serif); font-weight: 400; font-size: 30px; line-height: 1.2; margin: 0 0 10px; }
+  .muted { font-size: 15px; line-height: 1.6; color: rgba(44,24,16,.65); margin: 0 0 26px; }
+  label.f { display: block; font-size: 14px; font-weight: 500; margin: 0 0 7px; }
+  label.f .optl { font-weight: 400; color: rgba(44,24,16,.5); }
+  input[type=email], input[type=text] { width: 100%; font: inherit; font-size: 16px; padding: 14px 16px; border: 1.5px solid rgba(44,24,16,.2); border-radius: 5px; background: var(--cream); color: var(--brown); margin: 0 0 18px; }
+  input[type=email]:focus, input[type=text]:focus { outline: none; border-color: var(--teal); background: #fff; }
+  .row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .check { display: grid; grid-template-columns: 22px 1fr; gap: 12px; align-items: start; font-size: 14px; line-height: 1.55; color: rgba(44,24,16,.82); margin: 0 0 14px; cursor: pointer; }
+  .check input { width: 18px; height: 18px; margin: 2px 0 0; accent-color: var(--red); }
+  .err { color: var(--red); font-size: 14px; margin: 4px 0 14px; min-height: 1px; }
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; font: inherit; font-size: 16px; font-weight: 500; border: 0; border-radius: 5px; padding: 16px 26px; cursor: pointer; background: var(--red); color: var(--cream); }
+  .btn:hover { background: var(--brown); color: var(--cream); }
+  .btn.ghost { background: transparent; color: var(--brown); border: 1.5px solid rgba(44,24,16,.2); }
+  .btn.ghost:hover { border-color: var(--brown); background: rgba(44,24,16,.04); color: var(--brown); }
+  .btn.teal { background: var(--teal); color: var(--brown); }
+  .btn.teal:hover { background: var(--brown); color: var(--cream); }
+
+  .progress { display: flex; align-items: center; gap: 14px; margin: 0 0 30px; }
+  .bar { flex: 1; height: 6px; border-radius: 3px; background: var(--sand); overflow: hidden; }
+  .bar i { display: block; height: 100%; background: var(--teal); width: 0; transition: width .3s ease; }
+  .ptxt { font-family: var(--mono); font-size: 12px; letter-spacing: .06em; color: rgba(44,24,16,.6); white-space: nowrap; }
+  .part { font-family: var(--mono); font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: var(--red); margin: 0 0 6px; }
+  .partsub { font-size: 14px; color: rgba(44,24,16,.6); margin: 0 0 22px; }
+  .q { font-family: var(--serif); font-size: 30px; line-height: 1.22; margin: 0 0 26px; }
+  .opts { display: flex; flex-direction: column; gap: 10px; margin: 0 0 28px; }
+  .opt { text-align: left; font: inherit; font-size: 17px; line-height: 1.4; color: var(--brown); background: var(--cream); border: 1.5px solid rgba(44,24,16,.14); border-radius: 6px; padding: 16px 18px; cursor: pointer; display: flex; align-items: center; gap: 14px; }
+  .opt:hover { border-color: var(--teal); background: #fff; }
+  .opt .dot { flex: none; width: 20px; height: 20px; border-radius: 50%; border: 2px solid rgba(44,24,16,.3); }
+  .opt.sel { border-color: var(--teal); background: rgba(43,191,176,.1); }
+  .opt.sel .dot { border-color: var(--teal); background: var(--teal); box-shadow: inset 0 0 0 3px #fff; }
+  .nav { display: flex; justify-content: space-between; align-items: center; }
+  .linkbtn { background: none; border: 0; font: inherit; font-size: 15px; color: rgba(44,24,16,.65); cursor: pointer; padding: 6px 0; }
+  .linkbtn:hover { color: var(--red); }
+
+  .res-head { border-radius: 8px; padding: 34px 36px; color: var(--cream); margin: 0 0 22px; }
+  .res-head .kicker { color: inherit; opacity: .85; margin-bottom: 12px; }
+  .res-head h2 { font-family: var(--serif); font-weight: 400; font-size: 36px; line-height: 1.1; margin: 0 0 14px; }
+  .res-head p { font-size: 17px; line-height: 1.6; margin: 0; }
+  .tone-red { background: var(--red); } .tone-brown { background: var(--brown); } .tone-teal { background: var(--teal); color: var(--brown) !important; }
+  .tone-orange { background: var(--orange); color: var(--brown) !important; } .tone-terra { background: var(--terra); }
+  .pathbox { background: var(--sand); border-left: 3px solid var(--teal); border-radius: 4px; padding: 18px 22px; margin: 0 0 22px; font-size: 16px; line-height: 1.6; }
+  .pathbox b { font-weight: 700; }
+  .items { list-style: none; margin: 0 0 24px; padding: 0; display: flex; flex-direction: column; gap: 10px; }
+  .items li { background: #fff; border: 1px solid rgba(44,24,16,.1); border-radius: 6px; padding: 18px 20px; display: grid; grid-template-columns: auto 1fr; gap: 14px; align-items: start; }
+  .tag { font-family: var(--mono); font-size: 11px; letter-spacing: .08em; text-transform: uppercase; padding: 5px 8px; border-radius: 3px; white-space: nowrap; margin-top: 2px; }
+  .tag.b { background: var(--red); color: var(--cream); } .tag.g { background: rgba(232,131,74,.2); color: #9A4A17; } .tag.i { background: rgba(43,191,176,.16); color: #1E7F76; }
+  .items .iq { font-size: 15px; font-weight: 700; margin: 0 0 4px; line-height: 1.4; }
+  .items .ia { font-size: 15px; line-height: 1.55; color: rgba(44,24,16,.78); margin: 0; }
+  .sech { font-family: var(--mono); font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: rgba(44,24,16,.55); margin: 26px 0 12px; }
+  .allgood { background: rgba(43,191,176,.12); border-radius: 6px; padding: 16px 20px; font-size: 16px; margin: 0 0 24px; }
+  .ctas { display: flex; flex-wrap: wrap; gap: 12px; margin: 8px 0 26px; }
+  .legal { font-size: 13px; line-height: 1.6; color: rgba(44,24,16,.6); border-top: 1px solid rgba(44,24,16,.12); padding-top: 16px; margin: 0; }
+  .ddp { background: rgba(232,131,74,.14); border-left: 3px solid var(--orange); border-radius: 4px; padding: 16px 20px; font-size: 15px; line-height: 1.55; margin: 0 0 22px; }
+
+  footer.ft { background: var(--brown); color: var(--cream); }
+  footer.ft .wrap { padding-top: 56px; padding-bottom: 40px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 30px; }
+  footer.ft img { height: 40px; display: block; margin: 0 0 14px; }
+  footer.ft p { font-size: 14px; line-height: 1.6; color: rgba(250,245,240,.7); margin: 0; max-width: 30em; }
+  footer.ft .links { display: flex; flex-direction: column; gap: 10px; font-size: 15px; }
+  footer.ft .links a { color: rgba(250,245,240,.8); } footer.ft .links a:hover { color: var(--orange); }
+
+  @media (max-width: 900px) {
+    .wrap { padding: 0 22px; }
+    .stage { grid-template-columns: 1fr; gap: 28px; }
+    h1 { font-size: 38px; }
+    .side-points, .side-note { display: none; }
+    .card { padding: 28px 22px; }
+    .q { font-size: 25px; }
+    .res-head { padding: 26px 22px; } .res-head h2 { font-size: 29px; }
+    .row2 { grid-template-columns: 1fr; gap: 0; }
+    main { padding-top: 36px; }
+    .hlink { font-size: 13px; } .logo img { height: 30px; }
+  }
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="logo" href="/"><img src="/assets/hereda-lockup-light.png" alt="Hereda"></a>
+  <div class="hright">
+    <a class="hlink" href="/blog/traces-eudr"><span data-l="en">← Read the guide</span><span data-l="es">← Leer la guía</span></a>
+    <button class="langbtn" id="langbtn" type="button"></button>
+  </div>
+</div></header>
+
+<main><div class="wrap stage">
+  <section>
+    <p class="kicker"><span data-l="en">EUDR Readiness Check</span><span data-l="es">Diagnóstico de preparación EUDR</span></p>
+    <h1><span data-l="en">Where does your company stand?</span><span data-l="es">¿En qué punto está su empresa?</span></h1>
+    <p class="lead"><span data-l="en">Answer a few questions to find out whether you need to register in TRACES, what your role is and what you still need before a DDS can be filed.</span><span data-l="es">Responda unas preguntas y sepa si necesita registrarse en TRACES, cuál es su rol y qué le falta antes de que se pueda presentar una DDS.</span></p>
+    <ul class="side-points">
+      <li><span class="n">A</span><span><span data-l="en"><b>Your role.</b> These questions clarify your path under the EUDR.</span><span data-l="es"><b>Su rol.</b> Estas preguntas aclaran su camino bajo el EUDR.</span></span></li>
+      <li><span class="n">B</span><span><span data-l="en"><b>Ready to open the TRACES account?</b> Only if you are the operator.</span><span data-l="es"><b>¿Listo para abrir la cuenta en TRACES?</b> Solo si usted es el operador.</span></span></li>
+      <li><span class="n">C</span><span><span data-l="en"><b>Ready for a DDS?</b> The data your importer, or you, will need for every shipment.</span><span data-l="es"><b>¿Listo para una DDS?</b> Los datos que su importador, o usted, necesitará en cada embarque.</span></span></li>
+    </ul>
+    <p class="side-note"><span data-l="en">This check is for information only and does not constitute legal advice.</span><span data-l="es">Este diagnóstico es solo informativo y no constituye asesoría legal.</span></p>
+  </section>
+  <section><div class="card" id="app" aria-live="polite"></div></section>
+</div></main>
+
+<footer class="ft"><div class="wrap">
+  <div>
+    <img src="/assets/hereda-lockup-dark.png" alt="Hereda">
+    <p><span data-l="en">Hereda Limited, registered in England and Wales, company number 17363929. Registered office: 124 City Road, London, EC1V 2NX, United Kingdom.</span><span data-l="es">Hereda Limited, registrada en Inglaterra y Gales, número de compañía 17363929. Domicilio social: 124 City Road, Londres, EC1V 2NX, Reino Unido.</span></p>
+  </div>
+  <div class="links">
+    <a href="/blog">Blog</a>
+    <a href="/privacy#website" data-l="en">Privacy Policy</a><a href="/privacy#website-es" data-l="es">Política de Privacidad</a>
+    <a href="mailto:info@hereda.co">info@hereda.co</a>
+  </div>
+</div></footer>
+
+<script>
+(function () {
+  "use strict";
+  var SHEET_URL = "https://script.google.com/macros/s/AKfycbyF33gbajpRK7PgUBVGQPsdYY4UMTjvrMQkSi9azu3o_lDyEKJOsrDajdx-Qs5lWHIj/exec";
+  var CAL = "https://calendly.com/paola-hereda/30min";
+  var GUIDE = "/blog/traces-eudr";
+
+  // ---------------------------------------------------------------- language
+  var lang = "en";
+  try { lang = localStorage.getItem("hereda-lang") || ""; } catch (e) {}
+  var qp = new URLSearchParams(location.search).get("lang");
+  if (qp === "es" || qp === "en") lang = qp;
+  if (lang !== "es" && lang !== "en") {
+    var tags = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || ""];
+    lang = tags.some(function (t) { return String(t).toLowerCase().indexOf("es") === 0; }) ? "es" : "en";
+  }
+  function setLang(l) {
+    lang = l; document.documentElement.lang = l;
+    document.getElementById("langbtn").textContent = l === "es" ? "EN" : "ES";
+    document.getElementById("langbtn").setAttribute("aria-label", l === "es" ? "Ver en inglés" : "View in Spanish");
+    try { localStorage.setItem("hereda-lang", l); } catch (e) {}
+    render();
+  }
+  document.getElementById("langbtn").onclick = function () { setLang(lang === "es" ? "en" : "es"); };
+  function T(o) { return typeof o === "string" ? o : (o[lang] || o.en); }
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+
+  // ---------------------------------------------------------------- product wording
+  function P() {
+    var p = ans.A0 || "coffee";
+    return {
+      en: { coffee: "coffee", cacao: "cacao", both: "coffee or cacao" }[p],
+      es: { coffee: "café", cacao: "cacao", both: "café o cacao" }[p]
+    };
+  }
+  function fill(o) { var p = P(); return { en: o.en.replace(/\{p\}/g, p.en), es: o.es.replace(/\{p\}/g, p.es) }; }
+
+  var YN = [{ v: "yes", en: "Yes", es: "Sí" }, { v: "no", en: "No", es: "No" }];
+  var YNS = YN.concat([{ v: "notsure", en: "Not sure", es: "No estoy seguro" }]);
+  var ASN = [{ v: "all", en: "All", es: "Todas" }, { v: "some", en: "Some", es: "Algunas" }, { v: "none", en: "None", es: "Ninguna" }];
+
+  // weight(answer) -> "b" blocker | "g" gap | null ; for supplier path everything negative becomes "g"
+  function ynW(w) { return function (a) { return a === "no" ? w : null; }; }
+  function asnW(a) { return a === "none" ? "b" : a === "some" ? "g" : null; }
+
+  var Q = {
+    A0: { part: "A", q: { en: "What do you export?", es: "¿Qué exporta?" },
+          opts: [{ v: "coffee", en: "Coffee", es: "Café" }, { v: "cacao", en: "Cacao", es: "Cacao" }, { v: "both", en: "Both", es: "Ambos" }] },
+    A1: { part: "A", q: { en: "Do you sell {p} to buyers in the EU or Northern Ireland?", es: "¿Vende {p} a compradores en la UE o en Irlanda del Norte?" }, opts: YN },
+    A2: { part: "A", q: { en: "Is the company that will import the {p} registered in an EU country?", es: "¿La empresa que importará el {p} está registrada en un país de la UE?" },
+          opts: [{ v: "buyer", en: "Yes, it is my buyer", es: "Sí, es mi comprador" },
+                 { v: "own_eu", en: "Yes, it is our own company in the EU (for example, a subsidiary)", es: "Sí, es nuestra propia empresa en la UE (por ejemplo, una filial)" },
+                 { v: "own_noneu", en: "No, it is our company outside the EU (for example, in Colombia)", es: "No, es nuestra empresa fuera de la UE (por ejemplo, en Colombia)" },
+                 { v: "dontknow", en: "I don't know", es: "No lo sé" }] },
+    A3: { part: "A", q: { en: "Whose name will appear as the importer on the EU customs declaration when the {p} enters the EU?", es: "¿Quién figurará como importador en la declaración de aduana de la UE cuando el {p} entre a la UE?" },
+          opts: [{ v: "buyer", en: "My buyer", es: "Mi comprador" }, { v: "mine", en: "My company", es: "Mi empresa" }, { v: "dontknow", en: "I don't know", es: "No lo sé" }] },
+    A4: { part: "A", q: { en: "What trade term do you usually sell under?", es: "¿Con qué término de comercio suele vender?" },
+          hint: { en: "For information only: it does not change your result.", es: "Solo informativo: no cambia su resultado." },
+          opts: [{ v: "FOB", en: "FOB", es: "FOB" }, { v: "CIF", en: "CIF", es: "CIF" }, { v: "DDP", en: "DDP", es: "DDP" }, { v: "other", en: "Other", es: "Otro" }, { v: "notsure", en: "Not sure", es: "No estoy seguro" }] },
+
+    B1: { part: "B", q: { en: "Have you named one person to be responsible for TRACES, with a company email in their own name (not info@ or sales@)?", es: "¿Ha designado a una persona responsable de TRACES, con un correo corporativo a su nombre (no info@ ni ventas@)?" }, opts: YN, w: ynW("b"),
+          fix: { en: "Choose the person and use their own work email. The account is personal and that person answers for the data submitted.", es: "Elija a la persona y use su propio correo de trabajo. La cuenta es personal y esa persona responde por los datos enviados." } },
+    B2: { part: "B", q: { en: "Does that person have a smartphone for two-step verification?", es: "¿Esa persona tiene un teléfono inteligente para la verificación en dos pasos?" }, opts: YN, w: ynW("b"),
+          fix: { en: "Two-step verification is required to sign in to TRACES.", es: "La verificación en dos pasos es obligatoria para entrar a TRACES." } },
+    B3: { part: "B", q: { en: "Does that person already have an EU Login account?", es: "¿Esa persona ya tiene una cuenta EU Login?" }, opts: YNS, info: true,
+          note: function (a) { return a === "yes" ? { en: "Use the same EU Login account; do not create a second one.", es: "Use la misma cuenta EU Login; no cree una segunda." }
+                                                  : { en: "Create one in Step 1 of the guide.", es: "Créela en el Paso 1 de la guía." }; } },
+    B4: { part: "B", q: { en: "Does your company already use TRACES for anything else?", es: "¿Su empresa ya usa TRACES para otro trámite?" }, opts: YN, info: true,
+          note: function (a) { return a === "yes" ? { en: "Request the EUDR operator role separately, at the EUDR address (eudr.webcloud.ec.europa.eu).", es: "Pida el rol de operador EUDR por separado, en la dirección del EUDR (eudr.webcloud.ec.europa.eu)." } : null; } },
+    B5: { part: "B", q: { en: "Does the importing company have an EORI number?", es: "¿La empresa importadora tiene número EORI?" },
+          opts: [{ v: "eu", en: "Yes, from an EU country", es: "Sí, de un país de la UE" }, { v: "xi", en: "Yes, from Northern Ireland (XI)", es: "Sí, de Irlanda del Norte (XI)" },
+                 { v: "no", en: "No", es: "No" }, { v: "notsure", en: "Not sure", es: "No estoy seguro" }],
+          w: function (a) { return a === "no" || a === "notsure" ? "b" : null; },
+          fix: { en: "Apply to the customs authority of the EU country where the {p} will first be cleared. Registration cannot be completed without it.", es: "Solicítelo a la aduana del país de la UE donde el {p} se despachará por primera vez. El registro no se puede completar sin él." } },
+    B6: { part: "B", q: { en: "Do you have the company details ready: exact legal name, company registration or tax number, full address, phone and contact email?", es: "¿Tiene listos los datos de la empresa: razón social exacta, número de registro o de identificación tributaria, dirección completa, teléfono y correo de contacto?" }, opts: YN, w: ynW("g"),
+          fix: { en: "Gather them before you start: the form will not save without the mandatory fields.", es: "Reúnalos antes de empezar: el formulario no se guarda sin los campos obligatorios." } },
+    B7: { part: "B", q: { en: "Do you know the email of the EUDR competent authority in the EU country that issued your EORI?", es: "¿Conoce el correo de la autoridad competente EUDR del país de la UE que emitió su EORI?" }, opts: YN, w: ynW("g"),
+          fix: { en: "You need it to request validation from SANTE support. Hereda can help you find it.", es: "Lo necesita para pedir la validación al soporte de SANTE. Hereda puede ayudarle a encontrarlo." } },
+
+    C1: { part: "C", q: { en: "For each shipment, do you have the product description, HS code and quantity (net weight in kg)?", es: "Para cada embarque, ¿tiene la descripción del producto, la partida arancelaria y la cantidad (peso neto en kg)?" }, opts: YN, w: ynW("b"),
+          fix: { en: "These go into every DDS. Your customs agent can confirm the HS code.", es: "Van en cada DDS. Su agente de aduanas puede confirmar la partida arancelaria." } },
+    C2: { part: "C", q: { en: "Do you have the geolocation of every plot the {p} came from?", es: "¿Tiene la geolocalización de todas las parcelas de donde viene el {p}?" }, opts: ASN, w: asnW,
+          fix: { en: "Every plot needs a point (plots under 4 ha) or a polygon (4 ha or more). Hereda maps your farmers' plots.", es: "Cada parcela necesita un punto (parcelas de menos de 4 ha) o un polígono (4 ha o más). Hereda mapea las parcelas de sus productores." } },
+    C3: { part: "C", q: { en: "Do you know the harvest date or period for each lot?", es: "¿Conoce la fecha o el periodo de cosecha de cada lote?" }, opts: YN, w: ynW("b"),
+          fix: { en: "The date or time range of production is required for each plot.", es: "La fecha o el rango de tiempo de producción es obligatorio para cada parcela." } },
+    C4: { part: "C", q: { en: "Do you have the name and address of each supplier (farm or cooperative) and of each buyer?", es: "¿Tiene el nombre y la dirección de cada proveedor (finca o cooperativa) y de cada comprador?" }, opts: YN, w: ynW("b"),
+          fix: { en: "Supplier and buyer details are part of the required information.", es: "Los datos de proveedores y compradores son parte de la información obligatoria." } },
+    C5: { part: "C", q: { en: "Do you have evidence that each plot has had no deforestation since 31 December 2020?", es: "¿Tiene evidencia de que ninguna parcela fue deforestada después del 31 de diciembre de 2020?" }, opts: ASN, w: asnW,
+          fix: { en: "A satellite check per plot, plus extra evidence where the result is unclear (for example shaded coffee or cacao). Hereda runs the checks and gathers the evidence.", es: "Una verificación satelital por parcela, más evidencia adicional cuando el resultado no es claro (por ejemplo, café o cacao bajo sombra). Hereda hace las verificaciones y reúne las evidencias." } },
+    C6: { part: "C", q: { en: "Do you have evidence that the {p} was produced legally (land tenure, environmental permits, labour and tax rules in the country of production)?", es: "¿Tiene evidencia de que el {p} se produjo legalmente (tenencia de la tierra, permisos ambientales, normas laborales y tributarias del país de producción)?" }, opts: ASN, w: asnW,
+          fix: { en: "Legality is the second half of the EUDR, alongside deforestation. Hereda collects land and legal documents during farmer onboarding.", es: "La legalidad es la otra mitad del EUDR, junto con la deforestación. Hereda recoge los documentos de tierra y legales durante el registro de productores." } },
+    C7: { part: "C", q: { en: "Can you keep each lot traceable to its plots, without mixing it with {p} of unknown origin?", es: "¿Puede mantener cada lote trazable hasta sus parcelas, sin mezclarlo con {p} de origen desconocido?" }, opts: YNS,
+          w: function (a) { return a === "no" || a === "notsure" ? "b" : null; },
+          fix: { en: "Mixing with {p} of unknown origin makes the whole shipment non-compliant (European Commission).", es: "Mezclar con {p} de origen desconocido hace que todo el embarque no cumpla (Comisión Europea)." } },
+    C8: { part: "C", q: { en: "Have you assessed and documented the risk for your supply, and the steps you take to reduce it?", es: "¿Ha evaluado y documentado el riesgo de su suministro y las medidas para reducirlo?" },
+          opts: [{ v: "yes", en: "Yes", es: "Sí" }, { v: "inprogress", en: "In progress", es: "En proceso" }, { v: "no", en: "No", es: "No" }],
+          w: function (a) { return a === "no" || a === "inprogress" ? "g" : null; },
+          fix: { en: "Colombia is standard risk, so full risk assessment and mitigation are required before the DDS. Hereda prepares the risk file per lot.", es: "Colombia es de riesgo estándar, así que la evaluación y mitigación completas del riesgo son obligatorias antes de la DDS. Hereda prepara el expediente de riesgo por lote." } },
+    C9: { part: "C", q: { en: "Can you keep all this information for at least five years?", es: "¿Puede conservar toda esta información durante al menos cinco años?" }, opts: YN, w: ynW("g"),
+          fix: { en: "Authorities can ask for it after the shipment. Hereda stores the plot data and evidence.", es: "Las autoridades pueden pedirla después del embarque. Hereda guarda los datos de las parcelas y las evidencias." } },
+    C10: { part: "C", q: { en: "Will an EU-based authorised representative submit the DDS for you?", es: "¿Un representante autorizado establecido en la UE presentará la DDS por usted?" },
+           opts: [{ v: "yes", en: "Yes", es: "Sí" }, { v: "no", en: "No", es: "No" }, { v: "notdecided", en: "Not decided", es: "No decidido" }], info: true,
+           note: function (a) { return a === "no" ? null : { en: "Optional. The representative must be established in the EU, and you stay responsible.", es: "Opcional. El representante debe estar establecido en la UE, y usted sigue siendo responsable." }; } }
+  };
+  var SUPPLIER_QS = ["C2", "C3", "C4", "C5", "C6", "C7"];
+
+  var PARTS = {
+    A: { en: "Part A · Your role", es: "Parte A · Su rol", sub: { en: "These questions clarify your path.", es: "Estas preguntas aclaran su camino." } },
+    B: { en: "Part B · Ready to open the TRACES account?", es: "Parte B · ¿Listo para abrir la cuenta en TRACES?", sub: { en: "What you need before you register.", es: "Lo que necesita antes de registrarse." } },
+    C: { en: "Part C · Ready to file a DDS?", es: "Parte C · ¿Listo para presentar una DDS?", sub: { en: "The information the EUDR asks operators to collect (Article 9).", es: "La información que el EUDR pide reunir a los operadores (Artículo 9)." } },
+    S: { en: "Your data · Is it ready for your importer?", es: "Sus datos · ¿Están listos para su importador?", sub: { en: "Your importer in the EU will ask you for this information for every shipment.", es: "Su importador en la UE le pedirá esta información en cada embarque." } }
+  };
+
+  // ---------------------------------------------------------------- state & flow
+  var state = "gate";   // gate | q | result
+  var lead = { email: "", name: "", company: "", privacy: false, newsletter: false };
+  var ans = {};
+  var history = [];     // question ids answered, in order
+  var current = "A0";
+  var sent = "";
+
+  function role() {
+    if (ans.A1 === "no") return "na";
+    if (ans.A2 === "own_eu") return "op_eu";
+    if (ans.A2 === "own_noneu") return "op_noneu";
+    if (ans.A3 === "buyer") return "supplier";
+    if (ans.A3 === "mine") return "op_noneu";
+    if (ans.A3 === "dontknow") return "confirm";
+    return null;
+  }
+  function seq() {
+    var s = ["A0", "A1"];
+    if (ans.A1 === "no") return s;
+    s.push("A2");
+    if (ans.A2 === "buyer" || ans.A2 === "dontknow") s.push("A3");
+    s.push("A4");
+    var r = role();
+    if (r === "op_eu" || r === "op_noneu") {
+      s = s.concat(["B1", "B2", "B3", "B4", "B5", "B6"]);
+      if (r === "op_noneu") s.push("B7");
+      s = s.concat(["C1", "C2", "C3", "C4", "C5", "C6", "C7", "C8", "C9", "C10"]);
+    } else if (r === "supplier" || r === "confirm") {
+      s = s.concat(SUPPLIER_QS);
+    }
+    return s;
+  }
+  function partOf(id) { var r = role(); return (Q[id].part === "C" && (r === "supplier" || r === "confirm")) ? "S" : Q[id].part; }
+  function next() {
+    var s = seq(), i = s.indexOf(current);
+    if (i < s.length - 1) { history.push(current); current = s[i + 1]; render(); }
+    else { history.push(current); state = "result"; render(); submit(); }
+  }
+  function back() {
+    if (state === "result") { state = "q"; current = history.pop(); render(); return; }
+    if (!history.length) { state = "gate"; render(); return; }
+    current = history.pop(); render();
+  }
+
+  // ---------------------------------------------------------------- results
+  function evaluate() {
+    var r = role(), items = [], notes = [];
+    var supplierLike = r === "supplier" || r === "confirm";
+    seq().forEach(function (id) {
+      var q = Q[id], a = ans[id];
+      if (a === undefined) return;
+      if (q.w) {
+        var w = q.w(a);
+        if (w) items.push({ id: id, w: supplierLike ? "g" : w, q: fill(q.q), fix: fill(q.fix) });
+      }
+      if (q.info && q.note) { var n = q.note(a); if (n) notes.push({ id: id, q: fill(q.q), fix: n }); }
+    });
+    items.sort(function (x, y) { return x.w === y.w ? 0 : x.w === "b" ? -1 : 1; });
+    var blockers = items.filter(function (i) { return i.w === "b"; }).length;
+    var gaps = items.length - blockers;
+    var code;
+    if (r === "na") code = "na"; else if (r === "supplier") code = "supplier"; else if (r === "confirm") code = "confirm";
+    else code = blockers ? "notready" : gaps ? "almost" : "ready";
+    return { role: r, code: code, items: items, notes: notes };
+  }
+
+  var RES = {
+    na: { tone: "tone-terra", title: { en: "The EUDR does not apply", es: "El EUDR no aplica" },
+          msg: { en: "The EUDR only covers {p} sold into the EU or Northern Ireland. If your buyer later sells into the EU, they may ask you for plot data.", es: "El EUDR solo aplica al {p} que se vende a la UE o a Irlanda del Norte. Si su comprador revende en la UE, puede pedirle los datos de las parcelas." },
+          cta: { en: "Talk to Hereda", es: "Hable con Hereda" }, href: CAL },
+    supplier: { tone: "tone-teal", title: { en: "Supplier: no TRACES account needed", es: "Proveedor: no necesita cuenta en TRACES" },
+          msg: { en: "Your EU buyer is the operator and files the DDS. You don't need to register, but your buyer will need your plot data and evidence.", es: "Su comprador en la UE es el operador y presenta la DDS. No necesita registrarse, pero su comprador necesitará los datos y evidencias de sus parcelas." },
+          cta: { en: "Get your plot data ready with Hereda", es: "Prepare los datos de sus parcelas con Hereda" }, href: CAL },
+    confirm: { tone: "tone-orange", title: { en: "Confirm with your buyer", es: "Confírmelo con su comprador" },
+          msg: { en: "Your role depends on whose name appears as importer on the EU customs declaration. Ask your buyer, then take the check again.", es: "Su rol depende de quién figura como importador en la declaración de aduana de la UE. Pregúntele a su comprador y vuelva a hacer la prueba." },
+          cta: { en: "Read the guide", es: "Leer la guía" }, href: GUIDE },
+    ready: { tone: "tone-teal", title: { en: "Operator: ready", es: "Operador: listo" },
+          msg: { en: "You have what you need to register in TRACES and file a DDS.", es: "Tiene lo necesario para registrarse en TRACES y presentar una DDS." },
+          cta: { en: "Read the step-by-step guide", es: "Leer la guía paso a paso" }, href: GUIDE },
+    almost: { tone: "tone-brown", title: { en: "Operator: almost ready", es: "Operador: casi listo" },
+          msg: { en: "You can register now. Close the gaps below before your first shipment.", es: "Puede registrarse ya. Resuelva los puntos pendientes antes de su primer embarque." },
+          cta: { en: "Close the gaps with Hereda", es: "Resuelva los puntos pendientes con Hereda" }, href: CAL },
+    notready: { tone: "tone-red", title: { en: "Operator: not ready", es: "Operador: aún no está listo" },
+          msg: { en: "You can't register or file a DDS yet. Start with the items marked as blocking.", es: "Todavía no puede registrarse ni presentar una DDS. Empiece por los puntos que bloquean." },
+          cta: { en: "Book a call with Hereda", es: "Agende una llamada con Hereda" }, href: CAL }
+  };
+  var PATHS = {
+    op_eu: { en: "<b>Your registration path: EU company.</b> Register with the EU country where the company is registered, with an EORI from that country. No extra validation is needed.",
+             es: "<b>Su vía de registro: empresa de la UE.</b> Se registra con el país de la UE donde está registrada la empresa, con un EORI de ese país. No necesita validación adicional." },
+    op_noneu: { en: "<b>Your registration path: non-EU company.</b> Register with your own country (for example, Colombia), with an EORI from an EU Member State, and request validation from SANTE support, copying in the competent authority.",
+                es: "<b>Su vía de registro: empresa fuera de la UE.</b> Se registra con su propio país (por ejemplo, Colombia), con un EORI de un Estado miembro de la UE, y pide la validación al soporte de SANTE, con copia a la autoridad competente." }
+  };
+  var LEGAL = { en: "This check is for information only and does not constitute legal advice. Decisions about your obligations under the EUDR should be made with your legal adviser, your importer or the competent authority.",
+                es: "Este diagnóstico es solo informativo y no constituye asesoría legal. Las decisiones sobre sus obligaciones bajo el EUDR deben tomarse con su asesor legal, su importador o la autoridad competente." };
+
+  function submit() {
+    var e = evaluate();
+    var payload = { email: lead.email, name: lead.name, company: lead.company, country: "", lang: lang,
+                    result: RES[e.code].title.en, newsletter: lead.newsletter, privacy: lead.privacy,
+                    answers: Object.assign({ path: e.role }, ans) };
+    var key = JSON.stringify(payload);
+    if (sent === key) return; sent = key;
+    try {
+      fetch(SHEET_URL, { method: "POST", mode: "no-cors", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(payload) })
+        .catch(function () {});
+    } catch (err) {}
+  }
+
+  // ---------------------------------------------------------------- render
+  var app = document.getElementById("app");
+  function render() {
+    if (state === "gate") return renderGate();
+    if (state === "q") return renderQ();
+    return renderResult();
+  }
+
+  function renderGate() {
+    app.innerHTML =
+      '<h2>' + T({ en: "Start the check", es: "Empiece el diagnóstico" }) + '</h2>' +
+      '<p class="muted">' + T({ en: "Enter your email to access the questionnaire. Your result appears on screen as soon as you finish.", es: "Escriba su correo para acceder al cuestionario. Verá su resultado en pantalla en cuanto termine." }) + '</p>' +
+      '<form id="gate" novalidate>' +
+      '<label class="f" for="em">' + T({ en: "Work email", es: "Correo de trabajo" }) + '</label>' +
+      '<input type="email" id="em" autocomplete="email" required value="' + esc(lead.email) + '">' +
+      '<div class="row2"><div><label class="f" for="nm">' + T({ en: "Name", es: "Nombre" }) + ' <span class="optl">(' + T({ en: "optional", es: "opcional" }) + ')</span></label>' +
+      '<input type="text" id="nm" autocomplete="name" value="' + esc(lead.name) + '"></div>' +
+      '<div><label class="f" for="co">' + T({ en: "Company", es: "Empresa" }) + ' <span class="optl">(' + T({ en: "optional", es: "opcional" }) + ')</span></label>' +
+      '<input type="text" id="co" autocomplete="organization" value="' + esc(lead.company) + '"></div></div>' +
+      '<label class="check"><input type="checkbox" id="pv"' + (lead.privacy ? " checked" : "") + '><span>' +
+        T({ en: 'I agree that Hereda Limited uses these details to show me my result and to contact me about it, as described in the <a href="/privacy#website" target="_blank">Privacy Policy</a>.',
+           es: 'Acepto que Hereda Limited use estos datos para mostrarme mi resultado y contactarme al respecto, como se describe en la <a href="/privacy#website-es" target="_blank">Política de Privacidad</a>.' }) + '</span></label>' +
+      '<label class="check"><input type="checkbox" id="nl"' + (lead.newsletter ? " checked" : "") + '><span>' +
+        T({ en: "I'd also like to receive the Hereda newsletter. I can unsubscribe at any time.", es: "También quiero recibir el boletín de Hereda. Puedo darme de baja en cualquier momento." }) + '</span></label>' +
+      '<p class="err" id="er"></p>' +
+      '<button class="btn" type="submit">' + T({ en: "Start the check →", es: "Empezar el diagnóstico →" }) + '</button>' +
+      '</form>';
+    document.getElementById("gate").onsubmit = function (ev) {
+      ev.preventDefault();
+      lead.email = document.getElementById("em").value.trim();
+      lead.name = document.getElementById("nm").value.trim();
+      lead.company = document.getElementById("co").value.trim();
+      lead.privacy = document.getElementById("pv").checked;
+      lead.newsletter = document.getElementById("nl").checked;
+      var er = document.getElementById("er");
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(lead.email)) { er.textContent = T({ en: "Please enter a valid email address.", es: "Escriba un correo válido." }); return; }
+      if (!lead.privacy) { er.textContent = T({ en: "Please accept the privacy notice to continue.", es: "Acepte el aviso de privacidad para continuar." }); return; }
+      state = "q"; render();
+    };
+  }
+
+  function renderQ() {
+    var q = Q[current], s = seq(), idx = s.indexOf(current), part = partOf(current);
+    var known = role() !== null || ans.A1 === "no";
+    var total = known ? s.length : 18;
+    var pct = Math.round(idx / total * 100);
+    var html =
+      '<div class="progress"><div class="bar"><i style="width:' + pct + '%"></i></div><span class="ptxt">' + (idx + 1) + (known ? ' / ' + s.length : '') + '</span></div>' +
+      '<p class="part">' + T(PARTS[part]) + '</p><p class="partsub">' + T(PARTS[part].sub) + '</p>' +
+      '<p class="q">' + esc(T(fill(q.q))) + '</p>' +
+      (q.hint ? '<p class="muted" style="margin-top:-14px">' + T(q.hint) + '</p>' : '') +
+      '<div class="opts">' + q.opts.map(function (o) {
+        return '<button type="button" class="opt' + (ans[current] === o.v ? " sel" : "") + '" data-v="' + o.v + '"><span class="dot"></span><span>' + esc(T(o)) + '</span></button>';
+      }).join("") + '</div>' +
+      '<div class="nav"><button type="button" class="linkbtn" id="bk">← ' + T({ en: "Back", es: "Atrás" }) + '</button></div>';
+    app.innerHTML = html;
+    Array.prototype.forEach.call(app.querySelectorAll(".opt"), function (b) {
+      b.onclick = function () {
+        var v = b.getAttribute("data-v");
+        if (ans[current] !== v) {
+          ans[current] = v;
+          // drop answers that no longer apply to the new path
+          var keep = seq(); Object.keys(ans).forEach(function (k) { if (keep.indexOf(k) < 0) delete ans[k]; });
+        }
+        Array.prototype.forEach.call(app.querySelectorAll(".opt"), function (x) { x.classList.toggle("sel", x === b); });
+        setTimeout(next, 180);
+      };
+    });
+    document.getElementById("bk").onclick = back;
+    app.scrollIntoView({ block: "nearest" });
+  }
+
+  function itemHtml(it) {
+    var lab = it.w === "b" ? { en: "Blocking", es: "Bloquea" } : it.w === "g" ? { en: "Pending", es: "Pendiente" } : { en: "Note", es: "Nota" };
+    return '<li><span class="tag ' + (it.w || "i") + '">' + T(lab) + '</span><div><p class="iq">' + esc(T(it.q)) + '</p><p class="ia">' + esc(T(it.fix)) + '</p></div></li>';
+  }
+
+  function renderResult() {
+    var e = evaluate(), R = RES[e.code];
+    var html = '<div class="res-head ' + R.tone + '"><p class="kicker">' + T({ en: "Your result", es: "Su resultado" }) + '</p>' +
+               '<h2>' + T(R.title) + '</h2><p>' + esc(T(fill(R.msg))) + '</p></div>';
+    if (e.role === "op_eu" || e.role === "op_noneu") html += '<div class="pathbox">' + T(PATHS[e.role]) + '</div>';
+    if (ans.A3 === "buyer" && ans.A4 === "DDP")
+      html += '<div class="ddp">' + T({ en: "With DDP you normally clear EU customs yourself. Check with your buyer.", es: "Con DDP normalmente usted despacha la aduana de la UE. Confírmelo con su comprador." }) + '</div>';
+
+    var supplierLike = e.code === "supplier" || e.code === "confirm";
+    if (e.code !== "na") {
+      if (e.items.length) {
+        html += '<p class="sech">' + T(supplierLike ? { en: "What your importer will still need from you", es: "Lo que su importador todavía necesitará de usted" }
+                                                    : { en: "What is missing", es: "Lo que falta" }) + '</p>';
+        html += '<ul class="items">' + e.items.map(itemHtml).join("") + '</ul>';
+      } else if (supplierLike) {
+        html += '<div class="allgood">✓ ' + T({ en: "Your data looks ready for your importer.", es: "Sus datos parecen listos para su importador." }) + '</div>';
+      }
+      if (e.notes.length) {
+        html += '<p class="sech">' + T({ en: "Good to know", es: "Para tener en cuenta" }) + '</p>';
+        html += '<ul class="items">' + e.notes.map(function (n) { return itemHtml({ w: "", q: n.q, fix: n.fix }); }).join("") + '</ul>';
+      }
+    }
+    var ext = R.href.indexOf("http") === 0 ? ' target="_blank" rel="noopener"' : '';
+    html += '<div class="ctas"><a class="btn" href="' + R.href + '"' + ext + '>' + T(R.cta) + ' →</a>' +
+            (R.href !== GUIDE ? '<a class="btn ghost" href="' + GUIDE + '">' + T({ en: "Read the guide", es: "Leer la guía" }) + '</a>' : '') +
+            '<button type="button" class="btn ghost" id="again">' + T({ en: "Take the check again", es: "Volver a hacer la prueba" }) + '</button></div>';
+    html += '<p class="legal">' + T(LEGAL) + '</p>';
+    app.innerHTML = html;
+    document.getElementById("again").onclick = function () { ans = {}; history = []; current = "A0"; sent = ""; state = "q"; render(); };
+    app.scrollIntoView({ block: "start", behavior: "smooth" });
+  }
+
+  setLang(lang);
+})();
+</script>
+</body>
+</html>

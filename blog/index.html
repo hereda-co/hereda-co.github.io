@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Blog | Hereda</title>
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<script src="/support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&amp;family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,700&amp;family=DM+Mono:wght@400&amp;display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #FAF5F0; -webkit-font-smoothing: antialiased; }
+  a { color: #C1440E; text-decoration: none; }
+  a:hover { color: #E8834A; }
+  html { scroll-behavior: smooth; }
+  @media (max-width: 900px) {
+    [data-pad] { padding-left: 24px !important; padding-right: 24px !important; }
+    [data-stack] { grid-template-columns: 1fr !important; gap: 40px !important; }
+    [data-footer-grid] { grid-template-columns: 1fr 1fr !important; gap: 36px !important; }
+    [data-h1] { font-size: 40px !important; }
+    [data-aside] { position: static !important; top: auto !important; }
+  }
+  @media (max-height: 620px) {
+    [data-aside] { position: static !important; }
+  }
+
+  [data-faq] summary::-webkit-details-marker { display: none; }
+  [data-faq][open] [data-faq-icon] { transform: rotate(45deg); background: #2BBFB0; }
+  [data-faq-icon] { transition: transform .2s ease, background .2s ease; }
+  [data-mobilecta] { display: none !important; }
+  [data-toc] a { display: block; }
+  @media (max-width: 900px) {
+    [data-toc] { display: none !important; }
+    [data-mobilecta] { display: flex !important; }
+    [data-grid2] { grid-template-columns: 1fr !important; }
+    [data-rolerow] { grid-template-columns: 1fr !important; gap: 10px !important; }
+    [data-keybox] { padding: 30px 24px !important; }
+    [data-keyh] { font-size: 32px !important; }
+    [data-hero-h] { font-size: 38px !important; }
+    [data-src] { grid-template-columns: 1fr !important; gap: 2px !important; }
+    [data-disc] { flex-direction: column !important; gap: 10px !important; }
+    [data-grid2] > *, [data-rolerow] > * { min-width: 0; }
+  }
+  @media (max-width: 480px) {
+    [data-backlink] { font-size: 13px !important; }
+    [data-logo] { height: 30px !important; }
+    [data-keybox] { padding: 26px 20px !important; }
+    [data-cardpad] { padding: 30px 22px !important; }
+  }
+</style>
+</helmet>
+<div style="font-family: 'DM Sans', system-ui, sans-serif; color: #2C1810; background: #FAF5F0;">
+
+  <sc-if value="{{ isEn }}" hint-placeholder-val="{{ true }}">
+  <header style="position: sticky; top: 0; z-index: 50; background: rgba(250,245,240,0.94); backdrop-filter: blur(10px); border-bottom: 1px solid rgba(44,24,16,0.09);">
+    <div data-pad="1" style="max-width: 1240px; margin: 0 auto; padding: 20px 48px; display: flex; align-items: center; justify-content: space-between; gap: 24px;">
+      <a href="/" style="display: flex; align-items: center;"><img data-logo="1" src="/assets/hereda-lockup-light.png" alt="Hereda" style="height: 38px; width: auto; display: block;"></a>
+      <div style="display: flex; align-items: center; gap: 14px;">
+        <a data-backlink="1" href="/" style="color: #2C1810; font-size: 15px; font-weight: 500; white-space: nowrap;" style-hover="color: #C1440E;">← Back to home</a>
+        <button onClick="{{ toggleLang }}" aria-label="View in Spanish" style="font-family: 'DM Mono', ui-monospace, monospace; font-size: 12px; letter-spacing: 0.08em; padding: 10px 12px; border: 1px solid rgba(44,24,16,0.2); border-radius: 4px; background: transparent; color: #2C1810; cursor: pointer;" style-hover="border-color: #2C1810; background: rgba(44,24,16,0.04);">ES</button>
+      </div>
+    </div>
+  </header>
+  <div data-pad="1" style="max-width: 1240px; margin: 0 auto; padding: 88px 48px 40px;">
+<p style="font-family: 'DM Mono', ui-monospace, monospace; font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: #C1440E; margin: 0 0 18px;">Hereda Blog</p>
+    <h1 data-hero-h="1" style="font-family: 'DM Serif Display', Georgia, serif; font-weight: 400; font-size: 60px; line-height: 1.04; letter-spacing: -0.02em; margin: 0 0 22px; max-width: 14em;">Guides for EUDR compliance</h1>
+    <p style="font-size: 19px; line-height: 1.6; color: rgba(44,24,16,0.72); max-width: 36em; margin: 0;">Practical, step-by-step guides for exporters and their teams, written by the Hereda team.</p>
+  </div>
+  <div data-pad="1" style="max-width: 1240px; margin: 0 auto; padding: 24px 48px 120px;">
+    <a href="/blog/traces-eudr" data-stack="1" style="display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 0; background: #2C1810; color: #FAF5F0; border-radius: 6px; overflow: hidden;" style-hover="box-shadow: 0 24px 60px -30px rgba(44,24,16,0.7);"><div data-cardpad="1" style="padding: 48px 46px; min-width: 0;"><div style="display: flex; gap: 10px; align-items: center; margin: 0 0 22px;"><span style="font-family: 'DM Mono', ui-monospace, monospace; font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; background: #E8834A; color: #FFFFFF; padding: 5px 9px; border-radius: 3px;">New</span><span style="font-family: 'DM Mono', ui-monospace, monospace; font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: #2BBFB0;">Guide · EUDR</span></div><h2 style="font-family: 'DM Serif Display', Georgia, serif; font-weight: 400; font-size: 40px; line-height: 1.1; margin: 0 0 18px; color: #FAF5F0;">Exporter guide: registering in TRACES (EUDR)</h2><p style="font-size: 17px; line-height: 1.65; color: rgba(250,245,240,0.8); margin: 0 0 26px;">Most exporters do not need a TRACES account. Who needs to register, how to do it step by step, and who can now see your producers' data.</p><p style="font-size: 14px; color: rgba(250,245,240,0.55); margin: 0 0 26px;">30 November 2026 · Paola Daza, CEO · 7 min read</p><span style="display: inline-block; background: #C1440E; color: #FAF5F0; font-size: 16px; font-weight: 500; padding: 14px 22px; border-radius: 4px;">Read the guide →</span></div><div data-cardpad="1" style="min-width: 0; background: #4A2419; padding: 44px 40px; display: flex; flex-direction: column; justify-content: center; gap: 12px;"><div style="display: flex; align-items: center; justify-content: space-between; gap: 14px; background: rgba(250,245,240,0.07); border-radius: 4px; padding: 16px 18px; border-left: 3px solid #2BBFB0;"><span style="font-size: 15px; color: #FAF5F0;">Exporter to the EU</span><span style="font-family: 'DM Mono', ui-monospace, monospace; font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; background: rgba(43,191,176,0.2); color: #6FE0D4; padding: 5px 10px; border-radius: 3px; white-space: nowrap;">No account</span></div><div style="display: flex; align-items: center; justify-content: space-between; gap: 14px; background: rgba(250,245,240,0.07); border-radius: 4px; padding: 16px 18px; border-left: 3px solid #C1440E;"><span style="font-size: 15px; color: #FAF5F0;">Importer</span><span style="font-family: 'DM Mono', ui-monospace, monospace; font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; background: #C1440E; color: #FAF5F0; padding: 5px 10px; border-radius: 3px; white-space: nowrap;">Account needed</span></div><div style="display: flex; align-items: center; justify-content: space-between; gap: 14px; background: rgba(250,245,240,0.07); border-radius: 4px; padding: 16px 18px; border-left: 3px solid #2BBFB0;"><span style="font-size: 15px; color: #FAF5F0;">Sales to non-EU countries</span><span style="font-family: 'DM Mono', ui-monospace, monospace; font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; background: rgba(43,191,176,0.2); color: #6FE0D4; padding: 5px 10px; border-radius: 3px; white-space: nowrap;">No account</span></div></div></a>
+    <div data-grid2="1" style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 16px 0 0;"><a href="/blog/eudr-faq" data-cardpad="1" style="display: block; background: #F3E9E0; border-radius: 6px; padding: 38px 40px; color: #2C1810;" style-hover="background: #EDE0D3; color: #2C1810;"><p style="font-family: 'DM Mono', ui-monospace, monospace; font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: #C1440E; margin: 0 0 14px;">FAQ · EUDR</p><p style="font-family: 'DM Serif Display', Georgia, serif; font-weight: 400; font-size: 30px; line-height: 1.15; margin: 0 0 14px;">Frequently asked questions: EUDR and TRACES</p><p style="font-size: 16px; line-height: 1.6; color: rgba(44,24,16,0.75); margin: 0 0 22px;">What is a DDS? What is an EORI number? Why does standard risk matter?</p><span style="font-size: 16px; font-weight: 500; color: #C1440E;">Read the FAQ →</span></a><a href="/readiness-check" data-cardpad="1" style="display: block; background: #2BBFB0; border-radius: 6px; padding: 38px 40px; color: #2C1810;" style-hover="background: #25AC9E; color: #2C1810;"><p style="font-family: 'DM Mono', ui-monospace, monospace; font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: #2C1810; margin: 0 0 14px;">EUDR Readiness Check</p><p style="font-family: 'DM Serif Display', Georgia, serif; font-weight: 400; font-size: 30px; line-height: 1.15; margin: 0 0 14px;">Where does your company stand?</p><p style="font-size: 16px; line-height: 1.6; color: rgba(44,24,16,0.8); margin: 0 0 22px;">Answer a few questions to find out whether you need to register in TRACES, what your role is and what you still need before a DDS can be filed.</p><span style="font-size: 16px; font-weight: 700;">Take the Readiness Check →</span></a></div>
+  </div>
+  <footer style="background: #2C1810; color: rgba(250,245,240,0.7);">
+    <div data-pad="1" data-footer-grid="1" style="max-width: 1240px; margin: 0 auto; padding: 76px 48px 34px; display: grid; grid-template-columns: 1.3fr 0.6fr 0.6fr 0.7fr; gap: 56px;">
+      <div>
+        <img src="/assets/hereda-lockup-dark.png" alt="Hereda" style="height: 44px; width: auto; display: block; margin-bottom: 22px;">
+        <p style="font-size: 15px; line-height: 1.6; max-width: 30em; margin: 0;">Hereda is a compliance partner building verified digital identity infrastructure for smallholder cacao and coffee farmers.</p>
+      </div>
+      <div>
+        <p style="font-family: 'DM Mono', ui-monospace, monospace; font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: rgba(250,245,240,0.45); margin: 0 0 18px;">Company</p>
+        <div style="display: flex; flex-direction: column; gap: 11px; font-size: 15px;">
+          <a href="/#what-we-do" style="color: rgba(250,245,240,0.78);" style-hover="color: #E8834A;">What We Do</a>
+          <a href="/#how-it-works" style="color: rgba(250,245,240,0.78);" style-hover="color: #E8834A;">How It Works</a>
+          <a href="/#why-hereda" style="color: rgba(250,245,240,0.78);" style-hover="color: #E8834A;">Why Hereda</a>
+          <a href="/blog" style="color: rgba(250,245,240,0.78);" style-hover="color: #E8834A;">Blog</a>
+        </div>
+      </div>
+      <div>
+        <p style="font-family: 'DM Mono', ui-monospace, monospace; font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: rgba(250,245,240,0.45); margin: 0 0 18px;">Legal</p>
+        <div style="display: flex; flex-direction: column; gap: 11px; font-size: 15px;">
+          <a href="/privacy#farmers" style="color: rgba(250,245,240,0.78);" style-hover="color: #E8834A;">Privacy Policy - Farmers</a>
+          <a href="/privacy#exporters" style="color: rgba(250,245,240,0.78);" style-hover="color: #E8834A;">Privacy Policy - Exporters</a>
+        </div>
+      </div>
+      <div>
+        <p style="font-family: 'DM Mono', ui-monospace, monospace; font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: rgba(250,245,240,0.45); margin: 0 0 18px;">Contact</p>
+        <div style="display: flex; flex-direction: column; gap: 11px; font-size: 15px;">
+          <a href="mailto:info@hereda.co" style="color: rgba(250,245,240,0.78);" style-hover="color: #E8834A;">info@hereda.co</a>
+          <span style="line-height: 1.5;">124 City Road<br>London, EC1V 2NX</span>
+        </div>
+      </div>
+    </div>
+    <div data-pad="1" style="max-width: 1240px; margin: 0 auto; padding: 0 48px 40px;">
+      <div style="border-top: 1px solid rgba(250,245,240,0.14); padding-top: 26px; display: flex; flex-wrap: wrap; gap: 8px 28px; font-size: 13px; line-height: 1.6; color: rgba(250,245,240,0.45);">
+        <span>© 2026 Hereda Limited. All rights reserved.</span>
+        <span>Hereda Limited, registered in England and Wales, company number 17363929.</span>
+        <span>Registered office: 124 City Road, London, EC1V 2NX, United Kingdom.</span>
+      </div>
+    </div>
+  </footer>
+  </sc-if>
+
+  <sc-if value="{{ isEs }}" hint-placeholder-val="{{ false }}">
+  <header style="position: sticky; top: 0; z-index: 50; background: rgba(250,245,240,0.94); backdrop-filter: blur(10px); border-bottom: 1px solid rgba(44,24,16,0.09);">
+    <div data-pad="1" style="max-width: 1240px; margin: 0 auto; padding: 20px 48px; display: flex; align-items: center; justify-content: space-between; gap: 24px;">
+      <a href="/" style="display: flex; align-items: center;"><img data-logo="1" src="/assets/hereda-lockup-light.png" alt="Hereda" style="height: 38px; width: auto; display: block;"></a>
+      <div style="display: flex; align-items: center; gap: 14px;">
+        <a data-backlink="1" href="/" style="color: #2C1810; font-size: 15px; font-weight: 500; white-space: nowrap;" style-hover="color: #C1440E;">← Volver al inicio</a>
+        <button onClick="{{ toggleLang }}" aria-label="Ver en inglés" style="font-family: 'DM Mono', ui-monospace, monospace; font-size: 12px; letter-spacing: 0.08em; padding: 10px 12px; border: 1px solid rgba(44,24,16,0.2); border-radius: 4px; background: transparent; color: #2C1810; cursor: pointer;" style-hover="border-color: #2C1810; background: rgba(44,24,16,0.04);">EN</button>
+      </div>
+    </div>
+  </header>
+  <div data-pad="1" style="max-width: 1240px; margin: 0 auto; padding: 88px 48px 40px;">
+<p style="font-family: 'DM Mono', ui-monospace, monospace; font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: #C1440E; margin: 0 0 18px;">Blog de Hereda</p>
+    <h1 data-hero-h="1" style="font-family: 'DM Serif Display', Georgia, serif; font-weight: 400; font-size: 60px; line-height: 1.04; letter-spacing: -0.02em; margin: 0 0 22px; max-width: 14em;">Guías para el cumplimiento del EUDR</h1>
+    <p style="font-size: 19px; line-height: 1.6; color: rgba(44,24,16,0.72); max-width: 36em; margin: 0;">Guías prácticas, paso a paso, para exportadores y sus equipos, escritas por el equipo de Hereda.</p>
+  </div>
+  <div data-pad="1" style="max-width: 1240px; margin: 0 auto; padding: 24px 48px 120px;">
+    <a href="/blog/traces-eudr" data-stack="1" style="display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 0; background: #2C1810; color: #FAF5F0; border-radius: 6px; overflow: hidden;" style-hover="box-shadow: 0 24px 60px -30px rgba(44,24,16,0.7);"><div data-cardpad="1" style="padding: 48px 46px; min-width: 0;"><div style="display: flex; gap: 10px; align-items: center; margin: 0 0 22px;"><span style="font-family: 'DM Mono', ui-monospace, monospace; font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; background: #E8834A; color: #FFFFFF; padding: 5px 9px; border-radius: 3px;">Nuevo</span><span style="font-family: 'DM Mono', ui-monospace, monospace; font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: #2BBFB0;">Guía · EUDR</span></div><h2 style="font-family: 'DM Serif Display', Georgia, serif; font-weight: 400; font-size: 40px; line-height: 1.1; margin: 0 0 18px; color: #FAF5F0;">Guía para exportadores: registro en TRACES (EUDR)</h2><p style="font-size: 17px; line-height: 1.65; color: rgba(250,245,240,0.8); margin: 0 0 26px;">La mayoría de los exportadores no necesitan cuenta en TRACES. Quién debe registrarse, cómo hacerlo paso a paso y quién puede ver ahora los datos de sus productores.</p><p style="font-size: 14px; color: rgba(250,245,240,0.55); margin: 0 0 26px;">30 de noviembre de 2026 · Paola Daza, CEO · 7 min de lectura</p><span style="display: inline-block; background: #C1440E; color: #FAF5F0; font-size: 16px; font-weight: 500; padding: 14px 22px; border-radius: 4px;">Leer la guía →</span></div><div data-cardpad="1" style="min-width: 0; background: #4A2419; padding: 44px 40px; display: flex; flex-direction: column; justify-content: center; gap: 12px;"><div style="display: flex; align-items: center; justify-content: space-between; gap: 14px; background: rgba(250,245,240,0.07); border-radius: 4px; padding: 16px 18px; border-left: 3px solid #2BBFB0;"><span style="font-size: 15px; color: #FAF5F0;">Exportador hacia la UE</span><span style="font-family: 'DM Mono', ui-monospace, monospace; font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; background: rgba(43,191,176,0.2); color: #6FE0D4; padding: 5px 10px; border-radius: 3px; white-space: nowrap;">No necesita cuenta</span></div><div style="display: flex; align-items: center; justify-content: space-between; gap: 14px; background: rgba(250,245,240,0.07); border-radius: 4px; padding: 16px 18px; border-left: 3px solid #C1440E;"><span style="font-size: 15px; color: #FAF5F0;">Importador</span><span style="font-family: 'DM Mono', ui-monospace, monospace; font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; background: #C1440E; color: #FAF5F0; padding: 5px 10px; border-radius: 3px; white-space: nowrap;">Necesita cuenta</span></div><div style="display: flex; align-items: center; justify-content: space-between; gap: 14px; background: rgba(250,245,240,0.07); border-radius: 4px; padding: 16px 18px; border-left: 3px solid #2BBFB0;"><span style="font-size: 15px; color: #FAF5F0;">Ventas a países fuera de la UE</span><span style="font-family: 'DM Mono', ui-monospace, monospace; font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; background: rgba(43,191,176,0.2); color: #6FE0D4; padding: 5px 10px; border-radius: 3px; white-space: nowrap;">No necesita cuenta</span></div></div></a>
+    <div data-grid2="1" style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 16px 0 0;"><a href="/blog/eudr-faq" data-cardpad="1" style="display: block; background: #F3E9E0; border-radius: 6px; padding: 38px 40px; color: #2C1810;" style-hover="background: #EDE0D3; color: #2C1810;"><p style="font-family: 'DM Mono', ui-monospace, monospace; font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: #C1440E; margin: 0 0 14px;">Preguntas frecuentes · EUDR</p><p style="font-family: 'DM Serif Display', Georgia, serif; font-weight: 400; font-size: 30px; line-height: 1.15; margin: 0 0 14px;">Preguntas frecuentes: EUDR y TRACES</p><p style="font-size: 16px; line-height: 1.6; color: rgba(44,24,16,0.75); margin: 0 0 22px;">¿Qué es una DDS? ¿Qué es el número EORI? ¿Por qué importa el riesgo estándar?</p><span style="font-size: 16px; font-weight: 500; color: #C1440E;">Leer las preguntas frecuentes →</span></a><a href="/readiness-check" data-cardpad="1" style="display: block; background: #2BBFB0; border-radius: 6px; padding: 38px 40px; color: #2C1810;" style-hover="background: #25AC9E; color: #2C1810;"><p style="font-family: 'DM Mono', ui-monospace, monospace; font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: #2C1810; margin: 0 0 14px;">Diagnóstico de preparación EUDR</p><p style="font-family: 'DM Serif Display', Georgia, serif; font-weight: 400; font-size: 30px; line-height: 1.15; margin: 0 0 14px;">¿En qué punto está su empresa?</p><p style="font-size: 16px; line-height: 1.6; color: rgba(44,24,16,0.8); margin: 0 0 22px;">Responda unas preguntas y sepa si necesita registrarse en TRACES, cuál es su rol y qué le falta antes de que se pueda presentar una DDS.</p><span style="font-size: 16px; font-weight: 700;">Hacer el diagnóstico →</span></a></div>
+  </div>
+  <footer style="background: #2C1810; color: rgba(250,245,240,0.7);">
+    <div data-pad="1" data-footer-grid="1" style="max-width: 1240px; margin: 0 auto; padding: 76px 48px 34px; display: grid; grid-template-columns: 1.3fr 0.6fr 0.6fr 0.7fr; gap: 56px;">
+      <div>
+        <img src="/assets/hereda-lockup-dark.png" alt="Hereda" style="height: 44px; width: auto; display: block; margin-bottom: 22px;">
+        <p style="font-size: 15px; line-height: 1.6; max-width: 30em; margin: 0;">Hereda es un socio de cumplimiento que construye infraestructura de identidad digital verificada para pequeños productores de cacao y café.</p>
+      </div>
+      <div>
+        <p style="font-family: 'DM Mono', ui-monospace, monospace; font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: rgba(250,245,240,0.45); margin: 0 0 18px;">Compañía</p>
+        <div style="display: flex; flex-direction: column; gap: 11px; font-size: 15px;">
+          <a href="/#what-we-do" style="color: rgba(250,245,240,0.78);" style-hover="color: #E8834A;">Qué Hacemos</a>
+          <a href="/#how-it-works" style="color: rgba(250,245,240,0.78);" style-hover="color: #E8834A;">Cómo Funciona</a>
+          <a href="/#why-hereda" style="color: rgba(250,245,240,0.78);" style-hover="color: #E8834A;">Por Qué Hereda</a>
+          <a href="/blog" style="color: rgba(250,245,240,0.78);" style-hover="color: #E8834A;">Blog</a>
+        </div>
+      </div>
+      <div>
+        <p style="font-family: 'DM Mono', ui-monospace, monospace; font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: rgba(250,245,240,0.45); margin: 0 0 18px;">Legal</p>
+        <div style="display: flex; flex-direction: column; gap: 11px; font-size: 15px;">
+          <a href="/privacy#farmers-es" style="color: rgba(250,245,240,0.78);" style-hover="color: #E8834A;">Política de Privacidad - Productores</a>
+          <a href="/privacy#exporters-es" style="color: rgba(250,245,240,0.78);" style-hover="color: #E8834A;">Política de Privacidad - Exportadores</a>
+        </div>
+      </div>
+      <div>
+        <p style="font-family: 'DM Mono', ui-monospace, monospace; font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: rgba(250,245,240,0.45); margin: 0 0 18px;">Contacto</p>
+        <div style="display: flex; flex-direction: column; gap: 11px; font-size: 15px;">
+          <a href="mailto:info@hereda.co" style="color: rgba(250,245,240,0.78);" style-hover="color: #E8834A;">info@hereda.co</a>
+          <span style="line-height: 1.5;">124 City Road<br>London, EC1V 2NX</span>
+        </div>
+      </div>
+    </div>
+    <div data-pad="1" style="max-width: 1240px; margin: 0 auto; padding: 0 48px 40px;">
+      <div style="border-top: 1px solid rgba(250,245,240,0.14); padding-top: 26px; display: flex; flex-wrap: wrap; gap: 8px 28px; font-size: 13px; line-height: 1.6; color: rgba(250,245,240,0.45);">
+        <span>© 2026 Hereda Limited. Todos los derechos reservados.</span>
+        <span>Hereda Limited, registrada en Inglaterra y Gales, número de compañía 17363929.</span>
+        <span>Domicilio social: 124 City Road, Londres, EC1V 2NX, Reino Unido.</span>
+      </div>
+    </div>
+  </footer>
+  </sc-if>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{}">
+class Component extends DCLogic {
+  state = { lang: "en" };
+  componentDidMount() {
+    let lang = null;
+    try { lang = localStorage.getItem("hereda-lang"); } catch (e) {}
+    const q = new URLSearchParams(location.search).get("lang");
+    if (q === "es" || q === "en") lang = q;
+    if (lang !== "es" && lang !== "en") {
+      const tags = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || ""];
+      lang = tags.some(t => String(t).toLowerCase().indexOf("es") === 0) ? "es" : "en";
+    }
+    this.setLang(lang);
+  }
+  setLang(lang) {
+    this.setState({ lang });
+    document.documentElement.lang = lang;
+    try { localStorage.setItem("hereda-lang", lang); } catch (e) {}
+  }
+  renderVals() {
+    const lang = this.state.lang;
+    return {
+      isEn: lang !== "es",
+      isEs: lang === "es",
+      toggleLang: () => this.setLang(lang === "es" ? "en" : "es")
+    };
+  }
+}
+</script>
+</body>
+</html>

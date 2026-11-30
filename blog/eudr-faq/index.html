@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Frequently asked questions: EUDR and TRACES | Hereda</title>
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<script src="/support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&amp;family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,700&amp;family=DM+Mono:wght@400&amp;display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #FAF5F0; -webkit-font-smoothing: antialiased; }
+  a { color: #C1440E; text-decoration: none; }
+  a:hover { color: #E8834A; }
+  html { scroll-behavior: smooth; }
+  @media (max-width: 900px) {
+    [data-pad] { padding-left: 24px !important; padding-right: 24px !important; }
+    [data-stack] { grid-template-columns: 1fr !important; gap: 40px !important; }
+    [data-footer-grid] { grid-template-columns: 1fr 1fr !important; gap: 36px !important; }
+    [data-h1] { font-size: 40px !important; }
+    [data-aside] { position: static !important; top: auto !important; }
+  }
+  @media (max-height: 620px) {
+    [data-aside] { position: static !important; }
+  }
+
+  [data-faq] summary::-webkit-details-marker { display: none; }
+  [data-faq][open] [data-faq-icon] { transform: rotate(45deg); background: #2BBFB0; }
+  [data-faq-icon] { transition: transform .2s ease, background .2s ease; }
+  [data-mobilecta] { display: none !important; }
+  [data-toc] a { display: block; }
+  @media (max-width: 900px) {
+    [data-toc] { display: none !important; }
+    [data-mobilecta] { display: flex !important; }
+    [data-grid2] { grid-template-columns: 1fr !important; }
+    [data-rolerow] { grid-template-columns: 1fr !important; gap: 10px !important; }
+    [data-keybox] { padding: 30px 24px !important; }
+    [data-keyh] { font-size: 32px !important; }
+    [data-hero-h] { font-size: 38px !important; }
+    [data-src] { grid-template-columns: 1fr !important; gap: 2px !important; }
+    [data-disc] { flex-direction: column !important; gap: 10px !important; }
+    [data-grid2] > *, [data-rolerow] > * { min-width: 0; }
+  }
+  @media (max-width: 480px) {
+    [data-backlink] { font-size: 13px !important; }
+    [data-logo] { height: 30px !important; }
+    [data-keybox] { padding: 26px 20px !important; }
+    [data-cardpad] { padding: 30px 22px !important; }
+  }
+</style>
+</helmet>
+<div style="font-family: 'DM Sans', system-ui, sans-serif; color: #2C1810; background: #FAF5F0;">
+
+  <sc-if value="{{ isEn }}" hint-placeholder-val="{{ true }}">
+  <header style="position: sticky; top: 0; z-index: 50; background: rgba(250,245,240,0.94); backdrop-filter: blur(10px); border-bottom: 1px solid rgba(44,24,16,0.09);">
+    <div data-pad="1" style="max-width: 1240px; margin: 0 auto; padding: 20px 48px; display: flex; align-items: center; justify-content: space-between; gap: 24px;">
+      <a href="/" style="display: flex; align-items: center;"><img data-logo="1" src="/assets/hereda-lockup-light.png" alt="Hereda" style="height: 38px; width: auto; display: block;"></a>
+      <div style="display: flex; align-items: center; gap: 14px;">
+        <a data-backlink="1" href="/blog" style="color: #2C1810; font-size: 15px; font-weight: 500; white-space: nowrap;" style-hover="color: #C1440E;">← All articles</a>
+        <button onClick="{{ toggleLang }}" aria-label="View in Spanish" style="font-family: 'DM Mono', ui-monospace, monospace; font-size: 12px; letter-spacing: 0.08em; padding: 10px 12px; border: 1px solid rgba(44,24,16,0.2); border-radius: 4px; background: transparent; color: #2C1810; cursor: pointer;" style-hover="border-color: #2C1810; background: rgba(44,24,16,0.04);">ES</button>
+      </div>
+    </div>
+  </header>
+  <div data-pad="1" style="max-width: 980px; margin: 0 auto; padding: 72px 48px 110px;">
+    <a href="/blog" style="font-family: 'DM Mono', ui-monospace, monospace; font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: #C1440E;">FAQ · EUDR</a>
+    <h1 data-hero-h="1" style="font-family: 'DM Serif Display', Georgia, serif; font-weight: 400; font-size: 56px; line-height: 1.05; letter-spacing: -0.02em; margin: 18px 0 20px;">Frequently asked questions: EUDR and TRACES</h1>
+    <p style="font-size: 15px; color: rgba(44,24,16,0.6); margin: 0 0 22px;">30 November 2026 · Paola Daza, CEO</p>
+    <p style="font-size: 19px; line-height: 1.6; color: rgba(44,24,16,0.8); margin: 0 0 44px; max-width: 36em;">Short answers to the questions exporters ask most. To register step by step, read our <a href="/blog/traces-eudr" style="color: #C1440E; border-bottom: 1px solid rgba(193,68,14,0.3);" style-hover="color: #E8834A;">guide to registering in TRACES</a>.</p>
+    <div style="border-top: 2px solid #2C1810;">
+<details data-faq="1" style="border-bottom: 1px solid rgba(44,24,16,0.14);" open><summary style="list-style: none; cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 20px; padding: 26px 0;"><span style="font-family: 'DM Serif Display', Georgia, serif; font-weight: 400; font-size: 26px; line-height: 1.25; color: #2C1810;">What is the EUDR?</span><span data-faq-icon="1" style="flex: none; width: 34px; height: 34px; border-radius: 50%; border: 1.5px solid #2BBFB0; color: #2C1810; font-size: 20px; display: flex; align-items: center; justify-content: center;">+</span></summary><div style="padding: 0 0 30px; max-width: 44em;"><p style="font-size: 17px; line-height: 1.7; color: rgba(44,24,16,0.82); margin: 0 0 0px;">It is Regulation (EU) 2023/1115 on deforestation-free products, amended by Regulation (EU) 2025/2650. It requires coffee, cocoa, soy, oil palm, wood, cattle and rubber, and products made from them, placed on the EU market or exported from it to come from land not deforested after 31 December 2020, to be produced legally, and to be covered by a due diligence statement.</p>
+</div></details>
+<details data-faq="1" style="border-bottom: 1px solid rgba(44,24,16,0.14);"><summary style="list-style: none; cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 20px; padding: 26px 0;"><span style="font-family: 'DM Serif Display', Georgia, serif; font-weight: 400; font-size: 26px; line-height: 1.25; color: #2C1810;">What is TRACES, and what is the EUDR Information System?</span><span data-faq-icon="1" style="flex: none; width: 34px; height: 34px; border-radius: 50%; border: 1.5px solid #2BBFB0; color: #2C1810; font-size: 20px; display: flex; align-items: center; justify-content: center;">+</span></summary><div style="padding: 0 0 30px; max-width: 44em;"><p style="font-size: 17px; line-height: 1.7; color: rgba(44,24,16,0.82); margin: 0 0 0px;">They are the same platform. The EUDR Information System is the legal name: the system the regulation sets up for submitting statements. TRACES is the European Commission software it runs on (<a href="https://webgate.ec.europa.eu/IMSOC/tracesnt-help/Content/en/documents-certificates/eudr/create-an-account-in-eudr-platform.html" target="_blank" rel="noopener" style="color: #C1440E; border-bottom: 1px solid rgba(193,68,14,0.3);" style-hover="color: #E8834A;">official guide</a>). TRACES is also used for other procedures, such as health certificates, so for the EUDR always use its own address: <a href="https://eudr.webcloud.ec.europa.eu/tracesnt/login" target="_blank" rel="noopener" style="color: #C1440E; border-bottom: 1px solid rgba(193,68,14,0.3);" style-hover="color: #E8834A;">eudr.webcloud.ec.europa.eu</a>. If you already have a TRACES account for something else, you need to request the EUDR operator role separately.</p>
+</div></details>
+<details data-faq="1" style="border-bottom: 1px solid rgba(44,24,16,0.14);"><summary style="list-style: none; cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 20px; padding: 26px 0;"><span style="font-family: 'DM Serif Display', Georgia, serif; font-weight: 400; font-size: 26px; line-height: 1.25; color: #2C1810;">What types of operators are there?</span><span data-faq-icon="1" style="flex: none; width: 34px; height: 34px; border-radius: 50%; border: 1.5px solid #2BBFB0; color: #2C1810; font-size: 20px; display: flex; align-items: center; justify-content: center;">+</span></summary><div style="padding: 0 0 30px; max-width: 44em;"><p style="font-size: 17px; line-height: 1.7; color: rgba(44,24,16,0.82); margin: 0 0 18px;">Since Regulation (EU) 2025/2650 there are four roles, plus the authorised representative (<a href="https://green-forum.ec.europa.eu/nature-and-biodiversity/deforestation-regulation-implementation/roles-and-responsibilities_en" target="_blank" rel="noopener" style="color: #C1440E; border-bottom: 1px solid rgba(193,68,14,0.3);" style-hover="color: #E8834A;">European Commission</a>):</p>
+<div style="display: flex; flex-direction: column; gap: 10px;"><div data-rolerow="1" style="display: grid; grid-template-columns: 0.8fr 1.1fr 1.1fr; gap: 22px; background: #FFFFFF; border: 1px solid rgba(44,24,16,0.1); border-left: 3px solid #C1440E; border-radius: 4px; padding: 18px 20px;"><p style="font-family: 'DM Serif Display', Georgia, serif; font-weight: 400; font-size: 19px; line-height: 1.25; margin: 0;">Operator</p><div><p style="font-family: 'DM Mono', ui-monospace, monospace; font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase; color: rgba(44,24,16,0.5); margin: 0 0 4px;">Who it is</p><p style="font-size: 15px; line-height: 1.55; color: rgba(44,24,16,0.82); margin: 0;">Whoever places the product on the EU market for the first time (usually the importer) or exports it from the EU</p></div><div><p style="font-family: 'DM Mono', ui-monospace, monospace; font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase; color: rgba(44,24,16,0.5); margin: 0 0 4px;">What it does in the system</p><p style="font-size: 15px; line-height: 1.55; color: #2C1810; margin: 0;">Carries out due diligence and submits a DDS before each shipment is cleared</p></div></div><div data-rolerow="1" style="display: grid; grid-template-columns: 0.8fr 1.1fr 1.1fr; gap: 22px; background: #FFFFFF; border: 1px solid rgba(44,24,16,0.1); border-left: 3px solid #2BBFB0; border-radius: 4px; padding: 18px 20px;"><p style="font-family: 'DM Serif Display', Georgia, serif; font-weight: 400; font-size: 19px; line-height: 1.25; margin: 0;">Micro or small primary operator</p><div><p style="font-family: 'DM Mono', ui-monospace, monospace; font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase; color: rgba(44,24,16,0.5); margin: 0 0 4px;">Who it is</p><p style="font-size: 15px; line-height: 1.55; color: rgba(44,24,16,0.82); margin: 0;">A micro or small producer in a low-risk country selling what it produces itself</p></div><div><p style="font-family: 'DM Mono', ui-monospace, monospace; font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase; color: rgba(44,24,16,0.5); margin: 0 0 4px;">What it does in the system</p><p style="font-size: 15px; line-height: 1.55; color: #2C1810; margin: 0;">Submits a single simplified declaration. Does not apply to Colombia</p></div></div><div data-rolerow="1" style="display: grid; grid-template-columns: 0.8fr 1.1fr 1.1fr; gap: 22px; background: #FFFFFF; border: 1px solid rgba(44,24,16,0.1); border-left: 3px solid #2BBFB0; border-radius: 4px; padding: 18px 20px;"><p style="font-family: 'DM Serif Display', Georgia, serif; font-weight: 400; font-size: 19px; line-height: 1.25; margin: 0;">Downstream operator</p><div><p style="font-family: 'DM Mono', ui-monospace, monospace; font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase; color: rgba(44,24,16,0.5); margin: 0 0 4px;">Who it is</p><p style="font-size: 15px; line-height: 1.55; color: rgba(44,24,16,0.82); margin: 0;">A company that processes or exports products already covered by a DDS, for example a roaster buying coffee that has already been imported</p></div><div><p style="font-family: 'DM Mono', ui-monospace, monospace; font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase; color: rgba(44,24,16,0.5); margin: 0 0 4px;">What it does in the system</p><p style="font-size: 15px; line-height: 1.55; color: #2C1810; margin: 0;">Collects and keeps its supplier's reference numbers; if it is not an SME, it also registers</p></div></div><div data-rolerow="1" style="display: grid; grid-template-columns: 0.8fr 1.1fr 1.1fr; gap: 22px; background: #FFFFFF; border: 1px solid rgba(44,24,16,0.1); border-left: 3px solid #2BBFB0; border-radius: 4px; padding: 18px 20px;"><p style="font-family: 'DM Serif Display', Georgia, serif; font-weight: 400; font-size: 19px; line-height: 1.25; margin: 0;">Trader</p><div><p style="font-family: 'DM Mono', ui-monospace, monospace; font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase; color: rgba(44,24,16,0.5); margin: 0 0 4px;">Who it is</p><p style="font-size: 15px; line-height: 1.55; color: rgba(44,24,16,0.82); margin: 0;">A company that sells products already on the EU market, without processing them</p></div><div><p style="font-family: 'DM Mono', ui-monospace, monospace; font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase; color: rgba(44,24,16,0.5); margin: 0 0 4px;">What it does in the system</p><p style="font-size: 15px; line-height: 1.55; color: #2C1810; margin: 0;">Same as a downstream operator: collects and keeps the information</p></div></div><div data-rolerow="1" style="display: grid; grid-template-columns: 0.8fr 1.1fr 1.1fr; gap: 22px; background: #FFFFFF; border: 1px solid rgba(44,24,16,0.1); border-left: 3px solid #E8834A; border-radius: 4px; padding: 18px 20px;"><p style="font-family: 'DM Serif Display', Georgia, serif; font-weight: 400; font-size: 19px; line-height: 1.25; margin: 0;">Authorised representative</p><div><p style="font-family: 'DM Mono', ui-monospace, monospace; font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase; color: rgba(44,24,16,0.5); margin: 0 0 4px;">Who it is</p><p style="font-size: 15px; line-height: 1.55; color: rgba(44,24,16,0.82); margin: 0;">A person or company established in the EU that an operator appoints to submit its statements</p></div><div><p style="font-family: 'DM Mono', ui-monospace, monospace; font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase; color: rgba(44,24,16,0.5); margin: 0 0 4px;">What it does in the system</p><p style="font-size: 15px; line-height: 1.55; color: #2C1810; margin: 0;">Submits the DDS on the operator's behalf; the operator remains responsible</p></div></div></div></div></details>
+<details data-faq="1" style="border-bottom: 1px solid rgba(44,24,16,0.14);"><summary style="list-style: none; cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 20px; padding: 26px 0;"><span style="font-family: 'DM Serif Display', Georgia, serif; font-weight: 400; font-size: 26px; line-height: 1.25; color: #2C1810;">What is a DDS?</span><span data-faq-icon="1" style="flex: none; width: 34px; height: 34px; border-radius: 50%; border: 1.5px solid #2BBFB0; color: #2C1810; font-size: 20px; display: flex; align-items: center; justify-content: center;">+</span></summary><div style="padding: 0 0 30px; max-width: 44em;"><p style="font-size: 17px; line-height: 1.7; color: rgba(44,24,16,0.82); margin: 0 0 0px;">It is the due diligence statement. With it, the operator confirms that it has checked its supply chain and that the risk of deforestation or illegality is zero or negligible. It includes the product details and the geolocation of the plots. Once submitted, the system generates a reference number and a verification number, which are passed to the buyer and included in the customs declaration.</p>
+</div></details>
+<details data-faq="1" style="border-bottom: 1px solid rgba(44,24,16,0.14);"><summary style="list-style: none; cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 20px; padding: 26px 0;"><span style="font-family: 'DM Serif Display', Georgia, serif; font-weight: 400; font-size: 26px; line-height: 1.25; color: #2C1810;">What is an EORI number?</span><span data-faq-icon="1" style="flex: none; width: 34px; height: 34px; border-radius: 50%; border: 1.5px solid #2BBFB0; color: #2C1810; font-size: 20px; display: flex; align-items: center; justify-content: center;">+</span></summary><div style="padding: 0 0 30px; max-width: 44em;"><p style="font-size: 17px; line-height: 1.7; color: rgba(44,24,16,0.82); margin: 0 0 0px;">It is the EU Economic Operators Registration and Identification number. Any company carrying out customs procedures in the EU needs one, and it is issued by the customs authority of a Member State. It is a customs identifier: having one does not mean setting up a company or branch in the EU.</p>
+</div></details>
+<details data-faq="1" style="border-bottom: 1px solid rgba(44,24,16,0.14);"><summary style="list-style: none; cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 20px; padding: 26px 0;"><span style="font-family: 'DM Serif Display', Georgia, serif; font-weight: 400; font-size: 26px; line-height: 1.25; color: #2C1810;">Why does it matter that Colombia is a standard-risk country?</span><span data-faq-icon="1" style="flex: none; width: 34px; height: 34px; border-radius: 50%; border: 1.5px solid #2BBFB0; color: #2C1810; font-size: 20px; display: flex; align-items: center; justify-content: center;">+</span></summary><div style="padding: 0 0 30px; max-width: 44em;"><p style="font-size: 17px; line-height: 1.7; color: rgba(44,24,16,0.82); margin: 0 0 0px;">An importer buying coffee from a standard-risk country must carry out full due diligence: gather the information, assess the risk and mitigate it. For low-risk countries, the assessment and mitigation are simplified (<a href="https://green-forum.ec.europa.eu/nature-and-biodiversity/deforestation-regulation-implementation/eudr-cooperation-and-partnerships/country-classification-list_en" target="_blank" rel="noopener" style="color: #C1440E; border-bottom: 1px solid rgba(193,68,14,0.3);" style-hover="color: #E8834A;">country classification list</a>). This is why importers ask Colombian exporters for more information and evidence for each plot.</p>
+</div></details>
+    </div>
+<div style="position: relative; overflow: hidden; background: #2BBFB0; color: #2C1810; border-radius: 6px; padding: 40px 40px 36px; margin: 56px 0 0;" data-keybox="1"><div aria-hidden="true" style="position: absolute; right: -40px; top: -40px; width: 180px; height: 180px; border-radius: 50%; border: 28px solid rgba(250,245,240,0.22);"></div><p style="font-family: 'DM Mono', ui-monospace, monospace; font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: #2C1810; margin: 0 0 12px; position: relative;">EUDR Readiness Check</p><p style="font-family: 'DM Serif Display', Georgia, serif; font-weight: 400; font-size: 36px; line-height: 1.1; margin: 0 0 14px; position: relative; max-width: 14em;">Where does your company stand?</p><p style="font-size: 17px; line-height: 1.65; margin: 0 0 24px; max-width: 34em; position: relative;">Answer a few questions to find out whether you need to register in TRACES, what your role is and what you still need before a DDS can be filed.</p><a href="/readiness-check" style="position: relative; display: inline-block; background: #2C1810; color: #FAF5F0; font-size: 16px; font-weight: 500; padding: 15px 24px; border-radius: 4px;" style-hover="background: #C1440E; color: #FAF5F0;">Take the Readiness Check →</a><p style="font-size: 13px; margin: 14px 0 0; color: rgba(44,24,16,0.75); position: relative;">Free · A few minutes · Your result appears straight away</p></div>
+<a href="/blog/traces-eudr" style="display: block; background: #2C1810; color: #FAF5F0; border-radius: 6px; padding: 30px 34px; margin: 16px 0 40px;" style-hover="background: #4A2419; color: #FAF5F0;"><p style="font-family: 'DM Mono', ui-monospace, monospace; font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: #2BBFB0; margin: 0 0 10px;">Step-by-step guide</p><p style="font-family: 'DM Serif Display', Georgia, serif; font-weight: 400; font-size: 28px; line-height: 1.2; margin: 0 0 14px; color: #FAF5F0;">Exporter guide: registering in TRACES (EUDR)</p><span style="font-size: 16px; font-weight: 500; color: #E8834A;">Read the guide →</span></a>
+<div style="border-top: 1px solid rgba(44,24,16,0.14); padding-top: 22px;"><p style="font-family: 'DM Mono', ui-monospace, monospace; font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: rgba(44,24,16,0.55); margin: 0 0 8px;">Legal notice</p>
+<p style="font-size: 14px; line-height: 1.65; color: rgba(44,24,16,0.65); margin: 0;">This page is an informational document prepared by Hereda Limited. It is not legal advice and does not replace consulting a lawyer. The regulation and the EUDR Information System change frequently: always confirm current requirements with the official sources, your importer or the competent authority of the Member State linked to your EORI.</p></div>
+  </div>
+  <footer style="background: #2C1810; color: rgba(250,245,240,0.7);">
+    <div data-pad="1" data-footer-grid="1" style="max-width: 1240px; margin: 0 auto; padding: 76px 48px 34px; display: grid; grid-template-columns: 1.3fr 0.6fr 0.6fr 0.7fr; gap: 56px;">
+      <div>
+        <img src="/assets/hereda-lockup-dark.png" alt="Hereda" style="height: 44px; width: auto; display: block; margin-bottom: 22px;">
+        <p style="font-size: 15px; line-height: 1.6; max-width: 30em; margin: 0;">Hereda is a compliance partner building verified digital identity infrastructure for smallholder cacao and coffee farmers.</p>
+      </div>
+      <div>
+        <p style="font-family: 'DM Mono', ui-monospace, monospace; font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: rgba(250,245,240,0.45); margin: 0 0 18px;">Company</p>
+        <div style="display: flex; flex-direction: column; gap: 11px; font-size: 15px;">
+          <a href="/#what-we-do" style="color: rgba(250,245,240,0.78);" style-hover="color: #E8834A;">What We Do</a>
+          <a href="/#how-it-works" style="color: rgba(250,245,240,0.78);" style-hover="color: #E8834A;">How It Works</a>
+          <a href="/#why-hereda" style="color: rgba(250,245,240,0.78);" style-hover="color: #E8834A;">Why Hereda</a>
+          <a href="/blog" style="color: rgba(250,245,240,0.78);" style-hover="color: #E8834A;">Blog</a>
+        </div>
+      </div>
+      <div>
+        <p style="font-family: 'DM Mono', ui-monospace, monospace; font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: rgba(250,245,240,0.45); margin: 0 0 18px;">Legal</p>
+        <div style="display: flex; flex-direction: column; gap: 11px; font-size: 15px;">
+          <a href="/privacy#farmers" style="color: rgba(250,245,240,0.78);" style-hover="color: #E8834A;">Privacy Policy - Farmers</a>
+          <a href="/privacy#exporters" style="color: rgba(250,245,240,0.78);" style-hover="color: #E8834A;">Privacy Policy - Exporters</a>
+        </div>
+      </div>
+      <div>
+        <p style="font-family: 'DM Mono', ui-monospace, monospace; font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: rgba(250,245,240,0.45); margin: 0 0 18px;">Contact</p>
+        <div style="display: flex; flex-direction: column; gap: 11px; font-size: 15px;">
+          <a href="mailto:info@hereda.co" style="color: rgba(250,245,240,0.78);" style-hover="color: #E8834A;">info@hereda.co</a>
+          <span style="line-height: 1.5;">124 City Road<br>London, EC1V 2NX</span>
+        </div>
+      </div>
+    </div>
+    <div data-pad="1" style="max-width: 1240px; margin: 0 auto; padding: 0 48px 40px;">
+      <div style="border-top: 1px solid rgba(250,245,240,0.14); padding-top: 26px; display: flex; flex-wrap: wrap; gap: 8px 28px; font-size: 13px; line-height: 1.6; color: rgba(250,245,240,0.45);">
+        <span>© 2026 Hereda Limited. All rights reserved.</span>
+        <span>Hereda Limited, registered in England and Wales, company number 17363929.</span>
+        <span>Registered office: 124 City Road, London, EC1V 2NX, United Kingdom.</span>
+      </div>
+    </div>
+  </footer>
+  </sc-if>
+
+  <sc-if value="{{ isEs }}" hint-placeholder-val="{{ false }}">
+  <header style="position: sticky; top: 0; z-index: 50; background: rgba(250,245,240,0.94); backdrop-filter: blur(10px); border-bottom: 1px solid rgba(44,24,16,0.09);">
+    <div data-pad="1" style="max-width: 1240px; margin: 0 auto; padding: 20px 48px; display: flex; align-items: center; justify-content: space-between; gap: 24px;">
+      <a href="/" style="display: flex; align-items: center;"><img data-logo="1" src="/assets/hereda-lockup-light.png" alt="Hereda" style="height: 38px; width: auto; display: block;"></a>
+      <div style="display: flex; align-items: center; gap: 14px;">
+        <a data-backlink="1" href="/blog" style="color: #2C1810; font-size: 15px; font-weight: 500; white-space: nowrap;" style-hover="color: #C1440E;">← Todos los artículos</a>
+        <button onClick="{{ toggleLang }}" aria-label="Ver en inglés" style="font-family: 'DM Mono', ui-monospace, monospace; font-size: 12px; letter-spacing: 0.08em; padding: 10px 12px; border: 1px solid rgba(44,24,16,0.2); border-radius: 4px; background: transparent; color: #2C1810; cursor: pointer;" style-hover="border-color: #2C1810; background: rgba(44,24,16,0.04);">EN</button>
+      </div>
+    </div>
+  </header>
+  <div data-pad="1" style="max-width: 980px; margin: 0 auto; padding: 72px 48px 110px;">
+    <a href="/blog" style="font-family: 'DM Mono', ui-monospace, monospace; font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: #C1440E;">Preguntas frecuentes · EUDR</a>
+    <h1 data-hero-h="1" style="font-family: 'DM Serif Display', Georgia, serif; font-weight: 400; font-size: 56px; line-height: 1.05; letter-spacing: -0.02em; margin: 18px 0 20px;">Preguntas frecuentes: EUDR y TRACES</h1>
+    <p style="font-size: 15px; color: rgba(44,24,16,0.6); margin: 0 0 22px;">30 de noviembre de 2026 · Paola Daza, CEO</p>
+    <p style="font-size: 19px; line-height: 1.6; color: rgba(44,24,16,0.8); margin: 0 0 44px; max-width: 36em;">Respuestas cortas a las preguntas que más hacen los exportadores. Para registrarse paso a paso, lea nuestra <a href="/blog/traces-eudr" style="color: #C1440E; border-bottom: 1px solid rgba(193,68,14,0.3);" style-hover="color: #E8834A;">guía de registro en TRACES</a>.</p>
+    <div style="border-top: 2px solid #2C1810;">
+<details data-faq="1" style="border-bottom: 1px solid rgba(44,24,16,0.14);" open><summary style="list-style: none; cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 20px; padding: 26px 0;"><span style="font-family: 'DM Serif Display', Georgia, serif; font-weight: 400; font-size: 26px; line-height: 1.25; color: #2C1810;">¿Qué es el EUDR?</span><span data-faq-icon="1" style="flex: none; width: 34px; height: 34px; border-radius: 50%; border: 1.5px solid #2BBFB0; color: #2C1810; font-size: 20px; display: flex; align-items: center; justify-content: center;">+</span></summary><div style="padding: 0 0 30px; max-width: 44em;"><p style="font-size: 17px; line-height: 1.7; color: rgba(44,24,16,0.82); margin: 0 0 0px;">Es el Reglamento (UE) 2023/1115 sobre productos libres de deforestación, modificado por el Reglamento (UE) 2025/2650. Exige que el café, el cacao, la soya, la palma de aceite, la madera, el ganado bovino y el caucho, y sus productos derivados, que se comercializan en la UE o se exportan desde ella no provengan de tierras deforestadas después del 31 de diciembre de 2020, se hayan producido legalmente y estén cubiertos por una declaración de diligencia debida.</p>
+</div></details>
+<details data-faq="1" style="border-bottom: 1px solid rgba(44,24,16,0.14);"><summary style="list-style: none; cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 20px; padding: 26px 0;"><span style="font-family: 'DM Serif Display', Georgia, serif; font-weight: 400; font-size: 26px; line-height: 1.25; color: #2C1810;">¿Qué es TRACES y qué es el Sistema de Información EUDR?</span><span data-faq-icon="1" style="flex: none; width: 34px; height: 34px; border-radius: 50%; border: 1.5px solid #2BBFB0; color: #2C1810; font-size: 20px; display: flex; align-items: center; justify-content: center;">+</span></summary><div style="padding: 0 0 30px; max-width: 44em;"><p style="font-size: 17px; line-height: 1.7; color: rgba(44,24,16,0.82); margin: 0 0 0px;">Son la misma plataforma. El Sistema de Información EUDR es el nombre legal: el sistema que crea el reglamento para presentar las declaraciones. TRACES es el programa de la Comisión Europea sobre el que funciona (<a href="https://webgate.ec.europa.eu/IMSOC/tracesnt-help/Content/en/documents-certificates/eudr/create-an-account-in-eudr-platform.html" target="_blank" rel="noopener" style="color: #C1440E; border-bottom: 1px solid rgba(193,68,14,0.3);" style-hover="color: #E8834A;">guía oficial</a>). TRACES también se usa para otros trámites, como certificados sanitarios, así que para el EUDR use siempre su dirección propia: <a href="https://eudr.webcloud.ec.europa.eu/tracesnt/login" target="_blank" rel="noopener" style="color: #C1440E; border-bottom: 1px solid rgba(193,68,14,0.3);" style-hover="color: #E8834A;">eudr.webcloud.ec.europa.eu</a>. Si ya tiene una cuenta de TRACES para otro trámite, debe pedir el rol de operador EUDR por separado.</p>
+</div></details>
+<details data-faq="1" style="border-bottom: 1px solid rgba(44,24,16,0.14);"><summary style="list-style: none; cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 20px; padding: 26px 0;"><span style="font-family: 'DM Serif Display', Georgia, serif; font-weight: 400; font-size: 26px; line-height: 1.25; color: #2C1810;">¿Qué tipos de operadores hay?</span><span data-faq-icon="1" style="flex: none; width: 34px; height: 34px; border-radius: 50%; border: 1.5px solid #2BBFB0; color: #2C1810; font-size: 20px; display: flex; align-items: center; justify-content: center;">+</span></summary><div style="padding: 0 0 30px; max-width: 44em;"><p style="font-size: 17px; line-height: 1.7; color: rgba(44,24,16,0.82); margin: 0 0 18px;">Desde el Reglamento (UE) 2025/2650 hay cuatro roles, más el representante autorizado (<a href="https://green-forum.ec.europa.eu/nature-and-biodiversity/deforestation-regulation-implementation/roles-and-responsibilities_en" target="_blank" rel="noopener" style="color: #C1440E; border-bottom: 1px solid rgba(193,68,14,0.3);" style-hover="color: #E8834A;">Comisión Europea</a>):</p>
+<div style="display: flex; flex-direction: column; gap: 10px;"><div data-rolerow="1" style="display: grid; grid-template-columns: 0.8fr 1.1fr 1.1fr; gap: 22px; background: #FFFFFF; border: 1px solid rgba(44,24,16,0.1); border-left: 3px solid #C1440E; border-radius: 4px; padding: 18px 20px;"><p style="font-family: 'DM Serif Display', Georgia, serif; font-weight: 400; font-size: 19px; line-height: 1.25; margin: 0;">Operador</p><div><p style="font-family: 'DM Mono', ui-monospace, monospace; font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase; color: rgba(44,24,16,0.5); margin: 0 0 4px;">Quién es</p><p style="font-size: 15px; line-height: 1.55; color: rgba(44,24,16,0.82); margin: 0;">Quien introduce el producto en el mercado de la UE por primera vez (normalmente el importador) o lo exporta desde la UE</p></div><div><p style="font-family: 'DM Mono', ui-monospace, monospace; font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase; color: rgba(44,24,16,0.5); margin: 0 0 4px;">Qué hace en el sistema</p><p style="font-size: 15px; line-height: 1.55; color: #2C1810; margin: 0;">Hace la diligencia debida y presenta una DDS antes de cada despacho</p></div></div><div data-rolerow="1" style="display: grid; grid-template-columns: 0.8fr 1.1fr 1.1fr; gap: 22px; background: #FFFFFF; border: 1px solid rgba(44,24,16,0.1); border-left: 3px solid #2BBFB0; border-radius: 4px; padding: 18px 20px;"><p style="font-family: 'DM Serif Display', Georgia, serif; font-weight: 400; font-size: 19px; line-height: 1.25; margin: 0;">Micro o pequeño operador primario</p><div><p style="font-family: 'DM Mono', ui-monospace, monospace; font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase; color: rgba(44,24,16,0.5); margin: 0 0 4px;">Quién es</p><p style="font-size: 15px; line-height: 1.55; color: rgba(44,24,16,0.82); margin: 0;">Productor micro o pequeño de un país de riesgo bajo que vende lo que él mismo produce</p></div><div><p style="font-family: 'DM Mono', ui-monospace, monospace; font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase; color: rgba(44,24,16,0.5); margin: 0 0 4px;">Qué hace en el sistema</p><p style="font-size: 15px; line-height: 1.55; color: #2C1810; margin: 0;">Presenta una única declaración simplificada. No aplica a Colombia</p></div></div><div data-rolerow="1" style="display: grid; grid-template-columns: 0.8fr 1.1fr 1.1fr; gap: 22px; background: #FFFFFF; border: 1px solid rgba(44,24,16,0.1); border-left: 3px solid #2BBFB0; border-radius: 4px; padding: 18px 20px;"><p style="font-family: 'DM Serif Display', Georgia, serif; font-weight: 400; font-size: 19px; line-height: 1.25; margin: 0;">Operador posterior («downstream»)</p><div><p style="font-family: 'DM Mono', ui-monospace, monospace; font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase; color: rgba(44,24,16,0.5); margin: 0 0 4px;">Quién es</p><p style="font-size: 15px; line-height: 1.55; color: rgba(44,24,16,0.82); margin: 0;">Empresa que transforma o exporta productos que ya tienen una DDS, por ejemplo un tostador que compra café ya importado</p></div><div><p style="font-family: 'DM Mono', ui-monospace, monospace; font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase; color: rgba(44,24,16,0.5); margin: 0 0 4px;">Qué hace en el sistema</p><p style="font-size: 15px; line-height: 1.55; color: #2C1810; margin: 0;">Recoge y guarda los números de referencia de su proveedor; si no es PYME, también se registra</p></div></div><div data-rolerow="1" style="display: grid; grid-template-columns: 0.8fr 1.1fr 1.1fr; gap: 22px; background: #FFFFFF; border: 1px solid rgba(44,24,16,0.1); border-left: 3px solid #2BBFB0; border-radius: 4px; padding: 18px 20px;"><p style="font-family: 'DM Serif Display', Georgia, serif; font-weight: 400; font-size: 19px; line-height: 1.25; margin: 0;">Comerciante («trader»)</p><div><p style="font-family: 'DM Mono', ui-monospace, monospace; font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase; color: rgba(44,24,16,0.5); margin: 0 0 4px;">Quién es</p><p style="font-size: 15px; line-height: 1.55; color: rgba(44,24,16,0.82); margin: 0;">Empresa que vende en la UE productos que ya están en el mercado, sin transformarlos</p></div><div><p style="font-family: 'DM Mono', ui-monospace, monospace; font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase; color: rgba(44,24,16,0.5); margin: 0 0 4px;">Qué hace en el sistema</p><p style="font-size: 15px; line-height: 1.55; color: #2C1810; margin: 0;">Igual que el operador posterior: recoge y guarda la información</p></div></div><div data-rolerow="1" style="display: grid; grid-template-columns: 0.8fr 1.1fr 1.1fr; gap: 22px; background: #FFFFFF; border: 1px solid rgba(44,24,16,0.1); border-left: 3px solid #E8834A; border-radius: 4px; padding: 18px 20px;"><p style="font-family: 'DM Serif Display', Georgia, serif; font-weight: 400; font-size: 19px; line-height: 1.25; margin: 0;">Representante autorizado</p><div><p style="font-family: 'DM Mono', ui-monospace, monospace; font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase; color: rgba(44,24,16,0.5); margin: 0 0 4px;">Quién es</p><p style="font-size: 15px; line-height: 1.55; color: rgba(44,24,16,0.82); margin: 0;">Persona o empresa establecida en la UE a la que un operador encarga presentar sus declaraciones</p></div><div><p style="font-family: 'DM Mono', ui-monospace, monospace; font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase; color: rgba(44,24,16,0.5); margin: 0 0 4px;">Qué hace en el sistema</p><p style="font-size: 15px; line-height: 1.55; color: #2C1810; margin: 0;">Presenta la DDS en nombre del operador, que sigue siendo responsable</p></div></div></div></div></details>
+<details data-faq="1" style="border-bottom: 1px solid rgba(44,24,16,0.14);"><summary style="list-style: none; cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 20px; padding: 26px 0;"><span style="font-family: 'DM Serif Display', Georgia, serif; font-weight: 400; font-size: 26px; line-height: 1.25; color: #2C1810;">¿Qué es una DDS?</span><span data-faq-icon="1" style="flex: none; width: 34px; height: 34px; border-radius: 50%; border: 1.5px solid #2BBFB0; color: #2C1810; font-size: 20px; display: flex; align-items: center; justify-content: center;">+</span></summary><div style="padding: 0 0 30px; max-width: 44em;"><p style="font-size: 17px; line-height: 1.7; color: rgba(44,24,16,0.82); margin: 0 0 0px;">Es la declaración de diligencia debida. Con ella, el operador confirma que revisó su cadena de suministro y que el riesgo de deforestación o ilegalidad es nulo o insignificante. Incluye los datos del producto y la geolocalización de las parcelas. Al presentarla, el sistema genera un número de referencia y un número de verificación, que se comunican al comprador y se incluyen en la declaración de aduana.</p>
+</div></details>
+<details data-faq="1" style="border-bottom: 1px solid rgba(44,24,16,0.14);"><summary style="list-style: none; cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 20px; padding: 26px 0;"><span style="font-family: 'DM Serif Display', Georgia, serif; font-weight: 400; font-size: 26px; line-height: 1.25; color: #2C1810;">¿Qué es el número EORI?</span><span data-faq-icon="1" style="flex: none; width: 34px; height: 34px; border-radius: 50%; border: 1.5px solid #2BBFB0; color: #2C1810; font-size: 20px; display: flex; align-items: center; justify-content: center;">+</span></summary><div style="padding: 0 0 30px; max-width: 44em;"><p style="font-size: 17px; line-height: 1.7; color: rgba(44,24,16,0.82); margin: 0 0 0px;">Es el número de registro e identificación de operadores económicos de la UE. Lo necesita toda empresa que haga trámites de aduana en la UE, y lo emite la aduana de un Estado miembro. Es un identificador aduanero: tenerlo no significa crear una empresa ni una sucursal en la UE.</p>
+</div></details>
+<details data-faq="1" style="border-bottom: 1px solid rgba(44,24,16,0.14);"><summary style="list-style: none; cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 20px; padding: 26px 0;"><span style="font-family: 'DM Serif Display', Georgia, serif; font-weight: 400; font-size: 26px; line-height: 1.25; color: #2C1810;">¿Por qué importa que Colombia sea un país de riesgo estándar?</span><span data-faq-icon="1" style="flex: none; width: 34px; height: 34px; border-radius: 50%; border: 1.5px solid #2BBFB0; color: #2C1810; font-size: 20px; display: flex; align-items: center; justify-content: center;">+</span></summary><div style="padding: 0 0 30px; max-width: 44em;"><p style="font-size: 17px; line-height: 1.7; color: rgba(44,24,16,0.82); margin: 0 0 0px;">El importador que compra café de un país de riesgo estándar debe hacer la diligencia debida completa: reunir la información, evaluar el riesgo y mitigarlo. Para países de riesgo bajo, la evaluación y la mitigación son simplificadas (<a href="https://green-forum.ec.europa.eu/nature-and-biodiversity/deforestation-regulation-implementation/eudr-cooperation-and-partnerships/country-classification-list_en" target="_blank" rel="noopener" style="color: #C1440E; border-bottom: 1px solid rgba(193,68,14,0.3);" style-hover="color: #E8834A;">lista de clasificación de países</a>). Por eso los importadores piden a los exportadores colombianos más información y evidencias por parcela.</p>
+</div></details>
+    </div>
+<div style="position: relative; overflow: hidden; background: #2BBFB0; color: #2C1810; border-radius: 6px; padding: 40px 40px 36px; margin: 56px 0 0;" data-keybox="1"><div aria-hidden="true" style="position: absolute; right: -40px; top: -40px; width: 180px; height: 180px; border-radius: 50%; border: 28px solid rgba(250,245,240,0.22);"></div><p style="font-family: 'DM Mono', ui-monospace, monospace; font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: #2C1810; margin: 0 0 12px; position: relative;">Diagnóstico de preparación EUDR</p><p style="font-family: 'DM Serif Display', Georgia, serif; font-weight: 400; font-size: 36px; line-height: 1.1; margin: 0 0 14px; position: relative; max-width: 14em;">¿En qué punto está su empresa?</p><p style="font-size: 17px; line-height: 1.65; margin: 0 0 24px; max-width: 34em; position: relative;">Responda unas preguntas y sepa si necesita registrarse en TRACES, cuál es su rol y qué le falta antes de que se pueda presentar una DDS.</p><a href="/readiness-check" style="position: relative; display: inline-block; background: #2C1810; color: #FAF5F0; font-size: 16px; font-weight: 500; padding: 15px 24px; border-radius: 4px;" style-hover="background: #C1440E; color: #FAF5F0;">Hacer el diagnóstico →</a><p style="font-size: 13px; margin: 14px 0 0; color: rgba(44,24,16,0.75); position: relative;">Gratis · Pocos minutos · Verá su resultado al instante</p></div>
+<a href="/blog/traces-eudr" style="display: block; background: #2C1810; color: #FAF5F0; border-radius: 6px; padding: 30px 34px; margin: 16px 0 40px;" style-hover="background: #4A2419; color: #FAF5F0;"><p style="font-family: 'DM Mono', ui-monospace, monospace; font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: #2BBFB0; margin: 0 0 10px;">Guía paso a paso</p><p style="font-family: 'DM Serif Display', Georgia, serif; font-weight: 400; font-size: 28px; line-height: 1.2; margin: 0 0 14px; color: #FAF5F0;">Guía para exportadores: registro en TRACES (EUDR)</p><span style="font-size: 16px; font-weight: 500; color: #E8834A;">Leer la guía →</span></a>
+<div style="border-top: 1px solid rgba(44,24,16,0.14); padding-top: 22px;"><p style="font-family: 'DM Mono', ui-monospace, monospace; font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: rgba(44,24,16,0.55); margin: 0 0 8px;">Aviso legal</p>
+<p style="font-size: 14px; line-height: 1.65; color: rgba(44,24,16,0.65); margin: 0;">Esta página es un documento informativo preparado por Hereda Limited. No es asesoría legal ni sustituye la consulta con un abogado. El reglamento y el Sistema de Información EUDR cambian con frecuencia: confirme siempre los requisitos vigentes en las fuentes oficiales, con su importador o con la autoridad competente del Estado miembro asociado a su EORI.</p></div>
+  </div>
+  <footer style="background: #2C1810; color: rgba(250,245,240,0.7);">
+    <div data-pad="1" data-footer-grid="1" style="max-width: 1240px; margin: 0 auto; padding: 76px 48px 34px; display: grid; grid-template-columns: 1.3fr 0.6fr 0.6fr 0.7fr; gap: 56px;">
+      <div>
+        <img src="/assets/hereda-lockup-dark.png" alt="Hereda" style="height: 44px; width: auto; display: block; margin-bottom: 22px;">
+        <p style="font-size: 15px; line-height: 1.6; max-width: 30em; margin: 0;">Hereda es un socio de cumplimiento que construye infraestructura de identidad digital verificada para pequeños productores de cacao y café.</p>
+      </div>
+      <div>
+        <p style="font-family: 'DM Mono', ui-monospace, monospace; font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: rgba(250,245,240,0.45); margin: 0 0 18px;">Compañía</p>
+        <div style="display: flex; flex-direction: column; gap: 11px; font-size: 15px;">
+          <a href="/#what-we-do" style="color: rgba(250,245,240,0.78);" style-hover="color: #E8834A;">Qué Hacemos</a>
+          <a href="/#how-it-works" style="color: rgba(250,245,240,0.78);" style-hover="color: #E8834A;">Cómo Funciona</a>
+          <a href="/#why-hereda" style="color: rgba(250,245,240,0.78);" style-hover="color: #E8834A;">Por Qué Hereda</a>
+          <a href="/blog" style="color: rgba(250,245,240,0.78);" style-hover="color: #E8834A;">Blog</a>
+        </div>
+      </div>
+      <div>
+        <p style="font-family: 'DM Mono', ui-monospace, monospace; font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: rgba(250,245,240,0.45); margin: 0 0 18px;">Legal</p>
+        <div style="display: flex; flex-direction: column; gap: 11px; font-size: 15px;">
+          <a href="/privacy#farmers-es" style="color: rgba(250,245,240,0.78);" style-hover="color: #E8834A;">Política de Privacidad - Productores</a>
+          <a href="/privacy#exporters-es" style="color: rgba(250,245,240,0.78);" style-hover="color: #E8834A;">Política de Privacidad - Exportadores</a>
+        </div>
+      </div>
+      <div>
+        <p style="font-family: 'DM Mono', ui-monospace, monospace; font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: rgba(250,245,240,0.45); margin: 0 0 18px;">Contacto</p>
+        <div style="display: flex; flex-direction: column; gap: 11px; font-size: 15px;">
+          <a href="mailto:info@hereda.co" style="color: rgba(250,245,240,0.78);" style-hover="color: #E8834A;">info@hereda.co</a>
+          <span style="line-height: 1.5;">124 City Road<br>London, EC1V 2NX</span>
+        </div>
+      </div>
+    </div>
+    <div data-pad="1" style="max-width: 1240px; margin: 0 auto; padding: 0 48px 40px;">
+      <div style="border-top: 1px solid rgba(250,245,240,0.14); padding-top: 26px; display: flex; flex-wrap: wrap; gap: 8px 28px; font-size: 13px; line-height: 1.6; color: rgba(250,245,240,0.45);">
+        <span>© 2026 Hereda Limited. Todos los derechos reservados.</span>
+        <span>Hereda Limited, registrada en Inglaterra y Gales, número de compañía 17363929.</span>
+        <span>Domicilio social: 124 City Road, Londres, EC1V 2NX, Reino Unido.</span>
+      </div>
+    </div>
+  </footer>
+  </sc-if>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{}">
+class Component extends DCLogic {
+  state = { lang: "en" };
+  componentDidMount() {
+    let lang = null;
+    try { lang = localStorage.getItem("hereda-lang"); } catch (e) {}
+    const q = new URLSearchParams(location.search).get("lang");
+    if (q === "es" || q === "en") lang = q;
+    if (lang !== "es" && lang !== "en") {
+      const tags = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || ""];
+      lang = tags.some(t => String(t).toLowerCase().indexOf("es") === 0) ? "es" : "en";
+    }
+    this.setLang(lang);
+  }
+  setLang(lang) {
+    this.setState({ lang });
+    document.documentElement.lang = lang;
+    try { localStorage.setItem("hereda-lang", lang); } catch (e) {}
+  }
+  renderVals() {
+    const lang = this.state.lang;
+    return {
+      isEn: lang !== "es",
+      isEs: lang === "es",
+      toggleLang: () => this.setLang(lang === "es" ? "en" : "es")
+    };
+  }
+}
+</script>
+</body>
+</html>
