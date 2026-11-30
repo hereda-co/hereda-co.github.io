@@ -36,10 +36,18 @@
   [data-faq][open] [data-faq-icon] { transform: rotate(45deg); background: #2BBFB0; }
   [data-faq-icon] { transition: transform .2s ease, background .2s ease; }
   [data-mobilecta] { display: none !important; }
+  [data-short] { display: none; }
+  @media (max-width: 600px) {
+    [data-long] { display: none; }
+    [data-short] { display: inline; }
+    [data-hdrcheck] { padding: 8px 10px !important; font-size: 13px !important; }
+    body:not(:has([data-mobilecta])) [data-backlink] { display: none !important; }
+  }
   [data-toc] a { display: block; }
   @media (max-width: 900px) {
     [data-toc] { display: none !important; }
     [data-mobilecta] { display: flex !important; }
+    body:has([data-mobilecta]) [data-hdrcheck] { display: none !important; }
     [data-grid2] { grid-template-columns: 1fr !important; }
     [data-rolerow] { grid-template-columns: 1fr !important; gap: 10px !important; }
     [data-keybox] { padding: 30px 24px !important; }
@@ -64,7 +72,8 @@
     <div data-pad="1" style="max-width: 1240px; margin: 0 auto; padding: 20px 48px; display: flex; align-items: center; justify-content: space-between; gap: 24px;">
       <a href="/" style="display: flex; align-items: center;"><img data-logo="1" src="/assets/hereda-lockup-light.png" alt="Hereda" style="height: 38px; width: auto; display: block;"></a>
       <div style="display: flex; align-items: center; gap: 14px;">
-        <a data-backlink="1" href="/" style="color: #2C1810; font-size: 15px; font-weight: 500; white-space: nowrap;" style-hover="color: #C1440E;">← Back to home</a>
+        <a data-backlink="1" href="/" style="color: #2C1810; font-size: 15px; font-weight: 500; white-space: nowrap;" style-hover="color: #C1440E;"><span data-long="1">← Back to home</span><span data-short="1">← Home</span></a>
+        <a data-hdrcheck="1" href="/readiness-check" style="display: inline-flex; align-items: center; gap: 8px; background: #2BBFB0; color: #2C1810; font-size: 14px; font-weight: 700; padding: 10px 14px; border-radius: 4px; white-space: nowrap;" style-hover="background: #2C1810; color: #FAF5F0;"><span data-long="1">Take the Readiness Check →</span><span data-short="1">Readiness check →</span></a>
         <button onClick="{{ toggleLang }}" aria-label="View in Spanish" style="font-family: 'DM Mono', ui-monospace, monospace; font-size: 12px; letter-spacing: 0.08em; padding: 10px 12px; border: 1px solid rgba(44,24,16,0.2); border-radius: 4px; background: transparent; color: #2C1810; cursor: pointer;" style-hover="border-color: #2C1810; background: rgba(44,24,16,0.04);">ES</button>
       </div>
     </div>
@@ -123,7 +132,8 @@
     <div data-pad="1" style="max-width: 1240px; margin: 0 auto; padding: 20px 48px; display: flex; align-items: center; justify-content: space-between; gap: 24px;">
       <a href="/" style="display: flex; align-items: center;"><img data-logo="1" src="/assets/hereda-lockup-light.png" alt="Hereda" style="height: 38px; width: auto; display: block;"></a>
       <div style="display: flex; align-items: center; gap: 14px;">
-        <a data-backlink="1" href="/" style="color: #2C1810; font-size: 15px; font-weight: 500; white-space: nowrap;" style-hover="color: #C1440E;">← Volver al inicio</a>
+        <a data-backlink="1" href="/" style="color: #2C1810; font-size: 15px; font-weight: 500; white-space: nowrap;" style-hover="color: #C1440E;"><span data-long="1">← Volver al inicio</span><span data-short="1">← Inicio</span></a>
+        <a data-hdrcheck="1" href="/readiness-check" style="display: inline-flex; align-items: center; gap: 8px; background: #2BBFB0; color: #2C1810; font-size: 14px; font-weight: 700; padding: 10px 14px; border-radius: 4px; white-space: nowrap;" style-hover="background: #2C1810; color: #FAF5F0;"><span data-long="1">Hacer el diagnóstico →</span><span data-short="1">Diagnóstico →</span></a>
         <button onClick="{{ toggleLang }}" aria-label="Ver en inglés" style="font-family: 'DM Mono', ui-monospace, monospace; font-size: 12px; letter-spacing: 0.08em; padding: 10px 12px; border: 1px solid rgba(44,24,16,0.2); border-radius: 4px; background: transparent; color: #2C1810; cursor: pointer;" style-hover="border-color: #2C1810; background: rgba(44,24,16,0.04);">EN</button>
       </div>
     </div>
